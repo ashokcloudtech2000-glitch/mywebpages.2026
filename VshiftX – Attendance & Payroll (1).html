@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VshiftX – Attendance & Payroll</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#16202e;--mute:#5d6b7d;--line:#d9dfe7;--nav:#0f2a43;--navink:#cfe0ef;--acc:#0e8f83;--accsoft:#dff3f0;--amb:#c98a0b;--ambsoft:#fbefd2;--red:#c0392b;--redsoft:#fae1dd;--blu:#2f5d9e;--blusoft:#dfe9f6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141c;--panel:#17202b;--ink:#e6edf5;--mute:#92a1b4;--line:#2a3646;--nav:#0a1118;--navink:#a9bdd1;--acc:#34c3b3;--accsoft:#123a37;--amb:#e4aa3c;--ambsoft:#3a2f12;--red:#ec7b6c;--redsoft:#43211d;--blu:#7fa8e0;--blusoft:#1c2c45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141c;--panel:#17202b;--ink:#e6edf5;--mute:#92a1b4;--line:#2a3646;--nav:#0a1118;--navink:#a9bdd1;--acc:#34c3b3;--accsoft:#123a37;--amb:#e4aa3c;--ambsoft:#3a2f12;--red:#ec7b6c;--redsoft:#43211d;--blu:#7fa8e0;--blusoft:#1c2c45;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:var(--nav);color:var(--navink);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.5px;padding:0 8px}.logo i{font-style:normal;color:#34c3b3}
+.co{font-size:11px;padding:0 8px 18px;opacity:.75;line-height:1.35}
+nav button{all:unset;cursor:pointer;padding:9px 10px;border-radius:6px;font-weight:500}
+nav button:hover{background:rgba(255,255,255,.08)}nav button.on{background:#fff;color:#0f2a43}
+nav .sp{flex:1}
+main{padding:24px 28px;min-width:0}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar .sp{flex:1}
+select,input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+button.b{font:inherit;font-weight:600;border:0;border-radius:6px;padding:8px 14px;background:var(--acc);color:#fff;cursor:pointer}
+button.b.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.st b{display:block;font-size:26px;line-height:1.1}.st span{color:var(--mute);font-size:12.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:12.5px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;min-width:26px;text-align:center;padding:1px 7px;border-radius:4px;font-weight:600;font-size:12px}
+.P{background:var(--accsoft);color:var(--acc)}.A{background:var(--redsoft);color:var(--red)}.H{background:var(--ambsoft);color:var(--amb)}.L{background:var(--blusoft);color:var(--blu)}.W{background:transparent;color:var(--mute)}.X{color:var(--line)}
+.grid td,.grid th{padding:4px 2px;text-align:center;font-size:12px}.grid td.nm{text-align:left;padding-right:10px;position:sticky;left:0;background:var(--panel)}
+.grid button{all:unset;cursor:pointer;display:block;width:24px;line-height:22px;border-radius:4px;font-weight:600;font-size:11px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:12.5px;margin-top:10px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(5,12,20,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.slip{background:#fff;color:#16202e;border-radius:8px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:24px}
+.slip h3{margin:0}.slip table td,.slip table th{color:#16202e;border-color:#d9dfe7;padding:6px 4px}
+.slip .tot td{font-weight:700;border-top:2px solid #16202e}
+@media (max-width:760px){.app{grid-template-columns:1fr}nav{flex-direction:row;flex-wrap:wrap;align-items:center}.co,nav .sp{display:none}.logo{width:100%}main{padding:16px}}
+@media print{body *{visibility:hidden}.slip,.slip *{visibility:visible}.modal{position:static;background:none}.slip{position:absolute;left:0;top:0;max-height:none}.noprint{display:none!important}}
+.login{max-width:380px;margin:8vh auto}</style><script src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'></script></head><body>
+<div class="app">
+<nav><div class='logo' style='display:flex;align-items:center;gap:8px'><svg width='28' height='28' viewBox='0 0 28 28' role='img' aria-label='VshiftX logo'><rect width='28' height='28' rx='7' fill='#0e8f83'/><path d='M8 8l12 12M20 8L8 20' stroke='#fff' stroke-width='3' stroke-linecap='round'/><circle cx='21' cy='21' r='3' fill='#e8a317'/></svg><span>Vshift<i>X</i></span></div>
+<div class="co">Visys Cloud Technologies<br>India Private Limited</div>
+<div id='navb' style='display:contents'></div>
+<div class="sp"></div><button id='out'>Log out</button><button id='reset'>Reset demo data</button></nav>
+<main id="main"></main></div>
+<div id="modal"></div>
+<script>
+const Y=2026,TODAY=new Date(2026,10,27),MN=["January","February","March","April","May","June","July","August","September","October","November"];
+const DEF=[{id:"VC001",name:"Ananya Reddy",dept:"Engineering",role:"Software Engineer",gross:62000},{id:"VC002",name:"Rohit Sharma",dept:"Sales",role:"Sales Executive",gross:38000},{id:"VC003",name:"Meera Iyer",dept:"HR",role:"HR Executive",gross:45000},{id:"VC004",name:"Imran Khan",dept:"Support",role:"Support Engineer",gross:26000},{id:"VC005",name:"Priya Nair",dept:"Marketing",role:"Digital Marketer",gross:34000},{id:"VC006",name:"Suresh Babu",dept:"Operations",role:"Office Assistant",gross:18000}];
+let S={emps:DEF,ov:{},clk:{}},view="dash",month=10,who="VC001";
+try{const x=localStorage.getItem("vshiftx");if(x)S=JSON.parse(x)}catch(e){}
+S.leaves=S.leaves||[];let role=null,dept='All';
+const save=()=>{try{localStorage.setItem("vshiftx",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const dim=m=>new Date(Y,m+1,0).getDate(),dow=(m,d)=>new Date(Y,m,d).getDay();
+const lastDay=m=>m<10?dim(m):m==10?TODAY.getDate():0;
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function st(id,m,d){
+ const k=id+"|"+m+"|"+d;if(S.ov[k])return S.ov[k];
+ if(d>lastDay(m))return"X";if(dow(m,d)==0)return"W";
+ const r=hash(k)%100;return r<5?"A":r<9?"H":r<13?"L":"P"}
+function times(id,m,d){const h=hash(id+m+d);const i=9*60+(h%45),o=18*60+(h>>3)%50;const f=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");return[f(i),f(o)]}
+const key=()=>"2026-10-27";
+function pay(e,m){
+ let p=0,a=0,h=0,l=0,dd=dim(m);
+ for(let d=1;d<=lastDay(m);d++){const s=st(e.id,m,d);if(s=="A")a++;else if(s=="H")h++;else if(s=="L")l++;else if(s=="P")p++}
+ const lop=a+h*.5,paid=dd-lop,r=paid/dd,G=e.gross;
+ const basic=G*.5*r,hra=G*.2*r,spl=G*.3*r,g=basic+hra+spl;
+ const pf=.12*Math.min(basic,15000),esi=e.gross<=21000?g*.0075:0,pt=g>20000?200:g>15000?150:0;
+ return{p,a,h,l,lop,paid,dd,basic,hra,spl,g,pf,esi,pt,ded:pf+esi+pt,net:g-pf-esi-pt}}
+const T=(s)=>`<span class="tag ${s}">${s=="W"?"WO":s=="X"?"·":s}</span>`;
+const LEG=`<div class="leg"><span>${T("P")} Present</span><span>${T("A")} Absent</span><span>${T("H")} Half day</span><span>${T("L")} Leave</span><span>${T("W")} Weekly off</span></div>`;
+const mSel=()=>dsel()+`<select id="msel" aria-label="Month">${MN.map((n,i)=>`<option value="${i}" ${i==month?"selected":""}>${n} ${Y}</option>`).join("")}</select>`;
+function dash(){
+ const d=TODAY.getDate(),c={P:0,A:0,H:0,L:0},t=vis().length;
+ vis().forEach(e=>{const s=st(e.id,10,d);if(c[s]!==undefined)c[s]++});
+ const me=S.emps.find(e=>e.id==who)||S.emps[0],ci=S.clk[who];
+ return`<h1>Today’s attendance</h1><p class="sub">Friday, 27 November 2026</p>
+ <div class="stats"><div class="st"><b>${t}</b><span>Employees</span></div><div class="st"><b style="color:var(--acc)">${c.P}</b><span>Present</span></div><div class="st"><b style="color:var(--red)">${c.A}</b><span>Absent</span></div><div class="st"><b style="color:var(--amb)">${c.H}</b><span>Half day</span></div><div class="st"><b style="color:var(--blu)">${c.L}</b><span>On leave</span></div></div>
+ <div class="card"><h2>Check in or out</h2><div class="bar" style="margin:0"><select id='who' ${isA()?'':'disabled'}>${S.emps.map(e=>`<option value="${e.id}" ${e.id==who?"selected":""}>${e.name}</option>`).join("")}</select>
+ <span id='cm' style='color:var(--red)'></span><input id='qc' placeholder='Office QR code' size='12' aria-label='Office QR code'><button class='b' id='cin'>${ci&&!ci.out?"Check out":"Check in"}</button><span class="sub" style="margin:0">${ci?`In ${ci.in} (${ci.via||'manual'})${ci.out?" · Out "+ci.out:""}`:"Not checked in today"}</span></div></div>
+ <div class="card sc"><h2>Employees today</h2><table><tr><th>ID</th><th>Name</th><th>Department</th><th>Status</th><th>In</th><th>Out</th></tr>
+ ${vis().map(e=>{const s=st(e.id,10,d),k=S.clk[e.id],tm=times(e.id,10,d);const on=s=="P"||s=="H";return`<tr><td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${T(s)}</td><td>${k?k.in:on?tm[0]:"–"}</td><td>${k&&k.out?k.out:on&&!k?tm[1]:"–"}</td></tr>`}).join("")}</table></div>`}
+function att(){
+ const n=dim(month),ds=[...Array(n)].map((_,i)=>i+1);
+ return`<h1>Attendance</h1><p class="sub">Select a day to change its status: present, absent, half day, leave.</p>
+ <div class="bar">${mSel()}</div><div class="card sc"><table class="grid"><tr><th style="text-align:left">Employee</th>${ds.map(d=>`<th>${d}</th>`).join("")}</tr>
+ ${vis().map(e=>`<tr><td class="nm">${e.name}</td>${ds.map(d=>{const s=st(e.id,month,d);return`<td>${s=='X'||s=='W'||!isA()?T(s):`<button class="tag ${s}" data-e="${e.id}" data-d="${d}" aria-label="${e.name} ${d} ${MN[month]}">${s}</button>`}</td>`}).join("")}</tr>`).join("")}</table>${LEG}</div>`}
+function payv(){
+ const R=vis().map(e=>({e,p:pay(e,month)})),tg=R.reduce((a,x)=>a+x.p.g,0),td=R.reduce((a,x)=>a+x.p.ded,0),tn=R.reduce((a,x)=>a+x.p.net,0);
+ return`<h1>Payroll</h1><p class="sub">Pay is prorated on a ${dim(month)}-day month. Absent days and half days count as loss of pay.</p>
+ <div class="bar">${mSel()}</div>
+ <div class="stats"><div class="st"><b>${inr(tg)}</b><span>Gross earnings</span></div><div class="st"><b>${inr(td)}</b><span>Deductions</span></div><div class="st"><b style="color:var(--acc)">${inr(tn)}</b><span>Net payable</span></div></div>
+ <div class="card sc"><table><tr><th>Employee</th><th class="n">Paid days</th><th class="n">LOP</th><th class="n">Gross</th><th class="n">PF</th><th class="n">ESI</th><th class="n">PT</th><th class="n">Net pay</th><th></th></tr>
+ ${R.map(({e,p})=>`<tr><td>${e.name}</td><td class="n">${p.paid}</td><td class="n">${p.lop}</td><td class="n">${inr(p.g)}</td><td class="n">${inr(p.pf)}</td><td class="n">${inr(p.esi)}</td><td class="n">${inr(p.pt)}</td><td class="n"><b>${inr(p.net)}</b></td><td><button class="b alt" data-slip="${e.id}">Payslip</button></td></tr>`).join("")}</table>
+ <div class="leg"><span>PF: 12% of basic, capped at ₹15,000 basic</span><span>ESI: 0.75% when monthly gross is ₹21,000 or less</span><span>PT: ₹150 above ₹15,000, ₹200 above ₹20,000</span></div></div>`}
+function emp(){
+ return`<h1>Employees</h1><div class='bar'>${dsel()}</div><p class="sub">Salary split: 50% basic, 20% HRA, 30% special allowance.</p>
+ <div class="card"><h2>Add employee</h2><div class="form"><label>Name<input id="fn"></label><label>Department<input id="fd"></label><label>Designation<input id="fr"></label><label>Monthly gross (₹)<input id="fg" type="number" min="0"></label><button class="b" id="add">Add employee</button></div></div>
+ <div class="card sc"><table><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th class="n">Monthly gross</th><th></th></tr>
+ ${vis().map(e=>`<tr><td>${e.id}</td><td>${e.name}</td><td>${e.dept}</td><td>${e.role}</td><td class="n">${inr(e.gross)}</td><td><button class="b alt" data-del="${e.id}">Remove</button></td></tr>`).join("")}</table></div>`}
+function slip(id){
+ const e=S.emps.find(x=>x.id==id),p=pay(e,month),r=(a,b)=>`<tr><td>${a}</td><td class="n" style="text-align:right">${inr(b)}</td></tr>`;
+ $("#modal").innerHTML=`<div class="modal"><div class="slip"><h3>Visys Cloud Technologies India Private Limited</h3>
+ <div style="color:#5d6b7d;font-size:12px">QHub, 4th Floor, beside Madhapur, CBI Colony, Jubilee Hills, Hyderabad, Telangana 500033</div>
+ <h3 style="margin-top:14px">Payslip · ${MN[month]} ${Y}</h3>
+ <p style="margin:4px 0 10px">${e.name} (${e.id}) · ${e.role}, ${e.dept}<br>Paid days ${p.paid} of ${p.dd} · Loss of pay ${p.lop}</p>
+ <table><tr><th style="text-align:left">Earnings</th><th></th></tr>${r("Basic",p.basic)}${r("House rent allowance",p.hra)}${r("Special allowance",p.spl)}${r("<b>Gross earnings</b>",p.g)}
+ <tr><th style="text-align:left;padding-top:12px">Deductions</th><th></th></tr>${r("Provident fund",p.pf)}${r("ESI",p.esi)}${r("Professional tax",p.pt)}${r("<b>Total deductions</b>",p.ded)}
+ <tr class="tot"><td>Net pay</td><td style="text-align:right">${inr(p.net)}</td></tr></table>
+ <div class="bar noprint" style="margin:16px 0 0"><button class="b" onclick="window.print()">Print payslip</button><button class="b alt" id="cl">Close</button></div></div></div>`;
+ $("#cl").onclick=()=>$("#modal").innerHTML=""}
+const isA=()=>role=='admin',vis=()=>S.emps.filter(e=>isA()?(dept=='All'||e.dept==dept):e.id==who);
+const dsel=()=>isA()?`<select id='dsel' aria-label='Department'>${['All',...new Set(S.emps.map(e=>e.dept))].map(x=>`<option ${x==dept?'selected':''}>${x}</option>`).join('')}</select>`:'';
+const ENT={CL:12,SL:8,EL:15},LT={CL:'Casual leave',SL:'Sick leave',EL:'Earned leave'};
+const bal=id=>Object.keys(ENT).map(t=>[t,ENT[t]-S.leaves.filter(l=>l.emp==id&&l.type==t&&l.status=='Approved').reduce((a,l)=>a+l.days,0)]);
+const OFF=()=>S.office||{lat:17.44,lng:78.4,r:300},CODE=()=>'VSX-'+(hash('vshiftx'+TODAY.getDate())%9000+1000);
+const dist=(a,b)=>{const o=OFF(),r=Math.PI/180;return 6371000*Math.hypot((a-o.lat)*r,(b-o.lng)*r*Math.cos(a*r))};
+const nm=id=>(S.emps.find(e=>e.id==id)||{name:id}).name;
+function eachDay(f,o,fn){for(let a=new Date(f+'T00:00'),z=new Date(o+'T00:00');a<=z;a.setDate(a.getDate()+1))if(a.getDay()!=0)fn(new Date(a))}
+function drawQR(){if(window.QRCode){$('#qrb').innerHTML='';new QRCode($('#qrb'),{text:CODE(),width:180,height:180})}}
+function login(){document.querySelector('.app').style.gridTemplateColumns='1fr';
+$('#main').innerHTML=`<div class='login card'><h1>Vshift<i style='font-style:normal;color:var(--acc)'>X</i></h1><p class='sub'>Visys Cloud Technologies India Private Limited</p><div class='form' style='grid-template-columns:1fr'><label>Sign in as<select id='lr'><option value='admin'>Admin (HR)</option><option value='emp'>Employee</option></select></label><label id='lw' style='display:none'>Employee<select id='le'>${S.emps.map(e=>`<option value='${e.id}'>${e.name}</option>`).join('')}</select></label><button class='b' id='lg'>Sign in</button></div><p class='sub' style='margin:12px 0 0'>Demo sign-in. No password is checked.</p></div>`;
+$('#lr').onchange=()=>{$('#lw').style.display=$('#lr').value=='emp'?'':'none'};
+$('#lg').onclick=()=>{role=$('#lr').value;if(role=='emp')who=$('#le').value;render()}}
+function qrv(){const o=OFF();return`<h1>Office QR</h1><p class='sub'>Show this QR at the office. Employees enter its code to check in, or check in from within ${o.r} m of the office.</p><div class='card'><div id='qrb' style='background:#fff;display:inline-block;padding:12px;border-radius:6px'></div><p>Today’s code: <b>${CODE()}</b></p></div><div class='card'><h2>Office location</h2><p class='sub'>${o.lat}, ${o.lng} · radius ${o.r} m${S.office?'':' (approximate, not set yet)'}</p><button class='b' id='setoff'>Use my current location as office</button> <span id='om' style='color:var(--red)'></span></div>`}
+function leavev(){const L=S.leaves.map((l,i)=>[l,i]).filter(x=>isA()||x[0].emp==who);
+return`<h1>${isA()?'Leave':'My leave'}</h1><p class='sub'>Yearly entitlement: casual 12, sick 8, earned 15 days. Approved leave updates attendance and balances.</p>`+(isA()?`<div class='bar'>${dsel()}</div><div class='card sc'><h2>Balances</h2><table><tr><th>Employee</th><th class='n'>Casual</th><th class='n'>Sick</th><th class='n'>Earned</th></tr>${vis().map(e=>`<tr><td>${e.name}</td>${bal(e.id).map(b=>`<td class='n'>${b[1]}</td>`).join('')}</tr>`).join('')}</table></div>`:`<div class='stats'>${bal(who).map(b=>`<div class='st'><b>${b[1]}</b><span>${LT[b[0]]} left</span></div>`).join('')}</div><div class='card'><h2>Apply for leave</h2><div class='form'><label>Type<select id='lt'>${Object.keys(LT).map(k=>`<option value='${k}'>${LT[k]}</option>`).join('')}</select></label><label>From<input id='lf' type='date' min='2026-01-01' max='2026-12-31'></label><label>To<input id='lo' type='date' min='2026-01-01' max='2026-12-31'></label><label>Reason<input id='lx'></label><button class='b' id='lap'>Apply for leave</button></div><div id='lm' style='color:var(--red);margin-top:8px'></div></div>`)+`<div class='card sc'><h2>${isA()?'Requests':'My requests'}</h2><table><tr>${isA()?'<th>Employee</th>':''}<th>Type</th><th>Dates</th><th class='n'>Days</th><th>Reason</th><th>Status</th><th></th></tr>${L.map(([l,i])=>`<tr>${isA()?`<td>${nm(l.emp)}</td>`:''}<td>${l.type}</td><td>${l.from} to ${l.to}</td><td class='n'>${l.days}</td><td>${l.reason||'–'}</td><td><span class='tag ${l.status=='Approved'?'P':l.status=='Rejected'?'A':'H'}'>${l.status}</span></td><td>${isA()&&l.status=='Pending'?`<button class='b' data-ls='Approved' data-i='${i}'>Approve</button> <button class='b alt' data-ls='Rejected' data-i='${i}'>Reject</button>`:''}</td></tr>`).join('')||`<tr><td colspan='7'>No leave requests yet.</td></tr>`}</table></div>`}
+function render(){
+ if(!role){$('nav').style.display='none';return login()}
+ document.querySelector('.app').style.gridTemplateColumns='';$('nav').style.display='';$('#reset').style.display=isA()?'':'none';
+ const V=isA()?[['dash','Dashboard'],['att','Attendance'],['leave','Leave'],['pay','Payroll'],['emp','Employees'],['qr','Office QR']]:[['dash','Check in'],['att','My attendance'],['leave','My leave'],['pay','My payslip']];
+ if(!V.some(v=>v[0]==view))view='dash';
+ $('#navb').innerHTML=V.map(v=>`<button data-v='${v[0]}' class='${v[0]==view?'on':''}'>${v[1]}</button>`).join('');
+ document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+ $('#main').innerHTML={dash,att,pay:payv,emp,leave:leavev,qr:qrv}[view]();if(view=='qr')drawQR();
+ const ms=$('#msel');if(ms)ms.onchange=()=>{month=+ms.value;render()};
+ const ds=$('#dsel');if(ds)ds.onchange=()=>{dept=ds.value;render()};
+ const so=$('#setoff');if(so)so.onclick=()=>{navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{S.office={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5),r:300};save();render()},()=>{$('#om').textContent='Location unavailable.'}):0};
+ const la=$('#lap');if(la)la.onclick=()=>{const t=$('#lt').value,f=$('#lf').value,o=$('#lo').value||f,m=$('#lm');if(!f||o<f){m.textContent='Choose a valid date range.';return}
+  let days=0;eachDay(f,o,()=>days++);const left=bal(who).find(b=>b[0]==t)[1];
+  if(!days||days>left){m.textContent=days?'Only '+left+' days left for '+LT[t]+'.':'That range has no working days.';return}
+  S.leaves.push({emp:who,type:t,from:f,to:o,days,reason:$('#lx').value.trim(),status:'Pending'});save();render()};
+ document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{const l=S.leaves[+b.dataset.i];l.status=b.dataset.ls;if(l.status=='Approved')eachDay(l.from,l.to,a=>{S.ov[l.emp+'|'+a.getMonth()+'|'+a.getDate()]='L'});save();render()});
+ const w=$("#who");if(w)w.onchange=()=>{who=w.value;render()};
+ const ci=$("#cin");if(ci)ci.onclick=()=>{const n=new Date(),t=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),c=S.clk[who];
+  const m=$('#cm'),go=v=>{if(!c||c.out){S.clk[who]={in:t,via:v};S.ov[who+'|10|27']='P'}else c.out=t;save();render()};if(c&&!c.out)return go();const q=$('#qc').value.trim().toUpperCase();if(q==CODE())return go('QR');if(!navigator.geolocation){m.textContent='Enter the office QR code.';return}m.textContent='Checking location… ';navigator.geolocation.getCurrentPosition(p=>{const d=dist(p.coords.latitude,p.coords.longitude);d<=OFF().r?go('GPS '+Math.round(d)+' m'):m.textContent='You are '+Math.round(d)+' m from the office. Enter the office QR code or move closer.'},()=>{m.textContent='Location unavailable. Enter the office QR code.'},{timeout:8000})};
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const e=b.dataset.e,d=+b.dataset.d,c=["P","A","H","L"],s=st(e,month,d);S.ov[e+"|"+month+"|"+d]=c[(c.indexOf(s)+1)%4];save();render()});
+ document.querySelectorAll("[data-slip]").forEach(b=>b.onclick=()=>slip(b.dataset.slip));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.emps=S.emps.filter(e=>e.id!=b.dataset.del);save();render()});
+ const ad=$("#add");if(ad)ad.onclick=()=>{const n=$("#fn").value.trim(),g=+$("#fg").value;if(!n||!g)return;
+  const nums=S.emps.map(e=>+e.id.slice(2)),id="VC"+String(Math.max(0,...nums)+1).padStart(3,"0");
+  S.emps.push({id,name:n,dept:$("#fd").value.trim()||"General",role:$("#fr").value.trim()||"Staff",gross:g});save();render()}}
+document.querySelectorAll("nav [data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+$('#reset').onclick=()=>{S={emps:DEF,ov:{},clk:{},leaves:[]};save();render()};$('#out').onclick=()=>{role=null;render()};
+render();
+</script></body></html>

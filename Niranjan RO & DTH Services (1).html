@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niranjan RO &amp; DTH Services</title>
+<style>
+:root{--bg:#f6fafd;--sf:#fff;--tx:#12263a;--mu:#5b6f82;--ac:#0b7fd1;--bd:#dce7f0;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1722;--sf:#14222f;--tx:#e8f1f9;--mu:#93a7b9;--bd:#243749;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1722;--sf:#14222f;--tx:#e8f1f9;--mu:#93a7b9;--bd:#243749;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%;display:block}a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--sf);border-bottom:1px solid var(--bd);z-index:5}
+header .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:700;font-size:18px;color:var(--ac)}
+nav{display:flex;gap:18px;font-size:14px;align-items:center}nav a{text-decoration:none;color:var(--mu)}
+.btn{display:inline-block;background:var(--ac);color:var(--on);border:0;border-radius:10px;padding:11px 20px;font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.hero{padding:48px 0 40px}.hero .w{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 14px}h2{font-size:28px;margin:0 0 6px}
+.mu{color:var(--mu)}.ph{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,var(--ac),#6cc4f5);display:grid;place-items:center;font-size:64px;object-fit:cover;width:100%}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+section{padding:40px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow:hidden}.card .ph{border-radius:0;aspect-ratio:16/10;font-size:44px}
+.card div.b{padding:16px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:14px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.ct .card{padding:18px}.ct b{display:block;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+footer{padding:26px 0;border-top:1px solid var(--bd);text-align:center;color:var(--mu);font-size:14px}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:999px;padding:13px 20px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #0004;z-index:6}
+#dash{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;overflow:auto;padding-top:env(safe-area-inset-top,0px)}#dash.on{display:block}
+.login{max-width:340px;margin:12vh auto;background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:26px}
+.login input,#pane input,#pane textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;margin-top:4px}
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:100vh}.side{background:var(--sf);border-right:1px solid var(--bd);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+.side b{display:block;padding:6px 10px 14px;color:var(--ac);font-size:17px}.side button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);font:inherit;padding:10px;border-radius:8px;cursor:pointer}.side button.on{background:var(--ac);color:var(--on)}
+.main{padding:0 22px 40px;min-width:0}.top{position:sticky;top:0;background:var(--bg);padding:14px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);z-index:2;flex-wrap:wrap}
+#pane label{display:block;font-size:13px;color:var(--mu);margin-top:12px}.row{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.stats .card{padding:16px}.stats b{font-size:28px;display:block;color:var(--ac)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}.gal .ph{aspect-ratio:1;border-radius:10px}
+.sm{padding:6px 12px;font-size:13px}#msg{font-size:13px;color:var(--mu)}.enq{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+form.q{display:grid;gap:10px;max-width:520px;margin-top:16px}form.q input,form.q textarea{padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);font:inherit}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;display:flex;overflow:auto;gap:4px;padding:8px}.side b{display:none}.side button{white-space:nowrap;width:auto}}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}nav a.h{display:none}}
+</style></head><body>
+<header><div class="w"><span class="logo" id="logo"></span>
+<nav><a class="h" href="#services">Services</a><a class="h" href="#about">About</a><a class="h" href="#contact">Contact</a><a class="btn sm" id="callTop">Call now</a><button class="btn o sm" id="adminBtn" type="button">Admin</button></nav></div></header>
+<main>
+<div class="hero"><div class="w"><div><h1 id="hT"></h1><p class="mu" id="hS"></p><div class="acts"><a class="btn" id="callHero">Call now</a><a class="btn o" id="waHero" target="_blank" rel="noopener">WhatsApp us</a></div></div><div id="hImg"></div></div></div>
+<section id="services"><div class="w"><h2 id="svT"></h2><div class="mu" id="svS"></div><div class="grid" id="svs"></div></div></section>
+<section id="gallery"><div class="w"><h2>Gallery</h2><div class="grid" id="gl"></div></div></section>
+<section id="about"><div class="w"><h2 id="abT"></h2><p class="mu" id="abP" style="max-width:720px"></p><div class="grid" id="why"></div></div></section>
+<section id="contact"><div class="w"><h2>Contact us</h2><div class="ct" id="ct"></div><form class="q" id="qf"><b>Send an enquiry</b><input id="qn" placeholder="Your name" required><input id="qp" placeholder="Phone number" required><textarea id="qm" rows="3" placeholder="What do you need? (RO / DTH)"></textarea><button class="btn" id="qb">Send enquiry</button><span class="mu" id="qs"></span></form></div></section>
+</main>
+<footer><div class="w" id="ft"></div></footer>
+<a class="wa" id="waFab" target="_blank" rel="noopener">WhatsApp</a>
+
+<div id="dash"></div>
+
+<script>
+const DEF={name:"Niranjan RO & DTH Services",owner:"Niranjan Mahapatra",phone:"9494692044",wa:"9494692044",
+heroTitle:"Pure drinking water & uninterrupted TV, installed and serviced at your door",
+heroSub:"RO water purifier sales, installation, AMC and repair, plus DTH connections, recharge and set-top box service. Fast response, fair prices.",
+heroImg:"",accent:"#0b7fd1",
+svTitle:"Our services",svSub:"Everything for clean water and clear television.",
+services:[
+{t:"RO purifier installation",d:"New RO systems fitted neatly with a free demo and warranty guidance.",i:"",e:"💧"},
+{t:"RO repair & filter change",d:"Membrane, filter, pump and SMPS replacement with genuine spares.",i:"",e:"🔧"},
+{t:"Annual maintenance (AMC)",d:"Scheduled servicing visits so your water stays safe all year.",i:"",e:"📅"},
+{t:"New DTH connection",d:"Dish, set-top box and installation for all major DTH operators.",i:"",e:"📡"},
+{t:"DTH recharge & channel packs",d:"Quick recharge, pack changes and add-on channels.",i:"",e:"📺"},
+{t:"DTH repair & dish alignment",d:"Signal problems, no-picture issues and set-top box faults fixed.",i:"",e:"🛠️"}],
+abTitle:"About us",abText:"We are a local service team led by Niranjan Mahapatra, helping homes, shops and offices with safe drinking water and reliable DTH television. Call or WhatsApp us and we will visit at a time that suits you.",
+why:[{t:"Quick response",d:"Same-day visits wherever possible.",i:"",e:"⚡"},{t:"Genuine spare parts",d:"Quality filters, membranes and parts.",i:"",e:"✅"},{t:"Transparent pricing",d:"Clear quote before any work starts.",i:"",e:"💰"}],
+address:"",hours:"Mon–Sun, 9 AM – 8 PM",email:"",footer:"All rights reserved."};
+let C=structuredClone(DEF),db=null,asset=null,ref=null;C.gallery=[];DEF.gallery=[];
+const $=id=>document.getElementById(id);
+const tel=()=>C.phone.replace(/\D/g,"");const wa=()=>"https://wa.me/91"+C.wa.replace(/\D/g,"").slice(-10)+"?text="+encodeURIComponent("Hello, I need RO / DTH service.");
+function el(t,p,k){const e=document.createElement(t);if(p)Object.assign(e,p);(k||[]).forEach(x=>e.append(x));return e}
+function pic(i,e){if(i&&/^(\/_blob\/|https:\/\/)/.test(i)){const m=el("img",{src:i,alt:"",loading:"lazy"});m.className="ph";return m}return el("div",{className:"ph",textContent:e||"💧"})}
+function render(){
+ document.documentElement.style.setProperty("--ac",C.accent||"#0b7fd1");document.title=C.name;
+ $("logo").textContent="💧 "+C.name;
+ ["callTop","callHero"].forEach(i=>$(i).href="tel:+91"+tel().slice(-10));
+ $("waHero").href=$("waFab").href=wa();
+ $("hT").textContent=C.heroTitle;$("hS").textContent=C.heroSub;$("hImg").replaceChildren(pic(C.heroImg,"💧📺"));
+ $("svT").textContent=C.svTitle;$("svS").textContent=C.svSub;
+ const cards=(a,box)=>$(box).replaceChildren(...a.map(s=>el("div",{className:"card"},[...(box==="svs"?[pic(s.i,s.e)]:[]),el("div",{className:"b"},[el("h3",{textContent:(box==="why"?(s.e||"")+" ":"")+s.t}),el("p",{textContent:s.d})])])));
+ cards(C.services,"svs");cards(C.why,"why");
+ $("abT").textContent=C.abTitle;$("abP").textContent=C.abText;
+ const items=[["Phone",C.phone,"tel:+91"+tel().slice(-10)],["WhatsApp",C.wa,wa()],["Contact person",C.owner],["Working hours",C.hours],["Address",C.address],["Email",C.email,C.email&&"mailto:"+C.email]].filter(x=>x[1]);
+ $("ct").replaceChildren(...items.map(([l,v,h])=>el("div",{className:"card"},[el("b",{textContent:l}),h?el("a",{href:h,textContent:v}):el("span",{textContent:v})])));
+ $("ft").textContent="© "+new Date().getFullYear()+" "+C.name+". "+C.footer;
+}
+
+const sha=async t=>{t=String(t);try{if(window.crypto&&crypto.subtle)return[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=(a*33)^c;b=(b*31+c)|0;a|=0}return"f"+(a>>>0).toString(16)+(b>>>0).toString(16)};
+const DEFPASS="1234";
+function renderGallery(){$("gl").parentElement.parentElement.style.display=(C.gallery||[]).length?"":"none";$("gl").replaceChildren(...(C.gallery||[]).map(u=>el("div",{className:"card"},[pic(u,"🖼️")])))}
+const _r=render;render=function(){_r();renderGallery()};
+/* public enquiry form */
+$("qf").onsubmit=async e=>{e.preventDefault();if(!db){$("qs").textContent="Please call or WhatsApp us.";return}
+ try{await db.doc("enquiries/e"+Date.now()+Math.floor(Math.random()*999)).set({n:$("qn").value,p:$("qp").value,m:$("qm").value,t:new Date().toISOString()});$("qs").textContent="Thank you! We will call you soon.";e.target.reset()}catch(x){$("qs").textContent="Could not send. Please call us."}};
+/* admin dashboard */
+const TABS=[["dash","📊 Dashboard"],["gen","⚙️ General"],["hero","🏠 Home banner"],["sv","🔧 Services"],["why","⭐ Why us"],["gal","🖼️ Gallery"],["enq","📩 Enquiries"],["set","🔑 Security"]];
+let tab="dash",ENQ=[],canEdit=false,authed=false;
+const msg=t=>{const m=$("msg");if(m)m.textContent=t};
+function field(label,val,on,ta){const i=el(ta?"textarea":"input",{value:val||"",rows:3});i.oninput=()=>on(i.value);return el("div",{},[el("label",{textContent:label}),i])}
+function imgField(label,get,set,again){const p=el("div",{className:"mu",style:"font-size:12px",textContent:get()?"Image set ✔":"No image"});
+ const f=el("input",{type:"file",accept:"image/*"});f.onchange=async()=>{if(!asset){p.textContent="Upload not available for your account";return}p.textContent="Uploading…";try{set((await asset.upload(f.files[0])).url);p.textContent="Image set ✔";render()}catch(e){p.textContent="Upload failed"}};
+ return el("div",{},[el("label",{textContent:label}),f,p,el("button",{className:"btn o sm",type:"button",textContent:"Remove image",onclick:()=>{set("");p.textContent="No image";render()}})])}
+function listPane(arr,withImg,addLabel,blank){const box=el("div");const draw=()=>box.replaceChildren(...arr.map((s,n)=>el("div",{className:"row"},[field("Title",s.t,v=>{s.t=v;render()}),field("Description",s.d,v=>{s.d=v;render()},1),field("Emoji icon",s.e,v=>{s.e=v;render()}),...(withImg?[imgField("Photo",()=>s.i,v=>s.i=v)]:[]),el("button",{className:"btn o sm",type:"button",style:"margin-top:12px",textContent:"Delete",onclick:()=>{arr.splice(n,1);render();draw()}})])));draw();
+ return el("div",{},[box,el("button",{className:"btn o",type:"button",style:"margin-top:14px",textContent:addLabel,onclick:()=>{arr.push({...blank});render();draw()}})])}
+function pane(){const p=el("div");
+ if(tab==="dash"){p.append(el("h2",{textContent:"Welcome, "+(C.owner||"Admin")}),el("div",{className:"stats"},[["Services",C.services.length],["Gallery photos",(C.gallery||[]).length],["Enquiries",ENQ.length]].map(([l,v])=>el("div",{className:"card"},[el("b",{textContent:v}),el("span",{className:"mu",textContent:l})]))),el("p",{className:"mu",textContent:"Use the menu to edit any part of your website. Press “Save changes” at the top to publish."}))}
+ if(tab==="gen"){p.append(el("h2",{textContent:"General details"}),...[["name","Business name"],["owner","Contact person"],["phone","Phone"],["wa","WhatsApp number"],["email","Email"],["address","Address"],["hours","Working hours"],["svTitle","Services heading"],["svSub","Services subtext"],["abTitle","About heading"],["abText","About text",1],["footer","Footer text"]].map(([k,l,t])=>field(l,C[k],v=>{C[k]=v;render()},t)));
+  const c=el("input",{type:"color",value:C.accent||"#0b7fd1",style:"height:42px;padding:2px"});c.oninput=()=>{C.accent=c.value;render()};p.append(el("label",{textContent:"Brand colour"}),c)}
+ if(tab==="hero")p.append(el("h2",{textContent:"Home banner"}),field("Headline",C.heroTitle,v=>{C.heroTitle=v;render()}),field("Text",C.heroSub,v=>{C.heroSub=v;render()},1),imgField("Banner photo",()=>C.heroImg,v=>C.heroImg=v));
+ if(tab==="sv")p.append(el("h2",{textContent:"Services"}),listPane(C.services,1,"+ Add service",{t:"New service",d:"Describe it here.",i:"",e:"⭐"}));
+ if(tab==="why")p.append(el("h2",{textContent:"Why choose us"}),listPane(C.why,0,"+ Add point",{t:"New point",d:"Describe it here.",i:"",e:"⭐"}));
+ if(tab==="gal"){C.gallery=C.gallery||[];const g=el("div",{className:"gal"});const draw=()=>g.replaceChildren(...C.gallery.map((u,n)=>el("div",{},[pic(u),el("button",{className:"btn o sm",style:"margin-top:6px",textContent:"Delete",onclick:()=>{C.gallery.splice(n,1);render();draw()}})])));draw();
+  const f=el("input",{type:"file",accept:"image/*",multiple:true});f.onchange=async()=>{if(!asset){msg("Upload not available");return}msg("Uploading…");for(const x of f.files){try{C.gallery.push((await asset.upload(x)).url)}catch(e){}}msg("Added. Press Save changes.");render();draw()};
+  p.append(el("h2",{textContent:"Gallery"}),el("label",{textContent:"Add photos (you can pick many)"}),f,g)}
+ if(tab==="enq"){p.append(el("h2",{textContent:"Customer enquiries"}));if(!ENQ.length)p.append(el("p",{className:"mu",textContent:"No enquiries yet."}));
+  ENQ.forEach(q=>p.append(el("div",{className:"row enq"},[el("div",{},[el("b",{textContent:q.n+" · "+q.p}),el("div",{className:"mu",textContent:q.m||""}),el("div",{className:"mu",style:"font-size:12px",textContent:new Date(q.t).toLocaleString()})]),el("div",{},[el("a",{className:"btn sm",href:"tel:"+q.p.replace(/[^\d+]/g,""),textContent:"Call"})," ",el("button",{className:"btn o sm",textContent:"Delete",onclick:async()=>{try{await db.doc("enquiries/"+q.id).delete()}catch(e){}}})])])))}
+ if(tab==="set"){const o=el("input",{type:"password",placeholder:"New passcode (min 4 characters)"});p.append(el("h2",{textContent:"Security"}),el("p",{className:"mu",textContent:"Change the admin passcode. Default is 1234 – please change it."}),o,el("button",{className:"btn",style:"margin-top:12px",textContent:"Update passcode",onclick:async()=>{if(o.value.length<4)return msg("Too short");C.pass=await sha(o.value);msg("Updated. Press Save changes.")}}))}
+ return p}
+function drawDash(){const d=$("dash");
+ if(!authed){const u=el("input",{type:"text",placeholder:"Admin passcode",autocomplete:"off",inputMode:"numeric",style:"-webkit-text-security:disc"});const kp=el("div",{style:"display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px"},[..."123456789".split(""),"⌫","0","OK"].map(k=>el("button",{type:"button",className:"btn o",textContent:k,onclick:()=>{if(k==="⌫")u.value=u.value.slice(0,-1);else if(k==="OK")go();else u.value+=k}})));const go=async()=>{if((C.pass&&C.pass.length>20?false:false)||(await sha(u.value.trim())===(C.pass||await sha(DEFPASS)))){authed=true;try{sessionStorage.setItem("ok","1")}catch(e){};drawDash()}else e.textContent="Wrong passcode"};const e=el("div",{className:"mu",style:"margin-top:8px"});u.onkeydown=k=>k.key==="Enter"&&go();
+  d.replaceChildren(el("div",{className:"login"},[el("h2",{textContent:"Admin login"}),el("p",{className:"mu",textContent:"Enter the admin passcode to manage the website."}),u,kp,el("button",{className:"btn",style:"width:100%;margin-top:12px",textContent:"Login",onclick:go}),e,el("button",{className:"btn o sm",type:"button",style:"margin-top:14px",textContent:"← Back to website",onclick:()=>setAdm(false)})]));return}
+ const side=el("div",{className:"side"},[el("b",{textContent:"💧 Admin"}),...TABS.map(([k,l])=>el("button",{className:k===tab?"on":"",textContent:l,onclick:()=>{tab=k;drawDash()}}))]);
+ const top=el("div",{className:"top"},[el("b",{textContent:TABS.find(t=>t[0]===tab)[1]}),el("div",{},[el("span",{id:"msg"})," ",el("button",{className:"btn o sm",type:"button",textContent:"View site",onclick:()=>setAdm(false)})," ",el("button",{className:"btn sm",textContent:"Save changes",onclick:async()=>{if(!ref)return msg("Saving needs edit access");msg("Saving…");try{await ref.set({json:JSON.stringify(C)});msg("Saved ✔")}catch(e){msg("Could not save (edit access needed)")}}})])]);
+ const pn=el("div",{id:"pane"},[pane()]);d.replaceChildren(el("div",{className:"shell"},[side,el("div",{className:"main"},[top,pn])]))}
+let ADM=location.hash==="#admin";
+function setAdm(v){ADM=v;try{history.replaceState(null,"",v?"#admin":location.pathname+location.search)}catch(e){}route()}
+function route(){if(ADM&&!authed){try{authed=sessionStorage.getItem("ok")==="1"}catch(e){}}$("dash").classList.toggle("on",ADM);if(ADM)drawDash()}
+addEventListener("hashchange",()=>{ADM=location.hash==="#admin";route()});
+$("adminBtn").onclick=()=>setAdm(true);
+render();route();
+(async()=>{try{
+ const cl=window.claude;if(!cl)return;
+ const [d,u,a]=await Promise.all([cl.use("db"),cl.use("user"),cl.use("assets")]);asset=a;
+ if(!d)return;db=d;ref=db.doc("site/main");
+ ref.onSnapshot(s=>{if(s.exists){try{C=Object.assign(structuredClone(DEF),JSON.parse(s.data().json));render();if(ADM&&authed&&!document.activeElement.closest("#pane"))drawDash()}catch(e){}}},()=>{});
+ db.collection("enquiries").onSnapshot(s=>{ENQ=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t>a.t?1:-1);if(ADM&&authed&&tab==="enq")drawDash()},()=>{});
+}catch(e){}})();
+</script></body></html>

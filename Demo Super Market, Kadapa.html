@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Demo Super Market, Kadapa</title>
+<style>
+:root{--bg:#f6f8f4;--c:#fff;--t:#1d2b1f;--p:#1f8a4c;--b:#dfe5dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121712;--c:#1b231c;--t:#e8efe8;--p:#2f9d5f;--b:#2c382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121712;--c:#1b231c;--t:#e8efe8;--p:#2f9d5f;--b:#2c382d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--p);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px}header small{opacity:.9;font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,.b{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:var(--p);color:#fff;text-decoration:none;display:inline-block}
+nav button{background:rgba(255,255,255,.2)}nav button.on{background:#fff;color:#14602f}
+.g2{background:var(--b);color:var(--t)}.r{background:#c0392b}
+main{max-width:1100px;margin:0 auto;padding:16px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+.pc{text-align:center;margin:0}.pc .e{font-size:42px}.pc h4{margin:4px 0;font-size:14px;min-height:40px}
+.pr{color:var(--p);font-weight:700;margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}.chips button{white-space:nowrap;background:var(--c);color:var(--t);border:1px solid var(--b)}.chips button.on{background:var(--p);color:#fff}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1px solid var(--b);text-align:left;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.gt{height:150px;border-radius:12px;background:var(--c);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden}.gt img{width:100%;height:100%;object-fit:cover}
+#m{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;overflow:auto;padding:16px;z-index:9}
+.inv{background:#fff;color:#111;max-width:720px;margin:0 auto;padding:22px;border-radius:10px}.inv th,.inv td{border-bottom:1px solid #ddd}
+#t{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:#222;color:#fff;padding:8px 16px;border-radius:20px;display:none;z-index:10}
+.wa{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#25d366;border-radius:50px;padding:12px 16px;color:#fff;text-decoration:none;font-weight:600}
+.adm{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;background:#333;color:#fff;border-radius:50px}
+.mq{background:#f5a623;color:#222;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:600;border-radius:10px;margin-bottom:10px}.mq div{display:inline-block;padding-left:100%;animation:mq 25s linear infinite}.mq:hover div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-100%)}}
+.pc img{width:100%;height:110px;object-fit:cover;border-radius:8px}.pt{width:44px;height:44px;object-fit:cover;border-radius:6px;vertical-align:middle}
+@media print{body>*:not(#m){display:none!important}#m{position:static;background:none;padding:0}.np{display:none}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body>
+<header id="hd"></header><main id="app"></main>
+<a class="wa" target="_blank" href="https://wa.me/919398041823">WhatsApp us</a>
+<button class="adm" onclick="go('admin')">⚙ Admin</button><div id="m"></div><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),f=n=>'₹'+(+n).toFixed(2);
+const SH={name:'DEMO SUPER MARKET',addr:'KADAPA',ph:'9398041823',gst:'784555RDG2552',prop:'Peetla Anjaneyulu'};
+function seed(){const C=[['Groceries','🍚',['1 kg','5 kg'],4.6,[['Sona Masoori Rice',62],['Toor Dal',165],['Moong Dal',130],['Chana Dal',95],['Wheat Atta',48],['Sugar',46],['Iodised Salt',22]]],
+['Spices','🌶️',['100 g','500 g'],4.5,[['Turmeric Powder',38],['Red Chilli Powder',60],['Coriander Powder',45],['Cumin Seeds',85],['Mustard Seeds',28],['Garam Masala',70],['Tamarind',40]]],
+['Dairy','🥛',['500 ml','1 L'],1.9,[['Fresh Milk',30],['Curd',35],['Butter',58],['Paneer',90],['Cow Ghee',150],['Cheese Slices',70],['Buttermilk',15]]],
+['Snacks','🍪',['Small','Family'],2.2,[['Marie Biscuits',20],['Potato Chips',20],['Namkeen Mixture',30],['Choco Cookies',35],['Peanut Chikki',25],['Popcorn',30],['Cream Biscuits',25]]],
+['Beverages','🥤',['500 ml','2 L'],3.2,[['Cola',40],['Orange Drink',40],['Mango Juice',45],['Soda',20],['Packaged Water',12],['Energy Drink',90],['Coconut Water',40]]],
+['Household','🧴',['Small','Large'],2,[['Detergent Powder',45],['Dishwash Liquid',60],['Floor Cleaner',70],['Toilet Cleaner',75],['Phenyl',50],['Bathing Soap',35],['Tissue Roll',40]]],
+['Personal Care','🪥',['Small','Large'],1.9,[['Toothpaste',55],['Shampoo',90],['Hair Oil',70],['Face Wash',99],['Body Lotion',120],['Hand Wash',60],['Deodorant',150]]],
+['Fruits and Veg','🥬',['500 g','1 kg'],1.9,[['Tomato',20],['Onion',30],['Potato',28],['Carrot',40],['Apple',90],['Green Chilli',25],['Spinach',20]]]];
+let id=1,o=[];C.forEach(([c,em,pk,m,it])=>it.forEach(([n,p])=>pk.forEach((k,i)=>o.push({id:id++,n:n+' '+k,c,e:em,p:i?Math.round(p*m/5)*5:p}))));return o}
+const fresh=()=>({products:seed(),customers:[],invoices:[],gallery:[{t:'Fresh produce',e:'🥬'},{t:'Dairy section',e:'🥛'},{t:'Grocery aisles',e:'🛒'},{t:'Snacks corner',e:'🍪'},{t:'Billing counter',e:'🧾'},{t:'Beverages',e:'🥤'}],tax:5,adm:{u:'admin',p:'admin123'},n:1001});
+let D;try{D=JSON.parse(localStorage.getItem('dsm'))}catch(x){}
+if(!D||!D.products)D=fresh();
+const save=()=>{try{localStorage.setItem('dsm',JSON.stringify(D))}catch(x){toast('Storage full: remove some gallery photos')}};
+const S={v:'shop',cat:'All',q:'',cart:{},u:null,ad:false,at:'dash',tab:'in',b:[],aq:'',msg:''};
+const P=id=>D.products.find(p=>p.id==id);
+D.ads=D.ads||[{t:'Welcome to Demo Super Market! Fresh groceries at the best prices',on:1}];
+const ep=p=>p.o>0?Math.round(p.p*(100-p.o))/100:p.p;
+const pic=p=>p.img?`<img src="${p.img}" alt="${e(p.n)}">`:`<div class="e">${e(p.e)}</div>`;
+function toast(s){const t=$('#t');t.textContent=s;t.style.display='block';clearTimeout(t.k);t.k=setTimeout(()=>t.style.display='none',2200)}
+const go=v=>{S.v=v;draw()};
+const cf=(b,fn)=>{if(b.dataset.s)fn();else{b.dataset.s=1;b.textContent='Sure?';setTimeout(()=>{b.dataset.s='';b.textContent='Delete'},3000)}};
+function hdr(){const n=Object.values(S.cart).reduce((a,b)=>a+b,0);const T=[['shop','Shop'],['gallery','Gallery'],['cart','Cart ('+n+')'],[S.u?'acct':'login',S.u?e(S.u.n.split(' ')[0]):'Login']];
+$('#hd').innerHTML=`<div><h1>🛒 ${SH.name}</h1><small>${SH.addr} · ${SH.ph}</small></div><nav>${T.map(([v,l])=>`<button class="${S.v==v?'on':''}" onclick="go('${v}')">${l}</button>`).join('')}</nav>`}
+function draw(){hdr();const V={shop,gallery:gal,cart,login,acct,admin};$('#app').innerHTML=V[S.v]()+(S.v=='admin'&&S.ad?`<p style="text-align:center;opacity:.7;font-size:13px">Proprietor: ${SH.prop} · GSTIN ${SH.gst}</p>`:'')}
+/* shop */
+const filt=()=>D.products.filter(p=>(S.cat=='All'||(S.cat=='Offers'?p.o>0:p.c==S.cat))&&p.n.toLowerCase().includes(S.q.toLowerCase()));
+const pgh=l=>l.map(p=>`<div class="card pc" style="${p.u?'opacity:.6':''}">${pic(p)}<h4>${e(p.n)}</h4><div class="pr">${p.o>0?`<s style="opacity:.6;font-weight:400">${f(p.p)}</s> `:''}${f(ep(p))}${p.o>0?` <small>(${p.o}% off)</small>`:''}</div>${p.u?'<button disabled style="opacity:.6">Currently unavailable</button>':`<button onclick="add(${p.id})">Add to cart</button>`}</div>`).join('')||'<p>No products found</p>';
+function shop(){const cs=['All','Offers',...new Set(D.products.map(p=>p.c))],ad=D.ads.filter(a=>a.on).map(a=>e(a.t)).join('   ✦   ');return (ad?`<div class="mq"><div>${ad}</div></div>`:'')+`<div class="row"><input placeholder="Search ${D.products.length} products" value="${e(S.q)}" oninput="S.q=this.value;$('#pg').innerHTML=pgh(filt())" style="flex:1;min-width:200px"></div><div class="chips">${cs.map(c=>`<button class="${S.cat==c?'on':''}" onclick="S.cat='${c}';draw()">${c}</button>`).join('')}</div><div class="grid" id="pg">${pgh(filt())}</div>`}
+function add(id){if(P(id).u)return toast('Sorry, this item is unavailable');S.cart[id]=(S.cart[id]||0)+1;hdr();toast('Added: '+P(id).n)}
+function gal(){return `<h2>Gallery</h2><div class="grid">${D.gallery.map(g=>`<div><div class="gt">${g.img?`<img src="${g.img}" alt="${e(g.t)}">`:g.e}</div><div style="text-align:center">${e(g.t)}</div></div>`).join('')}</div>`}
+function cart(){const ids=Object.keys(S.cart).filter(id=>P(id)&&!P(id).u);Object.keys(S.cart).forEach(id=>{if(!ids.includes(id))delete S.cart[id]});hdr();if(!ids.length)return '<div class="card">Your cart is empty.</div>';let s=0;
+const r=ids.map(id=>{const p=P(id),q=S.cart[id];s+=ep(p)*q;return `<tr><td>${e(p.n)}<td>${f(ep(p))}<td><button class="g2" onclick="cq(${id},-1)">−</button> ${q} <button class="g2" onclick="cq(${id},1)">+</button><td>${f(ep(p)*q)}</tr>`}).join('');const t=s*D.tax/100;
+return `<h2>Your cart</h2><div class="card"><div class="tw"><table><tr><th>Item<th>Rate<th>Qty<th>Amount</tr>${r}</table></div><p>Subtotal ${f(s)}<br>Tax @${D.tax}% ${f(t)}<br><b>Total ${f(s+t)}</b></p><div class="row"><select id="pm"><option>UPI<option>Card<option>Cash on Delivery</select><button onclick="order()">Place order</button></div></div>`}
+function cq(id,d){S.cart[id]+=d;if(S.cart[id]<=0)delete S.cart[id];draw()}
+function mk(type,c,it,tax,pay){const sub=it.reduce((a,x)=>a+x.p*x.q,0),t=sub*tax/100,i={no:'INV-'+D.n++,d:new Date().toLocaleString('en-IN'),type,c,it,sub,tax,t,tot:sub+t,pay};D.invoices.unshift(i);save();return i}
+function order(){if(!S.u){S.msg='Please log in to place your order';return go('login')}
+const it=Object.keys(S.cart).map(id=>({n:P(id).n,q:S.cart[id],p:ep(P(id))}));const i=mk('Online',{n:S.u.n,ph:S.u.ph,a:S.u.a},it,D.tax,$('#pm').value);S.cart={};draw();viewInv(i)}
+/* customer */
+function login(){const m=S.msg;S.msg='';return `<div class="card" style="max-width:420px;margin:auto"><div class="row"><button class="${S.tab=='in'?'':'g2'}" onclick="S.tab='in';draw()">Login</button><button class="${S.tab=='up'?'':'g2'}" onclick="S.tab='up';draw()">Register</button></div>${m?`<p><b>${m}</b></p>`:''}
+${S.tab=='in'?`<div class="row"><input id="lp" placeholder="Phone number"></div><div class="row"><input id="lw" type="password" placeholder="Password"></div><button onclick="cLogin()">Login</button>`:
+`<div class="row"><input id="rn" placeholder="Full name"></div><div class="row"><input id="rp" placeholder="Phone number"></div><div class="row"><input id="ra" placeholder="Delivery address"></div><div class="row"><input id="rw" type="password" placeholder="Create password"></div><button onclick="cReg()">Create account</button>`}</div>`}
+function cLogin(){const c=D.customers.find(c=>c.pw&&c.ph==$('#lp').value.trim()&&c.pw==$('#lw').value);if(!c)return toast('Wrong phone or password');S.u=c;go(Object.keys(S.cart).length?'cart':'shop')}
+function cReg(){const n=$('#rn').value.trim(),ph=$('#rp').value.trim(),pw=$('#rw').value;if(!n||ph.length<10||pw.length<4)return toast('Enter name, 10-digit phone and 4+ character password');
+let c=D.customers.find(c=>c.ph==ph);if(c&&c.pw)return toast('Phone already registered');if(!c){c={};D.customers.push(c)}Object.assign(c,{n,ph,a:$('#ra').value.trim(),pw});save();S.u=c;go(Object.keys(S.cart).length?'cart':'shop')}
+function acct(){const o=D.invoices.filter(i=>i.c.ph==S.u.ph);return `<div class="card"><h3>${e(S.u.n)}</h3>${e(S.u.ph)}<br>${e(S.u.a)}<p><button class="g2" onclick="S.u=null;go('shop')">Log out</button></p></div><h3>My orders</h3><div class="tw"><table><tr><th>Invoice<th>Date<th>Total<th></tr>${o.map(i=>`<tr><td>${i.no}<td>${e(i.d)}<td>${f(i.tot)}<td><button onclick="viewInv('${i.no}')">View</button></tr>`).join('')}</table></div>`}
+/* invoice */
+function viewInv(i){if(typeof i=='string')i=D.invoices.find(x=>x.no==i);const h=i.tax/2,ph=String(i.c.ph||SH.ph).replace(/\D/g,'').slice(-10);
+$('#m').innerHTML=`<div class="inv"><div style="text-align:center"><h2 style="margin:0">${SH.name}</h2>${SH.addr} · Ph: ${SH.ph}<br>GSTIN: ${SH.gst}</div><hr><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${i.no}</b><br>${e(i.d)}<br>${i.type} purchase · ${e(i.pay)}</div><div><b>Bill to:</b> ${e(i.c.n)}<br>${e(i.c.ph)}<br>${e(i.c.a)}</div></div><div class="tw"><table><tr><th>#<th>Item<th>Qty<th>Rate<th>Amount</tr>${i.it.map((x,k)=>`<tr><td>${k+1}<td>${e(x.n)}<td>${x.q}<td>${f(x.p)}<td>${f(x.p*x.q)}</tr>`).join('')}</table></div><p style="text-align:right">Subtotal ${f(i.sub)}<br>CGST @${h}% ${f(i.t/2)}<br>SGST @${h}% ${f(i.t/2)}<br><b style="font-size:18px">Total ${f(i.tot)}</b></p><p>Proprietor: ${SH.prop}<br><small>Thank you for shopping with us!</small></p><div class="row np"><button onclick="dl('${i.no}')">Download PDF</button><a class="b" target="_blank" href="https://wa.me/91${ph}?text=${encodeURIComponent('Invoice '+i.no+' from '+SH.name+'. Total '+f(i.tot))}">WhatsApp</a><button class="g2" onclick="$('#m').style.display='none'">Close</button></div></div>`;$('#m').style.display='block'}
+/* admin */
+function admin(){if(!S.ad)return `<div class="card" style="max-width:380px;margin:auto"><h3>Admin login</h3><div class="row"><input id="au" placeholder="Username"></div><div class="row"><input id="aw" type="password" placeholder="Password"></div><button onclick="aLogin()">Login</button></div>`;
+const T=[['dash','Dashboard'],['prod','Products'],['offr','Offers and ads'],['bill','Offline billing'],['invs','Invoices'],['cust','Customers'],['gall','Gallery'],['set','Settings']];
+return `<div class="chips">${T.map(([k,l])=>`<button class="${S.at==k?'on':''}" onclick="S.at='${k}';draw()">${l}</button>`).join('')}<button class="g2" onclick="S.ad=false;draw()">Logout</button></div>`+A[S.at]()}
+function aLogin(){if($('#au').value==D.adm.u&&$('#aw').value==D.adm.p){S.ad=true;draw()}else toast('Wrong admin credentials')}
+const A={
+dash:()=>`<div class="grid">${[['Products',D.products.length],['Invoices',D.invoices.length],['Customers',D.customers.length],['Sales',f(D.invoices.reduce((a,i)=>a+i.tot,0))]].map(([l,v])=>`<div class="card"><div style="opacity:.7">${l}</div><h2 style="margin:0">${v}</h2></div>`).join('')}</div>`,
+prod:()=>`<div class="card"><b>Add product</b><div class="row"><input id="an" placeholder="Name"><input id="ac" placeholder="Category" list="cl"><input id="ap" type="number" placeholder="Price" style="width:90px"><input id="ae" placeholder="Emoji (optional)" style="width:120px"><input id="ao" type="number" placeholder="Offer %" style="width:90px"><input id="af" type="file" accept="image/*"><button onclick="addP2()">Add</button></div><datalist id="cl">${[...new Set(D.products.map(p=>p.c))].map(c=>`<option>${c}`).join('')}</datalist></div><div class="row"><input placeholder="Search products" oninput="S.aq=this.value;$('#pt').innerHTML=prow()"></div><div class="tw"><table><tr><th>Photo<th>Name<th>Category<th>Price<th>Offer %<th>Available<th></tr><tbody id="pt">${prow()}</tbody></table></div>`,
+offr:()=>`<div class="card"><b>Scrolling ads (shown on the shop page)</b><div class="row"><input id="adt" placeholder="e.g. Festival sale: 10% off on all snacks" style="flex:1;min-width:220px"><button onclick="addAd()">Publish ad</button></div><div class="tw"><table><tr><th>Ad text<th>Live<th></tr>${D.ads.map((a,k)=>`<tr><td>${e(a.t)}<td><input type="checkbox" ${a.on?'checked':''} onchange="D.ads[${k}].on=this.checked;save()"><td><button class="r" onclick="cf(this,()=>{D.ads.splice(${k},1);save();draw()})">Delete</button></tr>`).join('')}</table></div></div><div class="card"><b>Product offers</b><p>Set an offer % for single products in the Products tab, or apply one to a whole category:</p><div class="row"><select id="oc">${[...new Set(D.products.map(p=>p.c))].map(c=>`<option>${c}`).join('')}</select><input id="op" type="number" min="0" max="90" placeholder="Offer %" style="width:100px"><button onclick="catOff()">Apply</button></div><p>Products on offer: <b>${D.products.filter(p=>p.o>0).length}</b></p></div>`,
+bill:()=>`<div class="card"><b>Offline invoice builder</b><div class="row"><input id="bn" placeholder="Customer name"><input id="bp" placeholder="Phone"><input id="ba" placeholder="Address" style="flex:1"></div><div class="row"><input id="bi" list="pl" placeholder="Type product name" style="flex:1"><input id="bq" type="number" value="1" min="1" style="width:70px"><button onclick="bAdd()">Add item</button></div><datalist id="pl">${D.products.map(p=>`<option value="${e(p.n)}">`).join('')}</datalist><div class="tw" id="bl">${blh()}</div><div class="row">GST % <input id="bt" type="number" value="${D.tax}" style="width:70px"><select id="bm"><option>Cash<option>UPI<option>Card</select><button onclick="bGen()">Generate invoice</button></div></div>`,
+invs:()=>`<div class="tw"><table><tr><th>No<th>Date<th>Customer<th>Type<th>Total<th></tr>${D.invoices.map(i=>`<tr><td>${i.no}<td>${e(i.d)}<td>${e(i.c.n)}<td>${i.type}<td>${f(i.tot)}<td><button onclick="viewInv('${i.no}')">View</button> <button class="r" onclick="cf(this,()=>{D.invoices=D.invoices.filter(x=>x.no=='${i.no}'?0:1);save();draw()})">Delete</button></tr>`).join('')}</table></div>`,
+cust:()=>`<div class="tw"><table><tr><th>Name<th>Phone<th>Address<th>Orders<th>Spent<th></tr>${D.customers.map((c,k)=>{const o=D.invoices.filter(i=>i.c.ph==c.ph);return `<tr><td>${e(c.n)}<td>${e(c.ph)}<td>${e(c.a)}<td>${o.length}<td>${f(o.reduce((a,i)=>a+i.tot,0))}<td><button class="r" onclick="cf(this,()=>{D.customers.splice(${k},1);save();draw()})">Delete</button></tr>`}).join('')}</table></div>`,
+gall:()=>`<div class="card"><b>Add photo</b><div class="row"><input id="gt" placeholder="Caption"><input type="file" accept="image/*" onchange="upg(this)"></div></div><div class="grid">${D.gallery.map((g,k)=>`<div><div class="gt">${g.img?`<img src="${g.img}" alt="">`:g.e}</div>${e(g.t)} <button class="r" onclick="cf(this,()=>{D.gallery.splice(${k},1);save();draw()})">Delete</button></div>`).join('')}</div>`,
+set:()=>`<div class="card"><div class="row">Default GST % <input type="number" value="${D.tax}" onchange="D.tax=+this.value;save()" style="width:80px"></div><div class="row">Admin login <input id="su" value="${e(D.adm.u)}"><input id="sp" value="${e(D.adm.p)}"><button onclick="D.adm={u:$('#su').value,p:$('#sp').value};save();toast('Saved')">Save</button></div><div class="row"><button class="r" onclick="cf(this,()=>{D=fresh();save();draw()})">Delete</button> resets everything to demo data</div></div>`};
+function prow(){return D.products.filter(p=>p.n.toLowerCase().includes(S.aq.toLowerCase())).map(p=>`<tr><td>${p.img?`<img class="pt" src="${p.img}" alt=""> `:''}<label class="b g2" style="padding:4px 8px">📷<input type="file" accept="image/*" hidden onchange="pimg(${p.id},this)"></label>${p.img?` <button class="g2" onclick="up(${p.id},'img','');$('#pt').innerHTML=prow()">✕</button>`:''}<br><input value="${e(p.e)}" style="width:60px" onchange="up(${p.id},'e',this.value)"><td><input value="${e(p.n)}" onchange="up(${p.id},'n',this.value)"><td><input value="${e(p.c)}" onchange="up(${p.id},'c',this.value)"><td><input type="number" value="${p.p}" style="width:90px" onchange="up(${p.id},'p',+this.value)"><td><input type="number" min="0" max="90" value="${p.o||0}" style="width:70px" onchange="up(${p.id},'o',+this.value)"><td><input type="checkbox" ${p.u?'':'checked'} onchange="up(${p.id},'u',!this.checked)"><td><button class="r" onclick="cf(this,()=>{D.products=D.products.filter(x=>x.id!=${p.id});save();$('#pt').innerHTML=prow()})">Delete</button></tr>`).join('')}
+function up(id,k,v){P(id)[k]=v;save();toast('Updated')}
+function addP(){const n=$('#an').value.trim(),p=+$('#ap').value;if(!n||!(p>=0)||!$('#ap').value)return toast('Enter name and price');D.products.push({id:Math.max(0,...D.products.map(x=>x.id))+1,n,c:$('#ac').value.trim()||'General',e:$('#ae').value||'🛍️',p});save();draw();toast('Product added')}
+function blh(){const s=S.b.reduce((a,x)=>a+x.p*x.q,0);return `<table><tr><th>Item<th>Qty<th>Rate<th>Amount<th></tr>${S.b.map((x,k)=>`<tr><td>${e(x.n)}<td><input type="number" min="1" value="${x.q}" style="width:70px" onchange="S.b[${k}].q=+this.value||1;rl()"><td><input type="number" value="${x.p}" style="width:90px" onchange="S.b[${k}].p=+this.value||0;rl()"><td>${f(x.p*x.q)}<td><button class="r" onclick="S.b.splice(${k},1);rl()">✕</button></tr>`).join('')}</table><p>Subtotal: <b>${f(s)}</b></p>`}
+const rl=()=>$('#bl').innerHTML=blh();
+function bAdd(){const p=D.products.find(x=>x.n==$('#bi').value);if(!p)return toast('Pick a product from the list');if(p.u)return toast('This item is marked unavailable');const q=+$('#bq').value||1,x=S.b.find(x=>x.n==p.n);x?x.q+=q:S.b.push({n:p.n,q,p:ep(p)});$('#bi').value='';rl()}
+function bGen(){const n=$('#bn').value.trim(),ph=$('#bp').value.trim(),a=$('#ba').value.trim();if(!n||!S.b.length)return toast('Add customer name and at least one item');
+if(ph&&!D.customers.find(c=>c.ph==ph))D.customers.push({n,ph,a});const i=mk('Offline',{n,ph,a},S.b,+$('#bt').value||0,$('#bm').value);S.b=[];draw();viewInv(i)}
+function upg(inp){const fl=inp.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.gallery.push({t:$('#gt').value||'Photo',img:c.toDataURL('image/jpeg',.7)});save();draw()};im.src=r.result};r.readAsDataURL(fl)}
+function shrink(fl,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(fl)}
+function pimg(id,inp){const fl=inp.files[0];if(fl)shrink(fl,360,d=>{P(id).img=d;save();$('#pt').innerHTML=prow()})}
+function addP2(){const n=$('#an').value.trim(),v=$('#ap').value,fl=$('#af').files[0];if(!n||v==='')return toast('Enter name and price');const go2=img=>{D.products.push({id:Math.max(0,...D.products.map(x=>x.id))+1,n,c:$('#ac').value.trim()||'General',e:$('#ae').value||'🛒',p:+v,o:+$('#ao').value||0,img});save();draw();toast('Product added')};fl?shrink(fl,360,go2):go2('')}
+function addAd(){const t=$('#adt').value.trim();if(!t)return toast('Type the ad text');D.ads.push({t,on:1});save();draw();toast('Ad published')}
+function catOff(){const v=Math.min(90,Math.max(0,+$('#op').value||0)),c=$('#oc').value;D.products.forEach(p=>{if(p.c==c)p.o=v});save();draw();toast('Offer applied to '+c)}
+async function dl(no){const i=D.invoices.find(x=>x.no==no),dn=window.claude?await claude.use('downloads'):null;
+if(!dn){toast('Opening print dialog');return print()}
+if(!window.jspdf)return toast('PDF tool not loaded, please try again');
+const d=new window.jspdf.jsPDF(),R=s=>String(s==null?'':s).replace(/₹/g,'Rs. ');let y=16;
+const t=(s,x,a,z,b)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(z||10);d.text(R(s),x,y,{align:a||'left'})};
+t(SH.name,105,'center',18,1);y+=7;t(SH.addr+' | Ph: '+SH.ph,105,'center');y+=5;t('GSTIN: '+SH.gst,105,'center');y+=4;d.line(14,y,196,y);y+=7;
+t('Invoice: '+i.no,14,0,11,1);t('Bill to: '+i.c.n,120,0,11,1);y+=5;t(i.d+' | '+i.type+' | '+i.pay,14);t(i.c.ph||'',120);y+=5;t(i.c.a||'',120);y+=8;
+t('#',14,0,10,1);t('Item',24,0,10,1);t('Qty',140,'right',10,1);t('Rate',168,'right',10,1);t('Amount',196,'right',10,1);y+=2;d.line(14,y,196,y);y+=6;
+i.it.forEach((x,k)=>{if(y>270){d.addPage();y=20}t(String(k+1),14);t(x.n,24);t(String(x.q),140,'right');t(f(x.p),168,'right');t(f(x.p*x.q),196,'right');y+=6});
+d.line(14,y,196,y);y+=7;const h=i.tax/2;
+[['Subtotal',i.sub],['CGST @'+h+'%',i.t/2],['SGST @'+h+'%',i.t/2]].forEach(([l,v])=>{t(l,150,'right');t(f(v),196,'right');y+=6});
+t('Total',150,'right',12,1);t(f(i.tot),196,'right',12,1);y+=12;t('Proprietor: '+SH.prop,14);y+=5;t('Thank you for shopping with us!',14);
+try{await dn.save({filename:i.no+'.pdf',data:d.output('blob')})}catch(x){if(x.code!='declined')toast('Could not save: '+(x.code||'error'))}}
+draw();
+</script></body></html>

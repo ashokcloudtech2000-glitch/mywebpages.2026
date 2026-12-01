@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manikanta Colour Lab &amp; Studio</title>
+<meta name="description" content="Photo printing, studio portraits, wedding photography, albums and frames at Manikanta Colour Lab and Studio.">
+<style>
+:root{--bg:#fffaf3;--surface:#fff;--ink:#1f1b2d;--muted:#6b6678;--brand:#d6336c;--brand2:#f59f00;--line:#eadfd0;--dark:#1f1b2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121f;--surface:#1f1b2d;--ink:#f6f1ea;--muted:#b3adc2;--line:#332d47;--dark:#0e0c16}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:.3px}
+.logo span{color:var(--brand)}
+nav a{margin-left:20px;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--brand)}
+.hero{padding:72px 0 56px;background:linear-gradient(135deg,rgba(214,51,108,.12),rgba(245,159,0,.12))}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;background:var(--brand);color:#fff;padding:4px 12px;border-radius:99px;font-size:.8rem;margin-bottom:16px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 16px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);max-width:480px;margin:0 0 24px}
+.btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;margin:0 10px 10px 0}
+.btn.p{background:var(--brand);color:#fff}
+.btn.s{border:2px solid var(--brand);color:var(--brand)}
+.frame{aspect-ratio:4/5;min-height:340px;border-radius:18px;overflow:hidden;position:relative;background:#33243a;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+.frame img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.frame:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(20,12,25,.78))}
+.frame-caption{position:absolute;z-index:1;left:22px;right:22px;bottom:22px;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.3;text-shadow:0 2px 8px #000}
+.card{padding:0;overflow:hidden}
+.card-img{width:100%;height:155px;object-fit:cover;display:block;background:#f1e7ec}
+.card-body{padding:18px 20px 22px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.gal a{display:block;position:relative;aspect-ratio:1.12;border-radius:12px;overflow:hidden;background:#33243a}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gal a:hover img{transform:scale(1.06)}
+.gal span{position:absolute;inset:auto 0 0;padding:28px 12px 12px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+
+section{padding:64px 0}
+h2{font-size:1.8rem;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card .i{font-size:1.8rem}
+.card h3{margin:8px 0 6px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.alt{background:var(--surface);border-block:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.why b{display:block;font-size:2rem;color:var(--brand)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.steps div{counter-increment:s;padding:20px;border-left:4px solid var(--brand2);background:var(--surface);border-radius:8px}
+.steps div::before{content:"0" counter(s);font-weight:800;color:var(--brand2);display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.gal div{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:600;text-align:center;padding:10px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.contact ul{list-style:none;padding:0;margin:0}
+.contact li{padding:10px 0;border-bottom:1px solid var(--line)}
+form{display:grid;gap:12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface);color:var(--ink)}
+button{border:0;cursor:pointer;font:inherit}
+footer{background:var(--dark);color:#cfc9dc;text-align:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;padding:12px 18px;border-radius:99px;font-weight:600;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+@media(max-width:760px){.hero .wrap,.contact{grid-template-columns:1fr}.frame{max-width:360px;width:100%;margin:auto;min-height:320px}nav a:not(.cta){display:none}.card-img{height:180px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top">Manikanta <span>Colour Lab</span></a>
+  <nav><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#process">How it works</a><a href="#contact" class="cta">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Colour Lab &amp; Photo Studio</span>
+    <h1>Your memories, printed in <em>brilliant colour</em></h1>
+    <p>From passport photos to wedding albums, we bring your moments to life with sharp prints, beautiful frames and friendly service.</p>
+    <a class="btn p" href="#contact">Book a Shoot</a><a class="btn s" href="#services">Our Services</a>
+  </div>
+  <div class="frame">
+    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Professional camera used for studio photography" fetchpriority="high">
+    <div class="frame-caption">Manikanta Colour Lab &amp; Studio<br><span style="font-size:.88rem;font-weight:500">Capturing moments. Creating memories.</span></div>
+  </div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>What we do</h2><p class="sub">Everything you need for photos, under one roof.</p>
+  <div class="grid">
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Camera and photography equipment" loading="lazy"><div class="card-body"><div class="i">🖨️</div><h3>Photo Printing</h3><p>Digital prints in standard and custom sizes on quality photo paper.</p></div></div>
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Professional portrait photography" loading="lazy"><div class="card-body"><div class="i">🪪</div><h3>Passport &amp; ID Photos</h3><p>Quick, correctly sized photos for passports, visas, exams and ID cards.</p></div></div>
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Wedding photography and celebration" loading="lazy"><div class="card-body"><div class="i">💍</div><h3>Wedding &amp; Event Photography</h3><p>Candid and traditional coverage for weddings, engagements and functions.</p></div></div>
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Studio portrait session" loading="lazy"><div class="card-body"><div class="i">👨‍👩‍👧</div><h3>Studio Portraits</h3><p>Family, couple and individual portraits shot with professional lighting.</p></div></div>
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Printed photo album" loading="lazy"><div class="card-body"><div class="i">📖</div><h3>Albums &amp; Photo Books</h3><p>Custom-designed albums and photo books to keep your stories safe.</p></div></div>
+    <div class="card"><img class="card-img" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Framed photography display" loading="lazy"><div class="card-body"><div class="i">🖼️</div><h3>Frames &amp; Gifts</h3><p>Photo frames, enlargements and personalised gifts.</p></div></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap why">
+  <div><b>Sharp</b>High-quality colour prints</div>
+  <div><b>Fast</b>Quick turnaround on orders</div>
+  <div><b>Fair</b>Affordable, honest pricing</div>
+  <div><b>Local</b>Trusted by families nearby</div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>Gallery</h2><p class="sub">A visual showcase of photography, portraits and keepsakes.</p>
+  <div class="gal">
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Wedding photography" loading="lazy"><span>Weddings</span></a>
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Portrait photography" loading="lazy"><span>Portraits</span></a>
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Family photography" loading="lazy"><span>Family</span></a>
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Event celebration" loading="lazy"><span>Events</span></a>
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Photography and photo products" loading="lazy"><span>Photo Services</span></a>
+    <a href="#contact"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Framed photographs" loading="lazy"><span>Frames &amp; Gifts</span></a>
+  </div>
+</div></section>
+
+<section id="process" class="alt"><div class="wrap">
+  <h2>How it works</h2><p class="sub">Simple from start to finish.</p>
+  <div class="steps">
+    <div><b>Visit or call</b><br>Tell us what you need.</div>
+    <div><b>Shoot or share</b><br>Take photos in our studio or bring your files.</div>
+    <div><b>We process</b><br>Colour-correct, edit and print.</div>
+    <div><b>Collect</b><br>Pick up your finished photos.</div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Visit or contact us</h2><p class="sub">We'd love to hear from you.</p>
+  <div class="contact">
+    <ul>
+      <li>📍 <b>Address:</b> Beside MeeSeva, Thukkuguda X Road, opposite Mankhal, near Rama Devi Hospital, Tukkuguda, Telangana 501359</li>
+      <li>📞 <b>Phone:</b> <a href="tel:+919100435045">+91 91004 35045</a></li>
+      <li>🕘 <b>Hours:</b> Daily, 8:00 AM – 9:30 PM</li>
+      <li>🗺️ <a href="https://maps.app.goo.gl/ozS9FBFYpQRaYV5FA" target="_blank" rel="noopener"><b>Open in Google Maps →</b></a></li>
+    </ul>
+    <form id="f">
+      <input id="n" placeholder="Your name" required>
+      <select id="s"><option>Photo printing</option><option>Passport / ID photos</option><option>Wedding / event shoot</option><option>Studio portrait</option><option>Album / frames</option></select>
+      <textarea id="m" rows="3" placeholder="Your message"></textarea>
+      <button class="btn p" type="submit">Send on WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="y">2026</span> Manikanta Colour Lab &amp; Studio. All rights reserved.</footer>
+<a class="wa" id="wa" href="#contact">💬 WhatsApp</a>
+
+<script>
+var PHONE="919100435045"; // WhatsApp number from the business listing
+function link(t){return "https://wa.me/"+PHONE+"?text="+encodeURIComponent(t)}
+document.getElementById("wa").href=link("Hello, I'd like to enquire about your services.");
+document.getElementById("y").textContent=new Date().getFullYear();
+document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var t="Hello, I'm "+document.getElementById("n").value+". Service: "+document.getElementById("s").value+". "+document.getElementById("m").value;
+  window.open(link(t),"_blank");
+});
+</script>
+</body>
+</html>

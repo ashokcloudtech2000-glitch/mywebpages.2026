@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sri Venkateswara Groceries &amp; Kirana</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6ef;--cd:#fff;--tx:#1b2a1e;--mu:#667a6a;--pr:#1f7a3d;--hd:#14532d;--ac:#f2b705;--bd:#dde5d8;--rd:#c62d1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101611;--cd:#19211a;--tx:#e8efe9;--mu:#93a395;--pr:#2a8f4f;--hd:#0d2c18;--bd:#2a362b;--rd:#ff7a6b}}
+:root[data-theme=dark]{--bg:#101611;--cd:#19211a;--tx:#e8efe9;--mu:#93a395;--pr:#2a8f4f;--hd:#0d2c18;--bd:#2a362b;--rd:#ff7a6b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.45 Mukta,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+.w{max-width:1100px;margin:0 auto;padding:12px 14px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--hd);color:#fff}
+header .w,.sp{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lg{display:flex;gap:10px;align-items:center;font-size:28px}.lg b{font-size:16px;display:block;line-height:1.2;font-weight:800}.lg small{font-size:12px;opacity:.85;display:block}
+.hr{display:flex;gap:10px;align-items:center}.lk{color:#fff;text-decoration:none;font-weight:600}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:8px;padding:6px 12px}
+.b{background:var(--pr);color:#fff;border:0;font-weight:600;padding:8px 14px}
+header .b{background:var(--ac);color:#1b1b00}
+a.b{display:inline-block;text-align:center;text-decoration:none;border-radius:8px}
+.big{width:100%;margin-top:8px;padding:11px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+i{font-style:normal;background:var(--rd);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:13px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);font:inherit;margin:4px 0}
+.hero{background:var(--hd);color:#fff;border-radius:16px;padding:20px;margin-bottom:12px}
+.hero h1{margin:0 0 4px;font-size:clamp(22px,4vw,34px);font-weight:800;line-height:1.15}.hero p{margin:0 0 10px;opacity:.9}
+.chips,.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.ch{border-radius:99px;padding:6px 14px;white-space:nowrap}.ch.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.pc,.box{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.box{margin-bottom:12px}.box h2,.box h3{margin:0 0 6px}
+.pc{display:flex;flex-direction:column;gap:3px}.pc b{line-height:1.2}.em{font-size:40px;line-height:1.1}
+.pr{font-weight:800;font-size:18px;margin:2px 0 6px}small,.mu{color:var(--mu)}small{display:block}
+.oo{color:var(--rd);font-weight:600}
+.qt{display:flex;align-items:center;gap:8px}.qt span{min-width:20px;text-align:center;font-weight:600}.qt button{padding:2px 10px}
+.pc .qt{justify-content:space-between}.pc .qt button{background:var(--pr);color:#fff;border:0}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--cd);z-index:30;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto;box-shadow:-6px 0 30px #0005;transition:transform .25s}.dr.h{transform:translateX(110%);box-shadow:none}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ln>div:first-child{flex:1}
+.tot{font-size:18px;font-weight:800}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 120px}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:40;padding:14px}
+.md{background:var(--cd);border-radius:14px;padding:18px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+.c{text-align:center}table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left}
+#inv td:last-child,#inv th:last-child{text-align:right}td input{width:90px;margin:0}.ox{overflow-x:auto}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.kp .box{margin:0}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sc{max-height:60vh;overflow:auto}
+@media(max-width:760px){.pg{grid-template-columns:1fr}}
+.bd{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;color:#fff}
+.sN{background:#2563eb}.sP{background:#b7791f}.sD{background:#1f7a3d}.sC{background:var(--rd)}
+footer{background:var(--hd);color:#dfeee3;margin-top:20px}footer a{color:var(--ac)}footer p{margin:2px 0}
+.lgn{max-width:360px;margin:8vh auto;padding:14px}
+#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;max-width:90%}
+@media print{body>*:not(#mod){display:none!important}body::before{display:none}#mod .ov{position:static;background:none;padding:0}.md{background:#fff!important;color:#000!important;max-height:none}.md button{display:none}}
+</style></head><body><div id="app"></div><div id="mod"></div><div id="ts" hidden></div>
+<script>
+const $=s=>document.querySelector(s),M={};
+const ld=(k,d)=>{try{const v=localStorage.getItem('sv_'+k);if(v!=null)return JSON.parse(v)}catch(e){}return M[k]??d};
+const sv=(k,v)=>{M[k]=v;try{localStorage.setItem('sv_'+k,JSON.stringify(v))}catch(e){}};
+const ST={n:'SRI VENKATESWARA GROCERIES & KIRANA',a:'3-345 Nallapadu, Guntur, 522005',ph:'7075881589',g:'9963APR54623R25'};
+const inr=n=>'₹'+(+n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SEED=`Sona Masoori Rice|Rice & Grains|62|kg|200|5|🍚;Basmati Rice|Rice & Grains|115|kg|80|5|🌾;Wheat Atta|Rice & Grains|44|kg|120|0|🌾;Poha|Rice & Grains|58|kg|40|5|🍥;Toor Dal|Dals & Pulses|165|kg|60|0|🫘;Moong Dal|Dals & Pulses|130|kg|45|0|🫘;Chana Dal|Dals & Pulses|98|kg|50|0|🫘;Urad Dal|Dals & Pulses|140|kg|18|0|🫘;Sunflower Oil|Oils & Ghee|135|litre|70|5|🌻;Groundnut Oil|Oils & Ghee|190|litre|40|5|🥜;Pure Ghee|Oils & Ghee|340|500 g|25|12|🧈;Guntur Red Chilli Powder|Spices|145|500 g|60|5|🌶️;Turmeric Powder|Spices|38|100 g|80|5|🟡;Coriander Powder|Spices|52|200 g|60|5|🌿;Tamarind|Spices|60|250 g|35|0|🟤;Glucose Biscuits|Snacks|10|pack|150|18|🍪;Murukku|Snacks|55|200 g|30|12|🥨;Instant Noodles|Snacks|14|pack|100|12|🍜;Tea Powder|Beverages|120|250 g|50|5|🍵;Filter Coffee Powder|Beverages|185|200 g|30|5|☕;Drinking Water|Beverages|20|1 litre|120|18|💧;Milk|Dairy|28|500 ml|60|0|🥛;Curd|Dairy|35|500 g|40|0|🥣;Paneer|Dairy|85|200 g|15|0|🧀;Onion|Vegetables|35|kg|90|0|🧅;Tomato|Vegetables|30|kg|60|0|🍅;Potato|Vegetables|32|kg|70|0|🥔;Green Chilli|Vegetables|15|250 g|30|0|🫑;Detergent Powder|Household|120|kg|50|18|🧺;Bathing Soap|Household|38|pc|90|18|🧼;Toothpaste|Household|55|100 g|60|18|🪥`.split(';').map((r,i)=>{const[n,c,p,u,s,g,e]=r.split('|');return{id:i+1,n,c,p:+p,u,s:+s,g:+g,e}});
+const gP=()=>ld('P',SEED),gO=()=>ld('O',[]),gB=()=>ld('B',[]),fp=(P,id)=>P.find(x=>x.id==id);
+let cart=ld('cart',{}),q='',cat='All',dopen=0,tb='dash',bk={},ps='';
+const ct=()=>{const P=gP();let t=0,n=0;for(const id in cart){const p=fp(P,id);if(p){t+=p.p*cart[id];n+=cart[id]}}return{t,n}};
+const toast=m=>{const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>t.hidden=true,2600)};
+const modal=h=>{$('#mod').innerHTML=h?`<div class=ov><div class=md>${h}<button class=big data-a=close>Close</button></div></div>`:''};
+const qt=(id,n,f='')=>`<div class=qt><button data-a=${f}dec data-v=${id}>−</button><span>${n}</span><button data-a=${f}inc data-v=${id}>+</button></div>`;
+const wa=(ph,t)=>`https://wa.me/91${ph}?text=${encodeURIComponent(t)}`;
+
+/* ---------- CUSTOMER APP ---------- */
+const card=p=>{const n=cart[p.id]||0;return `<div class=pc><div class=em>${p.e}</div><b>${esc(p.n)}</b><small>per ${esc(p.u)}</small><div class=pr>${inr(p.p)}</div>${p.s<=0?'<span class=oo>Out of stock</span>':n?qt(p.id,n):`<button class=b data-a=inc data-v=${p.id}>Add to cart</button>`}</div>`};
+const grid=()=>{const L=gP().filter(p=>(cat=='All'||p.c==cat)&&p.n.toLowerCase().includes(q.toLowerCase()));$('#grid').innerHTML=L.map(card).join('')||'<p class=mu>No items match your search.</p>'};
+const cartHTML=()=>{const P=gP(),L=Object.keys(cart).map(id=>[fp(P,id),cart[id]]).filter(x=>x[0]);return L.length?L.map(([p,n])=>`<div class=ln><div>${p.e} ${esc(p.n)}<small>${inr(p.p)} per ${esc(p.u)}</small></div>${qt(p.id,n)}<b>${inr(p.p*n)}</b></div>`).join('')+`<div class="ln tot"><span>Total (incl. GST)</span><b>${inr(ct().t)}</b></div>`:'<p class=mu>Your cart is empty. Add items from the store.</p>'};
+function upd(){grid();$('#cc').textContent=ct().n;$('#cl').innerHTML=cartHTML();$('#cf').hidden=!ct().n}
+const cus=()=>{const cs=['All',...new Set(gP().map(p=>p.c))];return `<header><div class=w><div class=lg>🛒<div><b>${ST.n}</b><small>${ST.a}</small></div></div><div class=hr><a class=lk href="tel:${ST.ph}">Call ${ST.ph}</a><button class=b data-a=cart>Cart<i id=cc>0</i></button></div></div></header>
+<main class=w><div class=hero><h1>Your neighbourhood kirana, now online</h1><p>Order groceries for home delivery or pick them up at the store.</p><input placeholder="Search rice, dal, oil, soap…" data-c=q value="${esc(q)}"></div>
+<div class=chips>${cs.map(c=>`<button class="ch ${c==cat?'on':''}" data-a=cat data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div><div id=grid class=g></div>
+<div class=box style="margin-top:16px"><h3>Track your order</h3><div class=row><input id=tp placeholder="Phone number or order ID"><button class=b data-a=track style="flex:0 0 auto">Track order</button></div><div id=tr></div></div></main>
+<footer><div class=w><p><b>${ST.n}</b></p><p>${ST.a}</p><p>Phone: <a href="tel:${ST.ph}">${ST.ph}</a> · WhatsApp: <a href="${wa(ST.ph,'Hello! I have a query.')}" target=_blank rel=noopener>${ST.ph}</a></p><p>GSTIN: ${ST.g}</p><p><a href="#admin">Staff login</a></p></div></footer>
+<aside id=dr class="dr ${dopen?'':'h'}"><div class=sp><h3>Your cart</h3><button data-a=cart>Close</button></div><div id=cl></div><div id=cf hidden><input id=cn placeholder="Your name"><input id=cp placeholder="Phone (10 digits)" inputmode=numeric maxlength=10><select id=cm><option>Home delivery<option>Store pickup</select><textarea id=ca rows=2 placeholder="Delivery address"></textarea><select id=cy><option>Cash on delivery / pickup<option>UPI on delivery / pickup</select><button class="b big" data-a=place>Place order</button></div></aside>`};
+
+/* ---------- ADMIN & CASHIER APP ---------- */
+const NX={New:['Packed','Mark packed'],Packed:['Delivered','Mark delivered']};
+const kp=(l,v)=>`<div class=box><small>${l}</small><h2>${v}</h2></div>`;
+const dash=()=>{const B=gB(),O=gO(),P=gP(),d=new Date().toDateString(),td=x=>new Date(x.t).toDateString()==d,lo=P.filter(p=>p.s<=20),sum=L=>L.reduce((a,b)=>a+b.tot,0);
+return `<div class=kp>${kp('Today’s sales',inr(sum(B.filter(td))+sum(O.filter(x=>td(x)&&x.st=='Delivered'))))}${kp('Store bills today',B.filter(td).length)}${kp('New online orders',O.filter(x=>x.st=='New').length)}${kp('Low stock items',lo.length)}</div>
+<div class=box style="margin-top:12px"><h3>Low stock (20 or fewer)</h3>${lo.map(p=>`<span class="bd sC">${p.e} ${esc(p.n)}: ${p.s}</span> `).join('')||'<p class=mu>All items are well stocked.</p>'}</div>
+<div class="box ox"><h3>Recent store bills</h3><table>${B.slice(0,10).map(b=>`<tr><td>${b.id}<td>${new Date(b.t).toLocaleString('en-IN')}<td>${esc(b.n)}<td>${b.y}<td><b>${inr(b.tot)}</b><td><button data-a=binv data-v=${b.id}>View</button></tr>`).join('')||'<tr><td class=mu>No bills yet. Use Billing to create one.</tr>'}</table></div>`};
+const ord=()=>{const O=gO();return O.length?O.map(o=>{const n=NX[o.st];return `<div class=box><div class=sp><b>${o.id}</b><span class="bd s${o.st[0]}">${o.st}</span></div><small>${new Date(o.t).toLocaleString('en-IN')}</small><p>${esc(o.n)} · <a href="tel:${esc(o.ph)}">${esc(o.ph)}</a><br>${o.m}${o.a?': '+esc(o.a):''}<br>${o.y}</p><ul>${o.items.map(i=>`<li>${esc(i.n)} × ${i.q}</li>`).join('')}</ul><div class=sp><b>${inr(o.tot)}</b><div class=row>${n?`<button class=b data-a=st data-v="${o.id}|${n[0]}">${n[1]}</button><button data-a=st data-v="${o.id}|Cancelled">Cancel</button>`:''}<button data-a=oinv data-v=${o.id}>Invoice</button><a class=b href="${wa(o.ph,'Hello '+o.n+', your order '+o.id+' at '+ST.n+' is '+o.st+'.')}" target=_blank rel=noopener>WhatsApp</a></div></div></div>`}).join(''):'<p class=mu>No online orders yet. Orders placed in the customer app appear here.</p>'};
+const pos=()=>`<div class=pg><div class=box><h3>Products</h3><input placeholder="Search product…" data-c=ps value="${esc(ps)}"><div id=pl class=sc></div></div><div class=box><h3>Current bill</h3><div id=bl></div><input id=bn placeholder="Customer name (optional)"><div class=row><input id=bd type=number min=0 placeholder="Discount ₹" data-c=bd><select id=by><option>Cash<option>UPI<option>Card</select></div><button class="b big" data-a=pay>Complete bill and show invoice</button></div></div>`;
+const pl=()=>{$('#pl').innerHTML=gP().filter(p=>p.n.toLowerCase().includes(ps.toLowerCase())).map(p=>`<div class=ln><div>${p.e} ${esc(p.n)}<small>${inr(p.p)} per ${esc(p.u)} · stock ${p.s}</small></div><button class=b data-a=binc data-v=${p.id} ${p.s<1?'disabled':''}>Add</button></div>`).join('')};
+const bl=()=>{const P=gP();let s=0;const h=Object.keys(bk).map(id=>{const p=fp(P,id);if(!p)return'';s+=p.p*bk[id];return `<div class=ln><div>${esc(p.n)}<small>${inr(p.p)}</small></div>${qt(id,bk[id],'b')}<b>${inr(p.p*bk[id])}</b></div>`}).join('');const d=Math.min(+($('#bd')||{}).value||0,s);$('#bl').innerHTML=(h||'<p class=mu>Add products from the list.</p>')+`<div class="ln tot"><span>Total</span><b>${inr(s-d)}</b></div>`};
+const stk=()=>`<div class=box><h3>Add product</h3><div class=row><input id=an placeholder="Name"><input id=ac placeholder="Category"><input id=ap type=number placeholder="Price ₹"><input id=au placeholder="Unit (kg, pack…)"><input id=as type=number placeholder="Stock"><input id=ag type=number placeholder="GST %" value=0><input id=ae placeholder="Emoji" value="🛒"><button class=b data-a=add>Add product</button></div></div><div class="box ox"><h3>Prices and stock</h3><table><tr><th>Item<th>Category<th>Price ₹<th>Stock<th>GST %<th></tr>${gP().map(p=>`<tr><td>${p.e} ${esc(p.n)}<td>${esc(p.c)}<td><input type=number value=${p.p} data-c=ep data-v=${p.id}><td><input type=number value=${p.s} data-c=es data-v=${p.id}><td>${p.g}<td><button data-a=del data-v=${p.id}>Delete</button></tr>`).join('')}</table></div>`;
+const T=r=>r=='Admin'?[['dash','Dashboard'],['ord','Online orders'],['pos','Billing'],['stk','Stock']]:[['ord','Online orders'],['pos','Billing']];
+const adm=r=>{if(!r)return `<div class=lgn><div class=box><h2>Staff portal</h2><p class=mu>${ST.n}</p><select id=lr><option>Admin<option>Cashier</select><input id=lp type=password placeholder="PIN" inputmode=numeric><button class="b big" data-a=login>Log in</button><p><a href="#customer">Open customer app</a></p></div></div>`;
+if(r!='Admin'&&(tb=='dash'||tb=='stk'))tb='ord';
+return `<header><div class=w><div class=lg>🛒<div><b>${ST.n}</b><small>Staff portal: ${r}</small></div></div><div class=hr><a class=lk href="#customer">Customer app</a><button class=b data-a=out>Log out</button></div></div></header><div class="w tabs">${T(r).map(([k,l])=>`<button class="ch ${k==tb?'on':''}" data-a=tab data-v=${k}>${l}</button>`).join('')}</div><main class=w>${{dash,ord,pos,stk}[tb]()}</main>`};
+
+/* ---------- INVOICE ---------- */
+const inv=b=>{const sub=b.sub??b.tot,tx=b.items.reduce((a,i)=>a+i.q*i.p*i.g/(100+i.g),0)*b.tot/sub,d=b.d||0;
+modal(`<div id=inv><p class=c><b>${ST.n}</b><br>${ST.a}<br>Ph ${ST.ph} · GSTIN ${ST.g}</p><p class=c><b>TAX INVOICE</b></p><p>${b.id} · ${new Date(b.t).toLocaleString('en-IN')}<br>Customer: ${esc(b.n)}</p><table><tr><th>Item<th>Qty<th>Rate<th>Amount</tr>${b.items.map(i=>`<tr><td>${esc(i.n)}<td>${i.q}<td>${i.p}<td>${inr(i.q*i.p)}</tr>`).join('')}</table><table><tr><td>Subtotal<td>${inr(sub)}</tr>${d?`<tr><td>Discount<td>−${inr(d)}</tr>`:''}<tr><td>Taxable value<td>${inr(b.tot-tx)}</tr><tr><td>CGST + SGST (included)<td>${inr(tx)}</tr><tr><td><b>Total</b><td><b>${inr(b.tot)}</b></tr></table><p class=c>Payment: ${b.y}<br>Thank you, visit again!</p></div><button class="b big" data-a=prt>Print invoice</button>`)};
+
+/* ---------- ACTIONS ---------- */
+const A={
+inc(v){const p=fp(gP(),v);if(!p)return;const c=cart[v]||0;if(c>=p.s)return toast('Only '+p.s+' in stock');cart[v]=c+1;sv('cart',cart);upd()},
+dec(v){if(--cart[v]<=0)delete cart[v];sv('cart',cart);upd()},
+cart(){dopen=!dopen;$('#dr').classList.toggle('h',!dopen)},
+cat(v){cat=v;R()},
+track(){const v=$('#tp').value.trim().toLowerCase(),L=gO().filter(o=>v&&(o.ph==v||o.id.toLowerCase()==v));$('#tr').innerHTML=L.length?L.map(o=>`<div class=ln><div><b>${o.id}</b><small>${new Date(o.t).toLocaleDateString('en-IN')} · ${inr(o.tot)}</small></div><span class="bd s${o.st[0]}">${o.st}</span></div>`).join(''):'<p class=mu>No orders found. Check the phone number or order ID.</p>'},
+place(){const n=$('#cn').value.trim(),p=$('#cp').value.trim(),m=$('#cm').value,a=$('#ca').value.trim();
+if(!n||!/^\d{10}$/.test(p)||(m[0]=='H'&&!a))return toast('Enter your name, a 10-digit phone and the delivery address');
+const P=gP(),items=[];for(const id in cart){const x=fp(P,id);if(!x)continue;if(x.s<cart[id])return toast(x.n+': only '+x.s+' left');items.push({id:x.id,n:x.n,q:cart[id],p:x.p,g:x.g,u:x.u});x.s-=cart[id]}
+if(!items.length)return;const O=gO(),o={id:'ORD'+(1001+O.length),t:Date.now(),n,ph:p,m,a,y:$('#cy').value,items,tot:ct().t,st:'New'};
+sv('P',P);O.unshift(o);sv('O',O);cart={};sv('cart',cart);upd();
+modal(`<h3>Order placed</h3><p>Your order ID is <b>${o.id}</b>. Total ${inr(o.tot)}. We will confirm it shortly.</p><a class="b big" href="${wa(ST.ph,'Hello! I placed order '+o.id+' ('+inr(o.tot)+') at '+ST.n+'. Name: '+n)}" target=_blank rel=noopener>Send order on WhatsApp</a>`)},
+close(){modal('')},prt(){print()},
+login(){const r=$('#lr').value;if($('#lp').value!=(r=='Admin'?'1234':'0000'))return toast('Wrong PIN. Try again.');sv('role',r);tb=r=='Admin'?'dash':'ord';R()},
+out(){sv('role',null);R()},tab(v){tb=v;R()},
+st(v){const[id,s]=v.split('|'),O=gO(),o=O.find(x=>x.id==id);if(s=='Cancelled'){const P=gP();o.items.forEach(i=>{const p=fp(P,i.id);if(p)p.s+=i.q});sv('P',P)}o.st=s;sv('O',O);R()},
+oinv(v){inv(gO().find(x=>x.id==v))},binv(v){inv(gB().find(x=>x.id==v))},
+binc(v){const p=fp(gP(),v),c=bk[v]||0;if(!p||c>=p.s)return toast('No more stock available');bk[v]=c+1;bl()},
+bdec(v){if(--bk[v]<=0)delete bk[v];bl()},
+pay(){const P=gP(),items=[];let sub=0;for(const id in bk){const p=fp(P,id);if(!p||p.s<bk[id])return toast('Stock changed. Review the bill.');items.push({id:p.id,n:p.n,q:bk[id],p:p.p,g:p.g,u:p.u});p.s-=bk[id];sub+=p.p*bk[id]}
+if(!items.length)return toast('Add at least one product');const d=Math.min(+$('#bd').value||0,sub),B=gB(),b={id:'INV'+(1001+B.length),t:Date.now(),n:$('#bn').value.trim()||'Walk-in customer',items,sub,d,tot:sub-d,y:$('#by').value};
+sv('P',P);B.unshift(b);sv('B',B);bk={};R();inv(b)},
+add(){const g=id=>$('#'+id).value.trim(),n=g('an'),p=+g('ap');if(!n||!(p>0))return toast('Enter a name and a price');const P=gP();P.push({id:Math.max(0,...P.map(x=>x.id))+1,n,c:g('ac')||'Other',p,u:g('au')||'pc',s:+g('as')||0,g:+g('ag')||0,e:g('ae')||'🛒'});sv('P',P);R();toast('Product added')},
+del(v,t){if(!t.dataset.s){t.dataset.s=1;t.textContent='Sure?';return}sv('P',gP().filter(p=>p.id!=v));R()}};
+A.binc.name;
+const C={q(t){q=t.value;grid()},ps(t){ps=t.value;pl()},bd(){bl()},ep(t){const P=gP();fp(P,t.dataset.v).p=+t.value;sv('P',P)},es(t){const P=gP();fp(P,t.dataset.v).s=+t.value;sv('P',P)}};
+
+function R(){const h=location.hash.slice(1),r=ld('role',null);
+if(h=='admin'){$('#app').innerHTML=adm(r);if(r&&tb=='pos'){pl();bl()}}else{$('#app').innerHTML=cus();upd()}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v,t)});
+document.addEventListener('input',e=>{const f=C[e.target.dataset.c];if(f)f(e.target)});
+addEventListener('hashchange',()=>{scrollTo(0,0);R()});
+addEventListener('storage',()=>{cart=ld('cart',{});if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))R()});
+R();
+</script></body></html>

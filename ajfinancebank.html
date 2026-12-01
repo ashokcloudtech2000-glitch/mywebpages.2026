@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AJ Finance Bank – Banking made simple</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--mute:#5b6577;--pri:#0b3d91;--acc:#f28c18;--line:#e1e6ef;--hero:#0b3d91;--ok:#0a8a4a;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#eef2fb;--mute:#a3adc4;--pri:#6ea0ff;--line:#26314d;--hero:#12295e;--ok:#4cd08a;--bad:#ff7b7b}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#eef2fb;--mute:#a3adc4;--pri:#6ea0ff;--line:#26314d;--hero:#12295e;--ok:#4cd08a;--bad:#ff7b7b}
+*{box-sizing:border-box}html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+[hidden]{display:none!important}
+.top{background:var(--hero);color:#fff;font-size:13px;padding:6px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--pri);font-size:18px;text-decoration:none;cursor:pointer}
+.logo i{width:38px;height:38px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;margin:0 10px;font-size:15px;cursor:pointer}nav a:hover{color:var(--pri)}
+.hr{display:flex;gap:8px;align-items:center}.hr span{font-size:14px}
+.btn{background:var(--acc);color:#1a1200;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.o{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.s{padding:6px 12px;font-size:13px}.btn.d{background:var(--bad);color:#fff}
+.burger{display:none;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:44px 16px;align-items:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);margin:0 0 10px;line-height:1.15}.hero p{opacity:.9;margin:0 0 20px}
+.login{background:var(--card);color:var(--ink);border-radius:14px;padding:20px}.login h3{margin:0 0 12px}
+input,select{width:100%;padding:11px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px;font-family:inherit}
+.login .btn{width:100%}.login small{color:var(--mute);display:block;margin-top:8px}.login a,.lk{color:var(--pri);cursor:pointer;text-decoration:underline}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:-28px;position:relative}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;font-weight:600;font-size:14px;cursor:pointer}.q:hover{border-color:var(--pri)}.q span{display:block;font-size:26px;margin-bottom:4px}
+section{padding:40px 0}h2{font-size:26px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.rate{font-size:28px;font-weight:800;color:var(--pri)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px}.calc label,.fm label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}.calc input[type=range]{padding:0}
+.res{background:var(--hero);color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:4px}.res b{font-size:32px;color:#ffc477}
+.av{width:56px;height:56px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.tab{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:20px;cursor:pointer;white-space:nowrap;font-size:14px}.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.wl{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;padding-top:24px}.bal{background:var(--hero);color:#fff;padding:12px 20px;border-radius:12px}.bal b{display:block;font-size:26px;color:#ffc477}
+.fm{max-width:460px}.ts{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.cr{color:var(--ok);font-weight:700}.dr{color:var(--bad);font-weight:700}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pv{background:var(--bg);border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:16px}.mb{background:var(--card);border-radius:14px;padding:22px;width:100%;max-width:420px;max-height:90vh;overflow:auto;position:relative}
+.mb h3{margin:0 0 8px}.mb label{display:block;font-size:14px;color:var(--mute);margin-top:8px}.mb .btn{width:100%;margin-top:10px}.x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#14213d;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;font-size:14px}#toast.show{opacity:1}
+footer{background:#0a1a3a;color:#cfd8ec;padding:32px 0;font-size:14px}footer .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}footer h4{color:#fff;margin:0 0 8px}footer .c{margin-top:20px;border-top:1px solid #24365f;padding-top:14px;font-size:12px;opacity:.8}footer .lk{color:#ffc477}
+@media(max-width:760px){nav{display:none}nav.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--card);padding:10px 16px;border-bottom:1px solid var(--line)}nav.open a{margin:8px 0}.burger{display:block}.hero .wrap,.calc{grid-template-columns:1fr}.hr span{display:none}}
+@media print{header,.top,.tabs,footer,.wl .btn,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><span>📞 Toll Free: 1800-000-0000 &nbsp;|&nbsp; ✉ care@ajfinancebank.in</span><span>Customer Care 24×7</span></div>
+<header><div class="wrap nav">
+<a class="logo" onclick="showApp(false);scrollTo(0,0)"><i>AJ</i>AJ FINANCE BANK</a>
+<nav id="nv"><a onclick="goSec('products')">Personal</a><a onclick="goSec('loans')">Loans</a><a onclick="goSec('calc')">EMI Calculator</a><a onclick="goSec('about')">About Us</a><a onclick="contact()">Contact</a></nav>
+<div class="hr" id="hr"></div><button class="burger" onclick="$('#nv').classList.toggle('open')">☰</button>
+</div></header>
+
+<div id="site">
+<div class="hero"><div class="wrap">
+<div><h1>Your trusted partner in every financial step</h1>
+<p>Savings, loans, deposits and digital banking — from Tadepalligudem to every corner of India.</p>
+<button class="btn" onclick="regForm()">Open an Account</button>
+<button class="btn o" style="color:#fff;border-color:#fff;margin-left:8px" onclick="goSec('calc')">Check EMI</button></div>
+<div class="login"><h3>🔒 Net Banking Login</h3>
+<form id="hf"><input id="uid" name="i" placeholder="Customer ID" autocomplete="off" required>
+<input type="password" name="p" placeholder="Password" autocomplete="off" required>
+<button class="btn">Login</button></form>
+<small>New user? <a onclick="regForm()">Register</a> · Try demo: ID <b>demo</b> / password <b>demo123</b><br>Admin panel: ID <b>admin</b> / password <b>admin123</b></small></div>
+</div></div>
+
+<div class="wrap">
+<div class="quick">
+<div class="q" onclick="apply('ov')"><span>🏦</span>Accounts</div><div class="q" onclick="apply('tr')"><span>📲</span>Fund Transfer</div><div class="q" onclick="apply('fd')"><span>💰</span>Fixed Deposit</div>
+<div class="q" onclick="apply('ln')"><span>🏠</span>Loans</div><div class="q" onclick="apply('bl')"><span>🧾</span>Bill Pay</div><div class="q" onclick="apply('st')"><span>📄</span>Statement</div>
+</div>
+
+<section id="products"><h2>Accounts & Services</h2><p class="sub">Simple products with transparent charges.</p>
+<div class="grid">
+<div class="card"><h3>Savings Account</h3><div class="rate">3.5% p.a.</div><p>Open online in a minute. Min. deposit ₹500.</p><button class="btn s" onclick="regForm()">Open now</button></div>
+<div class="card"><h3>Fixed Deposit</h3><div class="rate">up to 7.25%</div><p>6 months to 5 years, quarterly compounding.</p><button class="btn s" onclick="apply('fd')">Book FD</button></div>
+<div class="card"><h3>Fund Transfer</h3><div class="rate">24×7</div><p>Send money to any account with OTP security.</p><button class="btn s" onclick="apply('tr')">Transfer</button></div>
+<div class="card"><h3>Bill Payments</h3><div class="rate">Instant</div><p>Mobile, electricity, DTH and water bills.</p><button class="btn s" onclick="apply('bl')">Pay bills</button></div>
+</div></section>
+
+<section id="loans"><h2>Loans</h2><p class="sub">Quick approvals, minimal paperwork. *Indicative demo rates.</p>
+<div class="grid" id="lg"></div></section>
+
+<section id="calc"><h2>EMI Calculator</h2><p class="sub">Plan your loan in seconds.</p>
+<div class="calc card">
+<div>
+<label>Loan amount: ₹<span id="av">500000</span></label><input id="a" type="range" min="50000" max="10000000" step="50000" value="500000">
+<label>Interest rate: <span id="rv">9</span>% p.a.</label><input id="r" type="range" min="5" max="18" step="0.25" value="9">
+<label>Tenure: <span id="tv">5</span> years</label><input id="t" type="range" min="1" max="30" value="5">
+</div>
+<div class="res"><span>Monthly EMI</span><b id="emi">₹0</b><span style="font-size:14px">Total interest: <span id="int">₹0</span></span><span style="font-size:14px">Total payable: <span id="tot">₹0</span></span><button class="btn s" style="margin-top:10px" onclick="apply('ln')">Apply for a loan</button></div>
+</div></section>
+
+<section id="about"><h2>About AJ Finance Bank</h2><p class="sub">Rooted in Tadepalligudem, built on trust.</p>
+<div class="grid">
+<div class="card"><div class="av">A</div><h3>Ashokreddy</h3><p>Founder</p></div>
+<div class="card"><div class="av">J</div><h3>Jhansi</h3><p>Co-Founder</p></div>
+<div class="card"><h3>Head Office</h3><p>AJ Finance Bank, Tadepalligudem, West Godavari, Andhra Pradesh.</p><button class="btn s" onclick="contact()">Write to us</button></div>
+</div></section>
+</div>
+</div>
+
+<div id="app" hidden></div>
+
+<footer><div class="wrap"><div class="g">
+<div><h4>AJ FINANCE BANK</h4>Founder: Ashokreddy<br>Co-Founder: Jhansi<br>Tadepalligudem</div>
+<div><h4>Quick Links</h4><a class="lk" onclick="goSec('products')">Accounts</a><br><a class="lk" onclick="goSec('loans')">Loans</a><br><a class="lk" onclick="goSec('calc')">EMI Calculator</a></div>
+<div><h4>Support</h4>1800-000-0000<br>care@ajfinancebank.in<br><a class="lk" onclick="contact()">Contact / Grievance</a><br><a class="lk" onclick="adminForm()">🛡 Admin Login</a></div>
+</div><div class="c">© 2026 AJ Finance Bank. Demo design – not a real bank; no real money or personal data should be entered. Never share OTP, PIN or password.</div></div></footer>
+
+<div class="md" id="md" hidden onclick="if(event.target===this)closeM()"><div class="mb"><button class="x" onclick="closeM()">×</button><h3 id="mt"></h3><div id="mc"></div></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>'₹'+(+n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emi=(P,r,n)=>{r/=1200;return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n};
+const dt=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'});
+let db,me=null,adm=false,tab='ov',preLoan='Personal Loan',memo=null;
+function seed(){return{seq:1,users:{demo:{id:'demo',name:'Demo Customer',pass:'demo123',phone:'9000000000',acct:'40001000001',bal:25000,txns:[{d:Date.now()-2592e5,t:'CR',a:25000,n:'Opening deposit',b:25000}],fds:[],loans:[]}}}}
+function load(){try{const s=localStorage.getItem('ajfb');if(s)return JSON.parse(s)}catch(e){}return memo||seed()}
+function save(){memo=db;try{localStorage.setItem('ajfb',JSON.stringify(db))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',4500)}
+function modal(t,h){$('.mb').style.maxWidth='';$('#mt').textContent=t;$('#mc').innerHTML=h;$('#md').hidden=false}
+function closeM(){$('#md').hidden=true}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function form(sel,fn){$(sel).onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.target)),e.target)}}
+function goSec(id){showApp(false);$('#nv').classList.remove('open');setTimeout(()=>$('#'+id).scrollIntoView(),30)}
+function tx(u,t,a,n){u.bal=Math.round((u.bal+(t=='CR'?a:-a))*100)/100;u.txns.unshift({d:Date.now(),t,a,n,b:u.bal});save()}
+
+/* header + views */
+function hdr(){$('#hr').innerHTML=(me||adm)?`<span>Hi, ${adm?'Admin':esc(me.name.split(' ')[0])}</span><button class="btn s" onclick="showApp(true)">Dashboard</button><button class="btn o s" onclick="logout()">Logout</button>`:`<button class="btn o s" onclick="adminForm()">🛡 Admin</button><button class="btn o s" onclick="loginForm()">Login</button><button class="btn s" onclick="regForm()">Open Account</button>`}
+function showApp(b){if(b&&!me&&!adm)return loginForm();$('#site').hidden=b;$('#app').hidden=!b;if(b)app();hdr();scrollTo(0,0)}
+function apply(k){if(!me){toast('Please login or open an account first');return loginForm()}tab=k;showApp(true)}
+function logout(){me=null;adm=false;showApp(false);toast('Logged out safely')}
+
+/* auth */
+function doLogin(i,p){if(i.trim().toLowerCase()==='admin'){if(p!=='admin123')return toast('Invalid admin credentials');adm=true;me=null;aTab='ds';closeM();toast('Admin login successful');return showApp(true)}const u=db.users[i.trim().toLowerCase()];if(!u||u.pass!==p)return toast('Invalid Customer ID or password');if(u.frozen)return toast('This account is frozen. Please contact the bank.');adm=false;me=u;closeM();toast('Welcome back, '+u.name);tab='ov';showApp(true)}
+form('#hf',d=>doLogin(d.i,d.p));
+function loginForm(){modal('Net Banking Login',`<form id="lf"><label>Customer ID<input name="i" required></label><label>Password<input name="p" type="password" required></label><button class="btn">Login</button></form><p class="sub" style="margin-top:10px;font-size:13px">No account? <a class="lk" onclick="regForm()">Open one</a> · Demo: demo / demo123</p>`);form('#lf',d=>doLogin(d.i,d.p))}
+function adminForm(){modal('🛡 Admin Login',`<form id="af"><label>Admin ID<input name="i" value="admin" required></label><label>Password<input name="p" type="password" required autofocus></label><button class="btn">Login as Admin</button></form><p class="sub" style="margin-top:10px;font-size:13px">Demo password: admin123</p>`);form('#af',d=>doLogin(d.i,d.p))}
+function regForm(){modal('Open Savings Account',`<form id="rf"><label>Full name<input name="n" required minlength="3"></label><label>Mobile number<input name="p" required pattern="[6-9][0-9]{9}" maxlength="10" inputmode="numeric"></label><label>Create password (min 6)<input name="w" type="password" required minlength="6"></label><label>Opening deposit (₹, min 500)<input name="d" type="number" min="500" value="1000" required></label><button class="btn">Create Account</button></form>`);
+form('#rf',d=>{let id;do{id='aj'+(100000+Math.floor(Math.random()*900000))}while(db.users[id]);const acct='4000'+(1000000+ ++db.seq);const dep=+d.d;
+db.users[id]={id,name:d.n.trim(),pass:d.w,phone:d.p,acct,bal:0,txns:[],fds:[],loans:[]};tx(db.users[id],'CR',dep,'Opening deposit');
+modal('🎉 Account Created',`<p>Welcome, <b>${esc(d.n)}</b>!</p><div class="pv">Customer ID: <b>${id.toUpperCase()}</b><br>Account No: <b>${acct}</b><br>Balance: <b>${inr(dep)}</b></div><p class="sub">Note down your Customer ID. Use it with your password to login.</p><button class="btn" onclick="doLogin('${id}','${esc(d.w).replace(/'/g,"\\'")}')">Go to my dashboard</button>`)})}
+function contact(){modal('Contact AJ Finance Bank',`<p class="sub">Tadepalligudem · 1800-000-0000</p><form id="cf"><label>Your name<input name="n" required></label><label>Message<input name="m" required></label><button class="btn">Send</button></form>`);form('#cf',d=>{db.msgs.push({n:d.n,m:d.m,d:Date.now()});save();closeM();toast('Thanks '+d.n+'! We will get back to you soon.')})}
+
+/* dashboard */
+function app(){if(adm)return adminApp();const u=me;$('#app').innerHTML=`<div class="wrap"><div class="wl"><div><h2>Welcome, ${esc(u.name)}</h2><p class="sub" style="margin:0">Customer ID ${u.id.toUpperCase()} · A/C ${u.acct}</p></div><div class="bal">Available balance<b>${inr(u.bal)}</b></div></div>
+<div class="tabs">${[['ov','Overview'],['tr','Fund Transfer'],['dep','Add Money'],['fd','Fixed Deposit'],['ln','Loans'],['bl','Bill Pay'],['st','Statement']].map(([k,l])=>`<button class="tab ${tab==k?'on':''}" onclick="tab='${k}';app()">${l}</button>`).join('')}</div>
+<div class="card" id="pane" style="margin-bottom:30px"></div></div>`;panes[tab]()}
+const rows=l=>l.length?`<div class="ts"><table><tr><th>Date</th><th>Description</th><th>Amount</th><th>Balance</th></tr>${l.map(x=>`<tr><td>${dt(x.d)}</td><td>${esc(x.n)}</td><td class="${x.t=='CR'?'cr':'dr'}">${x.t=='CR'?'+':'−'}${inr(x.a)}</td><td>${inr(x.b)}</td></tr>`).join('')}</table></div>`:'<p class="sub">No transactions found.</p>';
+const sync=()=>{save();app()};
+const panes={
+ov(){const f=me.fds.reduce((s,x)=>s+x.P,0),l=me.loans.reduce((s,x)=>s+x.out,0);
+$('#pane').innerHTML=`<div class="grid" style="margin-bottom:16px"><div class="card"><p>Savings balance</p><div class="rate">${inr(me.bal)}</div></div><div class="card"><p>Fixed deposits (${me.fds.length})</p><div class="rate">${inr(f)}</div></div><div class="card"><p>Loan outstanding</p><div class="rate">${inr(l)}</div></div></div><h3>Recent transactions</h3>${rows(me.txns.slice(0,5))}`},
+tr(){$('#pane').innerHTML=`<h3>Fund Transfer</h3><form id="f" class="fm"><label>Beneficiary account number<input name="to" required pattern="[0-9]{9,18}" inputmode="numeric"></label><label>Beneficiary name<input name="bn" required></label><label>IFSC (only for other banks)<input name="ifsc" placeholder="Blank for AJ Finance Bank accounts"></label><label>Amount (₹)<input name="a" type="number" min="1" step="0.01" required></label><label>Remarks<input name="r" maxlength="40"></label><label id="ol" hidden>Enter OTP<input name="o" inputmode="numeric" maxlength="6"></label><button class="btn" id="sb">Get OTP</button></form><p class="sub" style="margin-top:10px">Daily limit ₹1,00,000. Demo: the OTP appears on screen.</p>`;
+let otp=null;form('#f',d=>{const a=+d.a,rc=Object.values(db.users).find(x=>x.acct===d.to);
+if(!otp){if(d.to===me.acct)return toast('You cannot transfer to your own account');if(!rc&&!/^[A-Z]{4}0[A-Z0-9]{6}$/i.test(d.ifsc||''))return toast('Enter a valid IFSC for other-bank accounts');if(a>me.bal)return toast('Insufficient balance');
+const k=new Date().toDateString(),out=me.txns.filter(x=>x.t=='DR'&&x.n.startsWith('Transfer')&&new Date(x.d).toDateString()==k).reduce((s,x)=>s+x.a,0);if(out+a>100000)return toast('Daily transfer limit exceeded');
+otp=String(100000+Math.floor(Math.random()*900000));toast('Demo OTP: '+otp);$('#ol').hidden=false;$('#sb').textContent='Confirm & Pay';return}
+if(d.o!==otp)return toast('Incorrect OTP');
+tx(me,'DR',a,`Transfer to ${d.bn} (${d.to})${d.r?' – '+d.r:''}`);if(rc)tx(rc,'CR',a,`Received from ${me.name} (${me.acct})`);toast(inr(a)+' sent to '+d.bn);tab='st';sync()})},
+dep(){$('#pane').innerHTML=`<h3>Add Money</h3><form id="f" class="fm"><label>Amount (₹, max 1,00,000)<input name="a" type="number" min="100" max="100000" required></label><label>Source<select name="m"><option>UPI</option><option>Debit Card</option><option>Net Banking</option><option>Cash Deposit</option></select></label><button class="btn">Add Money</button></form>`;
+form('#f',d=>{tx(me,'CR',+d.a,'Deposit via '+d.m);toast(inr(d.a)+' added');sync()})},
+fd(){const R=db.rates.fd;
+$('#pane').innerHTML=`<h3>Book a Fixed Deposit</h3><form id="f" class="fm"><label>Amount (₹, min 1,000)<input name="a" id="fa" type="number" min="1000" value="10000" required></label><label>Tenure<select name="m" id="fm">${[[6,'6 months'],[12,'1 year'],[24,'2 years'],[60,'5 years']].map(([m,l])=>`<option value="${m}" ${m==12?'selected':''}>${l} – ${(+R[m]).toFixed(2)}%</option>`).join('')}</select></label><div class="pv" id="fp"></div><button class="btn">Book FD</button></form>
+<h3 style="margin-top:24px">My deposits</h3>${me.fds.length?`<div class="ts"><table><tr><th>Amount</th><th>Rate</th><th>Matures</th><th>Maturity value</th><th></th></tr>${me.fds.map(x=>`<tr><td>${inr(x.P)}</td><td>${x.r}%</td><td>${new Date(x.start+x.m*2629800000).toLocaleDateString('en-IN',{dateStyle:'medium'})}</td><td>${inr(x.P*Math.pow(1+x.r/400,x.m/3))}</td><td><button class="btn d s" onclick="breakFD(${x.id})">Break</button></td></tr>`).join('')}</table></div>`:'<p class="sub">No deposits yet.</p>'}`;
+const pv=()=>{const P=+$('#fa').value||0,m=+$('#fm').value;$('#fp').innerHTML=`Maturity value: <b>${inr(P*Math.pow(1+R[m]/400,m/3))}</b>`};$('#fa').oninput=$('#fm').onchange=pv;pv();
+form('#f',d=>{const P=+d.a,m=+d.m;if(P>me.bal)return toast('Insufficient balance');tx(me,'DR',P,`FD booked for ${m} months`);me.fds.push({id:Date.now(),P,r:R[m],m,start:Date.now()});toast('FD booked successfully');sync()})},
+ln(){const L=db.rates.loan;
+$('#pane').innerHTML=`<h3>Apply for a Loan</h3><form id="f" class="fm"><label>Loan type<select name="t" id="lt">${Object.keys(L).map(k=>`<option ${k==preLoan?'selected':''}>${k}</option>`).join('')}</select></label><label>Amount (₹10,000 – 1 crore)<input name="a" id="la" type="number" min="10000" max="10000000" value="200000" required></label><label>Tenure (years)<input name="y" id="ly" type="number" min="1" max="30" value="3" required></label><div class="pv" id="lp"></div><button class="btn">Submit application</button></form>
+<h3 style="margin-top:24px">My loans</h3>${me.loans.length?`<div class="ts"><table><tr><th>Loan</th><th>EMI</th><th>Paid</th><th>Outstanding</th><th></th></tr>${me.loans.map(x=>`<tr><td>${x.t}<br><small>${inr(x.P)} @ ${x.r}%</small></td><td>${inr(x.emi)}</td><td>${x.paid}/${x.n}</td><td>${inr(x.out)}</td><td>${x.out>0?`<button class="btn s" onclick="payEMI(${x.id})">Pay EMI</button>`:'✔ Closed'}</td></tr>`).join('')}</table></div>`:'<p class="sub">No loans yet.</p>'}<h3 style="margin-top:24px">My applications</h3>${(a=>a.length?`<div class="ts"><table><tr><th>Date</th><th>Loan</th><th>Amount</th><th>Status</th></tr>${a.map(x=>`<tr><td>${dt(x.d)}</td><td>${x.t}</td><td>${inr(x.P)}</td><td class="${x.s=='Approved'?'cr':x.s=='Rejected'?'dr':''}">${x.s}</td></tr>`).join('')}</table></div>`:'<p class="sub">No applications yet.</p>')(db.apps.filter(x=>x.uid==me.id).sort((p,q)=>q.d-p.d))}`;
+const pv=()=>{const r=L[$('#lt').value],P=+$('#la').value||0,n=(+$('#ly').value||1)*12,e=emi(P,r,n);$('#lp').innerHTML=`Rate <b>${r}%</b> · EMI <b>${inr(e)}</b>/month · Total interest <b>${inr(e*n-P)}</b>`};$('#lt').onchange=$('#la').oninput=$('#ly').oninput=pv;pv();
+form('#f',d=>{const r=L[d.t],P=+d.a,n=+d.y*12;if(P>me.bal*50+100000)return toast('Amount exceeds your eligibility. Try a lower amount.');const e=emi(P,r,n);
+db.apps.push({id:Date.now(),uid:me.id,t:d.t,P,r,n,emi:Math.round(e*100)/100,s:'Pending',d:Date.now()});save();toast('Application submitted. Awaiting bank approval.');sync()})},
+bl(){$('#pane').innerHTML=`<h3>Pay Bills</h3><form id="f" class="fm"><label>Category<select name="c"><option>Mobile Recharge</option><option>Electricity</option><option>DTH</option><option>Water</option></select></label><label>Mobile / Consumer number<input name="n" required></label><label>Amount (₹)<input name="a" type="number" min="10" step="0.01" required></label><button class="btn">Pay Now</button></form>`;
+form('#f',d=>{const a=+d.a;if(a>me.bal)return toast('Insufficient balance');tx(me,'DR',a,`Bill payment – ${d.c} (${d.n})`);toast('Payment successful');sync()})},
+st(){$('#pane').innerHTML=`<div class="row noprint"><select id="sf" style="width:auto"><option value="">All</option><option value="CR">Credits</option><option value="DR">Debits</option></select><input id="sq" placeholder="Search description" style="width:200px"><button class="btn o s" onclick="print()">🖨 Print</button></div><div id="sl"></div>`;
+const r=()=>{const q=$('#sq').value.toLowerCase(),f=$('#sf').value;$('#sl').innerHTML=rows(me.txns.filter(x=>(!f||x.t==f)&&x.n.toLowerCase().includes(q)))};$('#sf').onchange=$('#sq').oninput=r;r()}};
+function breakFD(id){const x=me.fds.find(f=>f.id==id),y=(Date.now()-x.start)/31557600000,v=x.P*(1+Math.max(x.r-1,0)/100*y);me.fds=me.fds.filter(f=>f.id!=id);tx(me,'CR',Math.round(v*100)/100,'FD closed (premature)');toast('FD closed. '+inr(v)+' credited');app()}
+function payEMI(id){const l=me.loans.find(x=>x.id==id);if(l.emi>me.bal)return toast('Insufficient balance for EMI');const i=l.out*l.r/1200,p=Math.min(l.out,l.emi-i);l.out=Math.max(0,Math.round((l.out-p)*100)/100);l.paid++;if(l.paid>=l.n)l.out=0;tx(me,'DR',l.emi,`EMI – ${l.t} (${l.paid}/${l.n})`);toast('EMI paid');app()}
+
+/* ADMIN PANEL */
+let aTab='ds',aq='',lq='';
+const U=()=>Object.values(db.users),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),gu=id=>db.users[id];
+const all=()=>U().flatMap(u=>u.txns.map(x=>({...x,u}))).sort((a,b)=>b.d-a.d);
+const trs=l=>l.length?`<div class="ts"><table><tr><th>Date</th><th>Customer</th><th>Description</th><th>Amount</th></tr>${l.map(x=>`<tr><td>${dt(x.d)}</td><td>${esc(x.u.name)}</td><td>${esc(x.n)}</td><td class="${x.t=='CR'?'cr':'dr'}">${x.t=='CR'?'+':'−'}${inr(x.a)}</td></tr>`).join('')}</table></div>`:'<p class="sub">No transactions.</p>';
+function adminApp(){const T=[['ds','Dashboard'],['cu','Customers'],['lg','All Transactions'],['ln','Loans & FDs'],['lr','Loan Requests ('+db.apps.filter(a=>a.s=='Pending').length+')'],['rt','Rate Settings'],['ms','Messages ('+db.msgs.length+')']];
+$('#app').innerHTML=`<div class="wrap"><div class="wl"><div><h2>🛡 Admin Panel</h2><p class="sub" style="margin:0">AJ Finance Bank · Founder Ashokreddy · Co-Founder Jhansi</p></div></div><div class="tabs">${T.map(([k,l])=>`<button class="tab ${aTab==k?'on':''}" onclick="aTab='${k}';app()">${l}</button>`).join('')}</div><div class="card" id="pane" style="margin-bottom:30px"></div></div>`;AP[aTab]()}
+const AP={
+ds(){const u=U(),t=all(),k=new Date().toDateString();
+$('#pane').innerHTML=`<div class="grid" style="margin-bottom:16px">${[['Customers',u.length],['Frozen accounts',u.filter(x=>x.frozen).length],['Total deposits',inr(sum(u,x=>x.bal))],['Fixed deposits',inr(sum(u,x=>sum(x.fds,f=>f.P)))],['Loans outstanding',inr(sum(u,x=>sum(x.loans,l=>l.out)))],['Transactions today',t.filter(x=>new Date(x.d).toDateString()==k).length]].map(([a,b])=>`<div class="card"><p>${a}</p><div class="rate" style="font-size:22px">${b}</div></div>`).join('')}</div><h3>Latest activity</h3>${trs(t.slice(0,8))}`},
+cu(){$('#pane').innerHTML=`<div class="row"><input id="aq" placeholder="Search name, ID, account or mobile" value="${esc(aq)}" style="max-width:340px"><button class="btn o s" onclick="expCust()">⬇ Export CSV</button></div><div id="cl"></div>`;
+const r=()=>{aq=$('#aq').value;const q=aq.toLowerCase(),l=U().filter(x=>[x.name,x.id,x.acct,x.phone].join(' ').toLowerCase().includes(q));
+$('#cl').innerHTML=l.length?`<div class="ts"><table><tr><th>Customer</th><th>A/C</th><th>Balance</th><th>Status</th><th>Actions</th></tr>${l.map(x=>`<tr><td>${esc(x.name)}<br><small>${x.id.toUpperCase()} · ${esc(x.phone)}</small></td><td>${x.acct}</td><td>${inr(x.bal)}</td><td class="${x.frozen?'dr':'cr'}">${x.frozen?'Frozen':'Active'}</td><td><div class="row" style="margin:0"><button class="btn o s" onclick="viewC('${x.id}')">View</button><button class="btn o s" onclick="adj('${x.id}')">Adjust</button><button class="btn o s" onclick="frz('${x.id}')">${x.frozen?'Unfreeze':'Freeze'}</button><button class="btn o s" onclick="rpw('${x.id}')">Reset PW</button><button class="btn d s" onclick="delC('${x.id}')">Delete</button></div></td></tr>`).join('')}</table></div>`:'<p class="sub">No customers found.</p>'};$('#aq').oninput=r;r()},
+lg(){$('#pane').innerHTML=`<div class="row"><input id="lq" placeholder="Search customer or description" value="${esc(lq)}" style="max-width:340px"><button class="btn o s" onclick="expTx()">⬇ Export CSV</button></div><div id="ll"></div>`;
+const r=()=>{lq=$('#lq').value;const q=lq.toLowerCase();$('#ll').innerHTML=trs(all().filter(x=>(x.u.name+' '+x.n).toLowerCase().includes(q)).slice(0,100))};$('#lq').oninput=r;r()},
+ln(){const L=U().flatMap(u=>u.loans.map(l=>({...l,u}))),F=U().flatMap(u=>u.fds.map(f=>({...f,u})));
+$('#pane').innerHTML=`<h3>Loans</h3>${L.length?`<div class="ts"><table><tr><th>Customer</th><th>Loan</th><th>Rate</th><th>EMIs</th><th>Outstanding</th></tr>${L.map(l=>`<tr><td>${esc(l.u.name)}</td><td>${l.t}<br><small>${inr(l.P)}</small></td><td>${l.r}%</td><td>${l.paid}/${l.n}</td><td>${inr(l.out)}</td></tr>`).join('')}</table></div>`:'<p class="sub">No loans issued.</p>'}<h3 style="margin-top:22px">Fixed deposits</h3>${F.length?`<div class="ts"><table><tr><th>Customer</th><th>Amount</th><th>Rate</th><th>Matures</th></tr>${F.map(f=>`<tr><td>${esc(f.u.name)}</td><td>${inr(f.P)}</td><td>${f.r}%</td><td>${new Date(f.start+f.m*2629800000).toLocaleDateString('en-IN',{dateStyle:'medium'})}</td></tr>`).join('')}</table></div>`:'<p class="sub">No deposits booked.</p>'}`},
+ms(){$('#pane').innerHTML=db.msgs.length?db.msgs.map((m,i)=>`<div class="pv"><b>${esc(m.n)}</b> · <small>${dt(m.d)}</small><br>${esc(m.m)}<br><button class="btn d s" style="margin-top:6px" onclick="delMsg(${i})">Delete</button></div>`).join(''):'<p class="sub">No messages yet. Messages from the Contact form appear here.</p>'}};
+AP.lr=()=>{const l=[...db.apps].sort((a,b)=>b.d-a.d);$('#pane').innerHTML=l.length?`<div class="ts"><table><tr><th>Applied</th><th>Customer</th><th>Loan</th><th>EMI</th><th>Status</th><th></th></tr>${l.map(a=>`<tr><td>${dt(a.d)}</td><td>${esc(gu(a.uid)?gu(a.uid).name:a.uid)}</td><td>${a.t}<br><small>${inr(a.P)} · ${a.n/12} yrs @ ${a.r}%</small></td><td>${inr(a.emi)}</td><td class="${a.s=='Approved'?'cr':a.s=='Rejected'?'dr':''}">${a.s}</td><td>${a.s=='Pending'?`<div class="row" style="margin:0"><button class="btn s" onclick="decide(${a.id},1)">Approve</button><button class="btn d s" onclick="decide(${a.id},0)">Reject</button></div>`:''}</td></tr>`).join('')}</table></div>`:'<p class="sub">No loan applications yet.</p>'};
+function decide(id,ok){const a=db.apps.find(x=>x.id==id),u=gu(a.uid);if(ok&&!u){a.s='Rejected';save();toast('Customer no longer exists');return app()}if(ok){u.loans.push({id:Date.now(),t:a.t,P:a.P,r:a.r,n:a.n,emi:a.emi,paid:0,out:a.P});tx(u,'CR',a.P,a.t+' disbursed');a.s='Approved'}else{a.s='Rejected'}save();toast('Loan '+a.s.toLowerCase());app()}
+AP.rt=()=>{const R=db.rates,T={6:'6 months',12:'1 year',24:'2 years',60:'5 years'};$('#pane').innerHTML=`<form id="rtf" class="fm"><h3>Loan interest rates (% p.a.)</h3>${Object.keys(R.loan).map(k=>`<label>${k}<input name="L${k}" type="number" step="0.05" min="1" max="30" value="${R.loan[k]}" required></label>`).join('')}<h3 style="margin-top:20px">Fixed deposit rates (% p.a.)</h3>${Object.keys(T).map(m=>`<label>${T[m]}<input name="F${m}" type="number" step="0.05" min="1" max="15" value="${R.fd[m]}" required></label>`).join('')}<button class="btn">Save rates</button></form><p class="sub" style="margin-top:10px">New rates apply to new applications and deposits. Existing ones keep their rate.</p>`;
+form('#rtf',d=>{Object.keys(R.loan).forEach(k=>R.loan[k]=+d['L'+k]);Object.keys(T).forEach(m=>R.fd[m]=+d['F'+m]);save();renderLoans();toast('Rates updated')})};
+function csvShow(name,rows){const c=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');modal(name,`<p class="sub">Copy this and paste into Excel or Google Sheets, then save as .csv.</p><textarea id="ct" readonly style="width:100%;height:220px;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px">${esc(c)}</textarea><button class="btn" id="cb">Copy to clipboard</button>`);$('.mb').style.maxWidth='640px';$('#cb').onclick=()=>{$('#ct').select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Press Ctrl+C to copy')}}}
+function expCust(){csvShow('Customers CSV',[['Customer ID','Name','Mobile','Account','Balance','Status','FDs','Loans'],...U().map(u=>[u.id.toUpperCase(),u.name,u.phone,u.acct,u.bal,u.frozen?'Frozen':'Active',u.fds.length,u.loans.length])])}
+function expTx(){csvShow('Transactions CSV',[['Date','Customer ID','Account','Type','Amount','Description','Balance'],...all().map(x=>[dt(x.d),x.u.id.toUpperCase(),x.u.acct,x.t,x.a,x.n,x.b])])}
+function viewC(id){const u=gu(id);modal(u.name,`<div class="pv">ID ${u.id.toUpperCase()} · A/C ${u.acct}<br>Mobile ${esc(u.phone)}<br>Balance <b>${inr(u.bal)}</b> · ${u.fds.length} FD · ${u.loans.length} loan(s)</div>${rows(u.txns.slice(0,20))}`);$('.mb').style.maxWidth='720px'}
+function frz(id){const u=gu(id);u.frozen=!u.frozen;save();toast(u.name+(u.frozen?' frozen':' unfrozen'));app()}
+function rpw(id){modal('Reset password',`<form id="f"><label>New password for ${esc(gu(id).name)}<input name="w" minlength="6" required></label><button class="btn">Reset</button></form>`);form('#f',d=>{gu(id).pass=d.w;save();closeM();toast('Password reset')})}
+function adj(id){const u=gu(id);modal('Balance adjustment',`<form id="f"><label>Type<select name="t"><option value="CR">Credit</option><option value="DR">Debit</option></select></label><label>Amount (₹)<input name="a" type="number" min="1" step="0.01" required></label><label>Reason<input name="r" required></label><button class="btn">Apply</button></form>`);form('#f',d=>{const a=+d.a;if(d.t=='DR'&&a>u.bal)return toast('Debit exceeds balance');tx(u,d.t,a,'Admin adjustment: '+d.r);closeM();toast('Adjustment applied');app()})}
+function delC(id){const u=gu(id);modal('Delete customer?',`<p>Permanently delete <b>${esc(u.name)}</b> (${u.acct}) and all their data?</p><button class="btn d" id="dy">Yes, delete</button>`);$('#dy').onclick=()=>{delete db.users[id];save();closeM();toast('Customer deleted');app()}}
+function delMsg(i){db.msgs.splice(i,1);save();app()}
+
+/* public: loan cards + calculator */
+function renderLoans(){$('#lg').innerHTML=[['Home Loan','Up to 30 years tenure.'],['Gold Loan','Instant cash against gold ornaments.'],['Agri Loan','Crop and farm equipment finance.'],['Personal Loan','Up to ₹1 crore, quick disbursal.'],['Vehicle Loan','Drive home your new vehicle.']].map(([t,d])=>{const r=db.rates.loan[t];return `<div class="card"><h3>${t}</h3><div class="rate">${r}%*</div><p>${d}</p><button class="btn s" onclick="preLoan='${t}';apply('ln')">Apply</button></div>`}).join('')}
+const f0=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function calc(){const P=+$('#a').value,R=+$('#r').value,N=+$('#t').value*12;$('#av').textContent=P.toLocaleString('en-IN');$('#rv').textContent=R;$('#tv').textContent=$('#t').value;const e=emi(P,R,N);$('#emi').textContent=f0(e);$('#int').textContent=f0(e*N-P);$('#tot').textContent=f0(e*N)}
+['a','r','t'].forEach(i=>$('#'+i).addEventListener('input',calc));calc();
+db=load();db.msgs=db.msgs||[];db.apps=db.apps||[];db.rates=db.rates||{loan:{'Home Loan':8.5,'Gold Loan':9,'Agri Loan':7,'Personal Loan':11.5,'Vehicle Loan':9.5},fd:{6:6.5,12:7,24:7.25,60:7}};renderLoans();hdr();
+</script>
+</body>
+</html>
