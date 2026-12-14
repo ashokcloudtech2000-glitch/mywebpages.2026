@@ -45,6 +45,17 @@
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
   .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:14px}
   .step p{color:var(--muted);margin:0}
+  .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;align-items:stretch}
+  .price-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(11,42,74,.05);display:flex;flex-direction:column}
+  .price-card.featured{border:2px solid var(--blue)}
+  .offer{display:inline-block;background:#e8f1fa;color:var(--navy);font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;margin-bottom:14px}
+  .price{font-size:42px;font-weight:800;color:var(--navy);line-height:1.1}
+  .price small{font-size:16px;color:var(--muted);font-weight:400}
+  .regular{color:var(--muted);text-decoration:line-through;margin-left:8px;font-size:18px}
+  .price-card ul{list-style:none;padding:0;margin:18px 0 24px;color:var(--muted)}
+  .price-card li{padding:7px 0 7px 26px;position:relative}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .price-card .btn{margin-top:auto;text-align:center}
   .about{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
   .founders{display:grid;gap:16px}
   .founder{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:20px}
@@ -89,6 +100,7 @@
     </a>
     <nav class="links" aria-label="Main navigation">
       <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
@@ -141,6 +153,52 @@
         <div class="step"><h3>Build</h3><p>We design and develop your website, software or app and share progress for your feedback.</p></div>
         <div class="step"><h3>Launch &amp; Grow</h3><p>We publish, test and support the product, then help you improve and promote it.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2>Website packages</h2>
+      <p class="section-lead">Launch offer for our first 10 clients. Simple pricing, professional website, and an admin panel to see your traffic and customer enquiries.</p>
+      <div class="pricing">
+        <article class="price-card">
+          <span class="offer">Launch offer · First 10 clients</span>
+          <h3>Starter Website</h3>
+          <div class="price">₹3,999 <span class="regular">₹7,999</span><br><small>one-time</small></div>
+          <ul>
+            <li>Professional one-page website</li>
+            <li>Free live link like yourbusiness.pages.dev</li>
+            <li>Mobile-friendly design</li>
+            <li>Call and WhatsApp buttons</li>
+            <li>Enquiry form</li>
+            <li>Admin panel for traffic and enquiries</li>
+            <li>Basic Google search setup</li>
+            <li>2 design revisions</li>
+            <li>Delivery in 2–3 working days</li>
+          </ul>
+          <a class="btn" href="#contact">Choose Starter</a>
+          <p class="note">Optional care plan: ₹2,999/year for updates and support.</p>
+        </article>
+        <article class="price-card featured">
+          <span class="offer">Recommended · Launch offer</span>
+          <h3>Professional Website</h3>
+          <div class="price">₹9,999 <span class="regular">₹19,999</span><br><small>one-time + domain at actual cost</small></div>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Your own domain connected, like yourbusiness.com</li>
+            <li>Up to 5 pages</li>
+            <li>More custom design for your brand</li>
+            <li>Google Business Profile setup help</li>
+            <li>Basic SEO for local searches</li>
+            <li>Admin panel for traffic and enquiries</li>
+            <li>3 design revisions</li>
+            <li>Delivery in 5–7 working days</li>
+          </ul>
+          <a class="btn" href="#contact">Choose Professional</a>
+          <p class="note">Optional care plan: ₹4,999/year. Domain usually costs about ₹800–₹1,500/year.</p>
+        </article>
+      </div>
+      <p class="note" style="margin-top:18px">Payment: 50% advance to start, 50% after your website is live. Starter uses a free Cloudflare subdomain; you can upgrade to your own domain anytime.</p>
     </div>
   </section>
 
