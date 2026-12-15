@@ -143,6 +143,54 @@
   .icon{background:linear-gradient(135deg,#1457a8,#14b8a6);color:#fff;box-shadow:0 10px 22px rgba(20,87,168,.28)}
   footer{background:linear-gradient(120deg,#071d35,#0b2a4a 55%,#0f766e)}
   @media (prefers-reduced-motion:reduce){body::before{animation:none}.card,.price-card,.step{transition:none}}
+
+  /* landing hero: dark navy showcase */
+  .hero{background:radial-gradient(720px 460px at 88% 12%,rgba(31,116,201,.45),transparent 62%),radial-gradient(560px 420px at 8% 92%,rgba(20,184,166,.28),transparent 62%),linear-gradient(135deg,#04182e 0%,#0b2a4a 55%,#0d3a5c 100%);color:#fff;padding:84px 0 78px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  .hero-badge{display:inline-block;border:1px solid rgba(127,194,242,.55);background:rgba(20,87,168,.28);color:#bfe0fb;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:12px;padding:8px 14px;border-radius:999px}
+  .hero h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;font-size:clamp(42px,6vw,68px);margin:22px 0 20px}
+  .hero-accent{background:linear-gradient(92deg,#5db2f5,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .lead{color:#c9dcee;font-size:20px;max-width:560px}
+  .hero .lead strong{color:#fff}
+  .hero .actions{margin-top:6px}
+  .hero .btn{padding:15px 26px;border-radius:999px;font-size:16px}
+  .hero .btn.whatsapp{background:linear-gradient(92deg,#1eb856,#25d366);box-shadow:0 12px 26px rgba(37,211,102,.32);color:#fff}
+  .hero .trust span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#e3effa;backdrop-filter:blur(8px)}
+  .hero-showcase{position:relative;min-height:470px}
+  .mock{position:absolute;width:76%;background:#fff;color:var(--navy);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.42);overflow:hidden}
+  .mock-head{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#eef4fa;border-bottom:1px solid var(--line)}
+  .mock-head i{width:10px;height:10px;border-radius:50%;background:#c3d4e4;display:block}
+  .mock-head span{margin-left:8px;font-size:12px;color:var(--muted)}
+  .mock-body{padding:22px}
+  .mock-body small{letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--blue)}
+  .mock-body h3{font-size:26px;line-height:1.15;margin:8px 0 10px}
+  .mock-lines i{display:block;height:8px;border-radius:99px;background:#dbe7f2;margin:8px 0}
+  .mock-lines i:nth-child(2){width:72%}
+  .mock-cta{display:inline-block;margin-top:12px;background:linear-gradient(92deg,#1457a8,#0f766e);color:#fff;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px}
+  .mock-1{top:0;right:0;transform:rotate(2deg);z-index:1}
+  .mock-1 .mock-body{background:linear-gradient(135deg,#0b2a4a,#1457a8);color:#fff}
+  .mock-1 .mock-body h3{color:#fff}
+  .mock-1 .mock-body small{color:#7fc2f2}
+  .mock-1 .mock-lines i{background:rgba(255,255,255,.28)}
+  .mock-2{top:148px;left:0;transform:rotate(-3deg);z-index:2}
+  .mock-3{bottom:0;right:34px;width:68%;transform:rotate(1.5deg);z-index:3}
+  .mock-3 .mock-body{background:linear-gradient(135deg,#e8f1fa,#e6f4f1)}
+  .enquiry-chip{position:absolute;left:6px;bottom:26px;z-index:4;background:#fff;color:var(--navy);border-radius:14px;box-shadow:0 22px 44px rgba(0,0,0,.38);padding:14px 18px;font-size:14px}
+  .enquiry-chip strong{display:block;font-size:15px}
+  .enquiry-chip span{color:var(--muted)}
+  @media (max-width:900px){
+    .hero{padding:56px 0 64px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-showcase{min-height:430px;max-width:560px}
+  }
+  @media (max-width:520px){
+    .hero-showcase{min-height:400px}
+    .mock{width:84%}
+    .mock-3{right:0;width:76%}
+    .mock-body{padding:18px}
+    .mock-body h3{font-size:22px}
+    .enquiry-chip{bottom:8px}
+  }
 </style>
 </head>
 <body>
@@ -173,19 +221,51 @@
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Software · Websites · Mobile Apps · Growth</div>
-      <h1>Smart software that helps your business grow stronger.</h1>
-      <p class="lead">AJ Innovate Solutions designs and builds practical digital products for businesses of every size — from your first professional website to custom software, mobile applications, digital marketing and SEO.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Start a Project</a>
-        <a class="btn light" href="#services">Explore Services</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-badge">Websites for local businesses</div>
+        <h1>Get your business <span class="hero-accent">online</span> in 2–3 days</h1>
+        <p class="lead">Professional websites for shops, salons, clinics &amp; restaurants. Mobile-ready, WhatsApp-enabled, starting at <strong>₹3,999</strong>.</p>
+        <div class="actions">
+          <a class="btn" href="#packages">Explore Packages</a>
+          <a class="btn whatsapp" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+        <div class="trust">
+          <span>Free demo first</span>
+          <span>Admin panel included</span>
+          <span>50% advance only</span>
+          <span>Support after launch</span>
+        </div>
       </div>
-      <div class="trust">
-        <span>Professional design</span>
-        <span>Clear communication</span>
-        <span>Built for real customers</span>
-        <span>Support after launch</span>
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="mock mock-1">
+          <div class="mock-head"><i></i><i></i><i></i><span>yourshop.com</span></div>
+          <div class="mock-body">
+            <small>Supermarket</small>
+            <h3>Fresh offers,<br>every week</h3>
+            <div class="mock-lines"><i></i><i></i></div>
+            <span class="mock-cta">Order on WhatsApp</span>
+          </div>
+        </div>
+        <div class="mock mock-2">
+          <div class="mock-head"><i></i><i></i><i></i><span>yoursalon.com</span></div>
+          <div class="mock-body">
+            <small>Salon &amp; Spa</small>
+            <h3>Look your best,<br>every day</h3>
+            <div class="mock-lines"><i></i><i></i></div>
+            <span class="mock-cta">Book Appointment</span>
+          </div>
+        </div>
+        <div class="mock mock-3">
+          <div class="mock-head"><i></i><i></i><i></i><span>yourclinic.com</span></div>
+          <div class="mock-body">
+            <small>Clinic</small>
+            <h3>Care you can trust</h3>
+            <div class="mock-lines"><i></i><i></i></div>
+            <span class="mock-cta">Call the Clinic</span>
+          </div>
+        </div>
+        <div class="enquiry-chip"><strong>New enquiry received</strong><span>See it instantly in your admin panel</span></div>
       </div>
     </div>
   </div>
