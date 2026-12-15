@@ -29,7 +29,10 @@ const PAGE = `<!doctype html>
   label{font-size:14px;color:var(--muted);display:block;margin-bottom:5px}
   #doc-preview{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:18px}
   #doc-preview h2{margin:0} #doc-preview table{min-width:0}
-  @media print{body{background:#fff} header,.actions,#status,#cards,.grid,.panel{display:none!important} main{padding:0} #doc-preview{display:block!important;border:0;margin:0}}
+  .item-row{display:grid;grid-template-columns:1fr 160px 90px;gap:10px;margin-bottom:10px}
+  .item-row button{background:#fff;color:#b3261e;border-color:#e0b4b0}
+  @media(max-width:640px){.item-row{grid-template-columns:1fr 110px 70px}}
+  @media print{body{background:#fff} header,.actions,#status,#cards,.grid,.panel{display:none!important} main{padding:0} #doc-panel{display:block!important;border:0;padding:0;margin:0} #doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions{display:none!important} #doc-preview{display:block!important;border:0;margin:0;padding:0}}
 </style>
 </head>
 <body>
@@ -52,26 +55,35 @@ const PAGE = `<!doctype html>
     <div id="enquiries" class="muted">Loading enquiries...</div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="doc-panel">
     <h2>Quotation / Invoice / Agreement (Admin only)</h2>
-    <p class="muted">Only you can see this after admin login. Fill client details, choose document and package, then print or save as PDF to send on WhatsApp.</p>
+    <p class="muted">Only you can see this after admin login. Add rows for each item and price, generate, then Print / Save PDF.</p>
     <div class="form-grid">
       <div><label>Document type</label><select id="doc-type"><option value="Quotation">Quotation</option><option value="Invoice">Invoice</option><option value="Client Agreement">Client Agreement</option></select></div>
       <div><label>Client / Business name</label><input id="doc-client" placeholder="Example: Sri Lakshmi Supermarket"></div>
       <div><label>Client phone / WhatsApp</label><input id="doc-phone" placeholder="10-digit mobile"></div>
-      <div><label>Package / Service</label><select id="doc-package">
-        <option value="Starter Website|3999|One-page professional website, free pages.dev link, WhatsApp/call buttons, enquiry form, admin panel, 2 revisions, delivery 2-3 working days">Starter Website - Rs 3,999</option>
-        <option value="Professional Website|9999|Up to 5 pages, own domain connected (domain cost extra), custom design, Google Business Profile help, basic local SEO, admin panel, 3 revisions, delivery 5-7 working days">Professional Website - Rs 9,999</option>
-        <option value="Digital Marketing|4999|Per month: Google Business Profile, Instagram/Facebook management, 8 posts/month, 1 ad campaign management, monthly report. Ad spend extra.">Digital Marketing - Rs 4,999/month</option>
-        <option value="SEO Services|4999|Per month: up to 10 keywords, local SEO, page optimisation, map listing support, 2 content updates/month, monthly report. Minimum 3 months recommended.">SEO Services - Rs 4,999/month</option>
-        <option value="Growth Combo (Marketing + SEO)|7999|Per month: Digital Marketing + SEO together, combined monthly growth report. Ad spend extra.">Growth Combo - Rs 7,999/month</option>
-        <option value="Custom Service|0|As discussed with client">Custom Service</option>
-      </select></div>
-      <div><label>Amount (Rs)</label><input id="doc-amount" type="number" value="3999"></div>
+      <div><label>Delivery time</label><input id="doc-delivery" placeholder="Example: 2-3 working days"></div>
       <div><label>Advance paid (Rs, invoice only)</label><input id="doc-advance" type="number" value="0"></div>
       <div><label>UPI ID (optional)</label><input id="doc-upi" placeholder="yourname@upi"></div>
-      <div><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
     </div>
+    <h3 style="color:var(--navy)">Items and prices</h3>
+    <div id="doc-items"></div>
+    <div class="actions">
+      <button type="button" id="doc-add-row">+ Add Row</button>
+      <select id="doc-quick" style="width:auto">
+        <option value="">Quick add package...</option>
+        <option value="Starter Website|3999">Starter Website - Rs 3,999</option>
+        <option value="Professional Website|9999">Professional Website - Rs 9,999</option>
+        <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
+        <option value="SEO Services (per month)|4999">SEO Services - Rs 4,999/month</option>
+        <option value="Growth Combo Marketing + SEO (per month)|7999">Growth Combo - Rs 7,999/month</option>
+        <option value="Domain (.com, 1 year)|999">Domain - Rs 999</option>
+        <option value="Logo Design|1499">Logo Design - Rs 1,499</option>
+        <option value="Care Plan (1 year)|2999">Care Plan - Rs 2,999/year</option>
+      </select>
+    </div>
+    <p><strong>Total: <span id="doc-total">Rs 0</span></strong></p>
+    <div><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
     <div class="actions"><button id="doc-generate">Generate Document</button><button id="doc-print">Print / Save PDF</button><a id="doc-wa" target="_blank" rel="noopener" href="#">Send summary on WhatsApp</a></div>
     <div id="doc-preview"></div>
   </section>
@@ -128,40 +140,79 @@ async function load() {
 }
 
 const inr = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-IN');
-function syncAmount(){ const parts=document.getElementById('doc-package').value.split('|'); document.getElementById('doc-amount').value=parts[1]; }
-document.getElementById('doc-package').addEventListener('change', syncAmount);
-function generateDoc(){
+function addItemRow(name, price){
+  const row=document.createElement('div'); row.className='item-row';
+  row.innerHTML='<input class="item-name" placeholder="Item / service name"><input class="item-price" type="number" placeholder="Price (Rs)"><button type="button" class="item-remove">Remove</button>';
+  row.querySelector('.item-name').value=name||'';
+  row.querySelector('.item-price').value=price||'';
+  row.querySelector('.item-remove').addEventListener('click',()=>{row.remove();updateTotal();});
+  row.querySelector('.item-price').addEventListener('input',updateTotal);
+  document.getElementById('doc-items').appendChild(row); updateTotal();
+}
+function getItems(){
+  return Array.from(document.querySelectorAll('.item-row')).map(r=>({name:r.querySelector('.item-name').value.trim(),price:Number(r.querySelector('.item-price').value||0)})).filter(i=>i.name||i.price);
+}
+function updateTotal(){
+  const total=getItems().reduce((s,i)=>s+i.price,0);
+  document.getElementById('doc-total').textContent=inr(total);
+  return total;
+}
+document.getElementById('doc-add-row').addEventListener('click',()=>addItemRow('',''));
+document.getElementById('doc-quick').addEventListener('change',(e)=>{
+  if(!e.target.value) return;
+  const parts=e.target.value.split('|'); addItemRow(parts[0],parts[1]); e.target.value='';
+});
+addItemRow('Starter Website',3999);
+function buildDocHtml(){
   const type=document.getElementById('doc-type').value;
   const client=document.getElementById('doc-client').value.trim() || 'Client';
   const phone=document.getElementById('doc-phone').value.trim();
-  const parts=document.getElementById('doc-package').value.split('|');
-  const amount=Number(document.getElementById('doc-amount').value || 0);
+  const delivery=document.getElementById('doc-delivery').value.trim();
+  const items=getItems(); const amount=items.reduce((s,i)=>s+i.price,0);
   const advance=Number(document.getElementById('doc-advance').value || 0);
   const upi=document.getElementById('doc-upi').value.trim();
   const notes=document.getElementById('doc-notes').value.trim();
   const today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
   const docNo='AJ-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-6);
-  const monthly = parts[0].includes('Marketing') || parts[0].includes('SEO') || parts[0].includes('Combo');
   const balance=Math.max(amount-advance,0);
-  let rows='<tr><td><strong>'+esc(parts[0])+'</strong><br><span class="muted">'+esc(parts[2])+'</span></td><td style="text-align:right">'+inr(amount)+(monthly?'/month':'')+'</td></tr>';
-  if(type==='Invoice'){ rows+='<tr><td>Advance paid</td><td style="text-align:right">'+inr(advance)+'</td></tr><tr><td><strong>Balance due</strong></td><td style="text-align:right"><strong>'+inr(balance)+'</strong></td></tr>'; }
+  let rows=items.map((i,idx)=>'<tr><td>'+(idx+1)+'</td><td>'+esc(i.name)+'</td><td style="text-align:right">'+inr(i.price)+'</td></tr>').join('');
+  rows+='<tr><td></td><td><strong>Total</strong></td><td style="text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
+  if(type==='Invoice'){ rows+='<tr><td></td><td>Advance paid</td><td style="text-align:right">'+inr(advance)+'</td></tr><tr><td></td><td><strong>Balance due</strong></td><td style="text-align:right"><strong>'+inr(balance)+'</strong></td></tr>'; }
   const terms = type==='Client Agreement'
-    ? '<ol><li>Payment: 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li>Domain cost and ad spend are extra, paid by client at actual cost.</li><li>Starter Website is on a free pages.dev link, not client own domain. Upgrade to own domain anytime.</li><li>Starter includes 2 revisions, Professional includes 3 revisions. Extra work quoted separately.</li><li>Client content, photos and enquiry data belong to client.</li><li>No fixed Google ranking, sales or lead quantity is guaranteed for marketing/SEO.</li><li>If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><p style="margin-top:36px">Client Signature: ______________________ &nbsp;&nbsp; For AJ Innovate Solutions: ______________________</p>'
-    : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.' + (type==='Quotation' ? ' This quotation is valid for 7 days.' : '') + '</p>';
-  document.getElementById('doc-preview').innerHTML =
-    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:4px solid #0b2a4a;padding-bottom:14px"><div><h2>AJ Innovate Solutions</h2><div class="muted">Smart Software. Stronger Growth.<br>ajinnovatesolutions.pages.dev<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 97014 12147</div></div><div style="text-align:right"><h2>'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
-    '<p><strong>Prepared for:</strong> '+esc(client)+(phone?'<br>Phone / WhatsApp: '+esc(phone):'')+'</p>' +
-    '<table><thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>' +
+    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Starter includes 2 revisions, Professional includes 3 revisions. Extra work quoted separately.</li><li><strong>Free link / domain:</strong> Starter Website is on a free pages.dev link, not client own domain. Upgrade to own domain anytime, domain cost extra.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
+    : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.' + (type==='Quotation' ? ' This quotation is valid for 7 days.' : '') + '</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
+  const html =
+    '<div style="border-bottom:4px solid #123a6d;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#123a6d;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.pages.dev<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 97014 12147</div></div><div style="text-align:right"><h2 style="color:#123a6d;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="border:1px solid #d7e0ea;padding:10px;width:35%"><strong>Client / Business Name</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(client)+'</td></tr>' +
+    (phone?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Phone / WhatsApp</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(phone)+'</td></tr>':'') +
+    (delivery?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Delivery Time</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(delivery)+'</td></tr>':'') + '</table>' +
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#123a6d;color:#fff;text-align:left;padding:11px;border:1px solid #d7e0ea;width:50px">No.</th><th style="background:#123a6d;color:#fff;text-align:left;padding:11px;border:1px solid #d7e0ea">Item / Service</th><th style="background:#123a6d;color:#fff;text-align:right;padding:11px;border:1px solid #d7e0ea;width:160px">Price</th></tr></thead><tbody>' +
+    rows.replace(/<td>/g,'<td style="padding:11px;border:1px solid #d7e0ea">').replace(/<td style="text-align:right">/g,'<td style="padding:11px;border:1px solid #d7e0ea;text-align:right">') +
+    '</tbody></table>' +
     (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'') +
     (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'') + terms +
-    '<p class="muted" style="margin-top:28px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.pages.dev</p>';
-  document.getElementById('doc-preview').style.display='block';
-  const digits=phone.replace(/[^0-9]/g,''); const wa=digits.length===10?'91'+digits:digits;
-  const msg='Hello '+client+', this is AJ Innovate Solutions. Your '+type+' for '+parts[0]+' is '+inr(amount)+(monthly?'/month':'')+'. '+(type==='Invoice'?'Balance due: '+inr(balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.pages.dev/#packages';
+    '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.pages.dev</p>';
+  return {html:html, type:type, client:client, phone:phone, amount:amount, balance:balance, items:items};
+}
+function generateDoc(){
+  const d=buildDocHtml();
+  const preview=document.getElementById('doc-preview');
+  preview.innerHTML=d.html; preview.style.display='block';
+  const digits=d.phone.replace(/[^0-9]/g,''); const wa=digits.length===10?'91'+digits:digits;
+  const itemText=d.items.map(i=>i.name+' - '+inr(i.price)).join(', ');
+  const msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.pages.dev/#packages';
   document.getElementById('doc-wa').href = wa ? 'https://wa.me/'+wa+'?text='+encodeURIComponent(msg) : '#';
+  return d;
+}
+function printDoc(){
+  const d=generateDoc();
+  const w=window.open('','_blank');
+  if(!w){ alert('Please allow popups for this site, then click Print / Save PDF again.'); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5} @media print{body{margin:0}}</style></head><body>'+d.html+'<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body></html>');
+  w.document.close();
 }
 document.getElementById('doc-generate').addEventListener('click', generateDoc);
-document.getElementById('doc-print').addEventListener('click', () => { generateDoc(); window.print(); });
+document.getElementById('doc-print').addEventListener('click', printDoc);
 
 document.getElementById('refresh').addEventListener('click', load);
 load();
