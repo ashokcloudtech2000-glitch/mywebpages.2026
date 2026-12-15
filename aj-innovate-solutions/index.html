@@ -94,6 +94,15 @@
     .hero{padding:50px 0 42px}
     section{padding:48px 0}
   }
+
+  .lead-overlay{position:fixed;inset:0;background:rgba(8,28,52,.62);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+  .lead-overlay.show{display:flex}
+  .lead-box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .lead-box h3{margin:0 34px 8px 0;color:var(--navy);font-size:24px}
+  .lead-box p{color:#5b6b7a;margin:0 0 16px}
+  .lead-box input,.lead-box select{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;margin-bottom:12px;box-sizing:border-box}
+  .lead-close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;cursor:pointer;color:#5b6b7a;line-height:1}
+  .lead-status{font-size:14px;margin-top:10px;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -414,5 +423,51 @@ fetch('/api/track', {
 }).catch(function () {});
 </script>
 <a class="wa-float" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp Us</a>
+
+<div class="lead-overlay" id="lead-popup" role="dialog" aria-modal="true" aria-label="Free website demo offer">
+  <div class="lead-box">
+    <button class="lead-close" id="lead-close" aria-label="Close">&times;</button>
+    <h3>Get a FREE website demo for your business</h3>
+    <p>See how your shop, salon, clinic or institute website will look. Enter your WhatsApp number and we will send your free demo. No payment needed.</p>
+    <input id="lead-name" placeholder="Your name / business name">
+    <input id="lead-phone" placeholder="WhatsApp number" inputmode="tel">
+    <select id="lead-type">
+      <option>Shop / Supermarket</option><option>Salon / Beauty</option><option>Clinic / Hospital</option>
+      <option>Tailoring / Boutique</option><option>Restaurant / Hotel</option><option>Institute / Coaching</option><option>Other business</option>
+    </select>
+    <button class="btn" id="lead-submit" style="width:100%">Send My Free Demo</button>
+    <div class="lead-status" id="lead-status"></div>
+    <p style="font-size:12px;margin:12px 0 0">We will message you only about your free demo. No spam.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='aj_lead_popup_seen';
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  var shown=false;
+  function show(){ if(shown) return; shown=true; document.getElementById('lead-popup').classList.add('show'); }
+  function hide(){ document.getElementById('lead-popup').classList.remove('show'); try{localStorage.setItem(KEY,'1');}catch(e){} }
+  setTimeout(show, 12000);
+  window.addEventListener('scroll', function(){ if(window.scrollY > 900) show(); }, {passive:true});
+  document.getElementById('lead-close').addEventListener('click', hide);
+  document.getElementById('lead-popup').addEventListener('click', function(e){ if(e.target===this) hide(); });
+  document.getElementById('lead-submit').addEventListener('click', async function(){
+    var name=document.getElementById('lead-name').value.trim();
+    var phone=document.getElementById('lead-phone').value.trim();
+    var type=document.getElementById('lead-type').value;
+    var status=document.getElementById('lead-status');
+    if(!name || phone.replace(/[^0-9]/g,'').length < 10){ status.textContent='Please enter your name and a valid WhatsApp number.'; return; }
+    status.textContent='Sending...';
+    try{
+      var res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,service:'Website',details:'FREE DEMO request from website popup. Business type: '+type})});
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||'Could not send. Please WhatsApp us instead.');
+      status.textContent='Thank you! We will send your free demo on WhatsApp soon.';
+      try{localStorage.setItem(KEY,'1');}catch(e){}
+      setTimeout(hide, 2200);
+    }catch(err){ status.textContent=err.message; }
+  });
+})();
+</script>
 </body>
 </html>
