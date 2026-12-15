@@ -376,6 +376,9 @@
           <option>SEO Services</option>
           <option>Other</option>
         </select>
+        <label for="website-type">Website type (if website needed)</label>
+        <select id="website-type" name="website-type"><option>Static Website</option><option>Fully Dynamic Website</option><option>E-commerce Website</option><option>Enterprise Website</option><option>Not sure — suggest the best for me</option></select>
+        <p class="note" style="margin:6px 0 0">Static = fixed pages for small business. Dynamic = you can update content/products. E-commerce = online store with orders/payments. Enterprise = large custom system.</p>
         <label for="details">Project details</label>
         <textarea id="details" name="details" placeholder="Tell us about your business and what you need..." required></textarea>
         <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -409,7 +412,7 @@ function enquiryData() {
     name: document.getElementById('name').value.trim(),
     phone: document.getElementById('phone').value.trim(),
     service: document.getElementById('service').value,
-    details: document.getElementById('details').value.trim(),
+    details: 'Website type: ' + document.getElementById('website-type').value + '. ' + document.getElementById('details').value.trim(),
     company: document.getElementById('company').value
   };
 }
@@ -465,6 +468,8 @@ fetch('/api/track', {
       <option>Shop / Supermarket</option><option>Salon / Beauty</option><option>Clinic / Hospital</option>
       <option>Tailoring / Boutique</option><option>Restaurant / Hotel</option><option>Institute / Coaching</option><option>Other business</option>
     </select>
+    <select id="lead-website-type"><option>Static Website</option><option>Fully Dynamic Website</option><option>E-commerce Website</option><option>Enterprise Website</option><option>Not sure — suggest the best for me</option></select>
+    <p style="font-size:12px;margin:0 0 12px;text-align:left">Static = small business pages · Dynamic = update content yourself · E-commerce = online store · Enterprise = large custom system</p>
     <button class="btn" id="lead-submit" style="width:100%">Send My Free Demo</button>
     <div class="lead-status" id="lead-status"></div>
     <p style="font-size:12px;margin:12px 0 0">We will message you only about your free demo. No spam.</p>
@@ -485,11 +490,12 @@ fetch('/api/track', {
     var name=document.getElementById('lead-name').value.trim();
     var phone=document.getElementById('lead-phone').value.trim();
     var type=document.getElementById('lead-type').value;
+    var wtype=document.getElementById('lead-website-type').value;
     var status=document.getElementById('lead-status');
     if(!name || phone.replace(/[^0-9]/g,'').length < 10){ status.textContent='Please enter your name and a valid WhatsApp number.'; return; }
     status.textContent='Sending...';
     try{
-      var res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,service:'Website',details:'FREE DEMO request from website popup. Business type: '+type})});
+      var res=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,service:'Website',details:'FREE DEMO request from website popup. Business type: '+type+'. Website type: '+wtype})});
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||'Could not send. Please WhatsApp us instead.');
       status.textContent='Thank you! We will send your free demo on WhatsApp soon.';
