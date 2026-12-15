@@ -103,6 +103,36 @@
   .lead-box input,.lead-box select{width:100%;padding:12px;border:1px solid #cbd8e4;border-radius:10px;font:inherit;margin-bottom:12px;box-sizing:border-box}
   .lead-close{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;cursor:pointer;color:#5b6b7a;line-height:1}
   .lead-status{font-size:14px;margin-top:10px;color:var(--navy)}
+
+  /* aurora-bg extraordinary professional background */
+  body{background:#eef4fa;position:relative;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(620px 420px at 12% 8%, rgba(31,116,201,.34), transparent 62%),
+      radial-gradient(560px 420px at 88% 14%, rgba(20,184,166,.24), transparent 62%),
+      radial-gradient(700px 520px at 78% 82%, rgba(11,42,74,.26), transparent 64%),
+      radial-gradient(520px 380px at 18% 88%, rgba(96,165,250,.28), transparent 62%),
+      linear-gradient(135deg,#f8fbff 0%,#e8f1fa 38%,#ffffff 62%,#e6f4f1 100%);
+    animation:auroraMove 18s ease-in-out infinite alternate}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+    background-image:radial-gradient(rgba(20,87,168,.20) 1px, transparent 1.4px);
+    background-size:26px 26px;
+    mask-image:linear-gradient(180deg,black,transparent 92%)}
+  @keyframes auroraMove{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+  header{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(11,42,74,.08)}
+  .hero{background:transparent;border-bottom:0;position:relative}
+  .hero h1{background:linear-gradient(92deg,#0b2a4a 8%,#1457a8 48%,#0f766e 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  section.alt{background:rgba(255,255,255,.42);backdrop-filter:blur(8px)}
+  .card,.step,.price-card,.founder,details,form,.trust span{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.9);box-shadow:0 18px 42px rgba(11,42,74,.12)}
+  .card,.price-card,.step{transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover,.price-card:hover,.step:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(11,42,74,.18)}
+  .price-card.featured{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(232,241,250,.96));border:2px solid rgba(20,87,168,.65)}
+  .btn{background:linear-gradient(92deg,#0b2a4a,#1457a8 55%,#0f766e);border:0;box-shadow:0 12px 26px rgba(20,87,168,.28)}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.light{background:rgba(255,255,255,.9);color:var(--navy)}
+  .icon{background:linear-gradient(135deg,#1457a8,#14b8a6);color:#fff;box-shadow:0 10px 22px rgba(20,87,168,.28)}
+  footer{background:linear-gradient(120deg,#071d35,#0b2a4a 55%,#0f766e)}
+  @media (prefers-reduced-motion:reduce){body::before{animation:none}.card,.price-card,.step{transition:none}}
 </style>
 </head>
 <body>
