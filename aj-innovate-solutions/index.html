@@ -49,6 +49,15 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 8px 24px rgba(11,42,74,.05)}
   .icon{width:46px;height:46px;border-radius:12px;background:#e8f1fa;color:var(--blue);display:grid;place-items:center;font-weight:800;margin-bottom:16px}
   .card p{color:var(--muted);margin:0}
+  .type-card{display:flex;flex-direction:column}
+  .type-card .best{color:var(--navy);font-weight:700;margin:0 0 10px}
+  .type-card ul{list-style:none;padding:0;margin:14px 0 18px;color:var(--muted)}
+  .type-card li{padding:6px 0 6px 24px;position:relative}
+  .type-card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .type-card .tech{background:#e8f1fa;border-radius:10px;padding:12px 14px;color:var(--navy);font-size:14px;margin-top:auto}
+  .type-card .tech strong{display:block;margin-bottom:2px}
+  .type-note{margin-top:22px;background:rgba(255,255,255,.86);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:20px 22px;color:var(--muted)}
+  .type-note strong{color:var(--navy)}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:step}
   .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
   .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;margin-bottom:14px}
@@ -151,6 +160,7 @@
     <nav class="links" aria-label="Main navigation">
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
+      <a href="#website-types">Website Types</a>
       <a href="#why-us">Why Us</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
@@ -250,6 +260,64 @@
         </article>
       </div>
       <p class="note" style="margin-top:18px">Payment: 50% advance to start, 50% after your website is live. Starter uses a free Cloudflare subdomain; you can upgrade to your own domain anytime.</p>
+    </div>
+  </section>
+
+  <section id="website-types">
+    <div class="wrap">
+      <h2>Which website does your business need?</h2>
+      <p class="section-lead">Think of a website like a shop. The <strong>frontend</strong> is the shop front customers see. The <strong>backend</strong> is the staff and brain working behind it. The <strong>database</strong> is the register where enquiries, products and orders are safely stored. We set up and manage all of this for you — you do not need to buy or maintain a server yourself.</p>
+      <div class="grid">
+        <article class="card type-card">
+          <div class="icon">1</div>
+          <h3>Static Website</h3>
+          <p class="best">Best for: small shops, salons, clinics and services</p>
+          <p>A professional online brochure for your business. Customers can see your services, photos, location and offers, then call or WhatsApp you.</p>
+          <ul>
+            <li>Business information pages</li>
+            <li>Call, WhatsApp and enquiry form</li>
+            <li>Fast, secure and mobile-friendly</li>
+          </ul>
+          <div class="tech"><strong>Backend &amp; database</strong>No database needed for the pages. A small secure system saves your enquiries in your admin panel.<br><strong style="margin-top:8px">Price: from ₹3,999 (launch offer)</strong></div>
+        </article>
+        <article class="card type-card">
+          <div class="icon">2</div>
+          <h3>Fully Dynamic Website</h3>
+          <p class="best">Best for: businesses that update content often</p>
+          <p>You get your own admin login to change offers, photos, services or products yourself — without calling a developer for every small change.</p>
+          <ul>
+            <li>Admin panel to update content</li>
+            <li>Enquiries, bookings or product listings</li>
+            <li>WhatsApp ordering option for shops</li>
+          </ul>
+          <div class="tech"><strong>Backend &amp; database</strong>Secure backend with your own separate database and admin login. Your data is never mixed with another client's data.<br><strong style="margin-top:8px">Price: custom quote based on features</strong></div>
+        </article>
+        <article class="card type-card">
+          <div class="icon">3</div>
+          <h3>E-commerce Website</h3>
+          <p class="best">Best for: selling products online</p>
+          <p>Your own online store where customers browse products, add to cart and pay online by UPI or card.</p>
+          <ul>
+            <li>Products, cart and online payment</li>
+            <li>Orders, stock and customer records</li>
+            <li>Order alerts on WhatsApp and email</li>
+          </ul>
+          <div class="tech"><strong>Backend &amp; database</strong>Stronger backend and database for orders and stock, with secure payment through a trusted payment gateway like Razorpay.<br><strong style="margin-top:8px">Price: custom quote based on products and features</strong></div>
+        </article>
+        <article class="card type-card">
+          <div class="icon">4</div>
+          <h3>Enterprise Website / System</h3>
+          <p class="best">Best for: larger companies and multiple branches</p>
+          <p>A custom system for bigger operations — many staff, different roles, branches, reports and connections to your other software.</p>
+          <ul>
+            <li>Multiple users, roles and branches</li>
+            <li>Reports and business dashboards</li>
+            <li>Custom software integrations</li>
+          </ul>
+          <div class="tech"><strong>Backend &amp; database</strong>Powerful backend and database on cloud hosting, built for security, speed and future growth.<br><strong style="margin-top:8px">Price: quoted after understanding your requirements</strong></div>
+        </article>
+      </div>
+      <div class="type-note"><strong>Not sure which one you need?</strong> That is completely fine. Tell us about your business in the enquiry form or on WhatsApp, choose <strong>“Not sure — suggest the best for me”</strong>, and we will honestly recommend the simplest and most affordable option for your business. You can also start small with a static website and upgrade to dynamic or e-commerce later as your business grows.</div>
     </div>
   </section>
 
