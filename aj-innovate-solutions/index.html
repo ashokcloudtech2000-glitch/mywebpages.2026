@@ -84,6 +84,7 @@
   .note{font-size:14px;color:var(--muted)}
   .wa-float{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.25);font-size:16px}
   .wa-float:hover{background:#1eb856}
+  .demo-float{position:fixed;left:18px;bottom:18px;z-index:50;background:linear-gradient(92deg,#1457a8,#0f766e);color:#fff;font-weight:700;padding:14px 20px;border:0;border-radius:999px;box-shadow:0 10px 28px rgba(15,23,42,.30);font-size:16px;cursor:pointer}
   footer{background:var(--navy);color:#d7e5f2;padding:38px 0}
   footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   footer strong{color:#fff}
@@ -455,6 +456,7 @@ fetch('/api/track', {
   keepalive: true
 }).catch(function () {});
 </script>
+<button class="demo-float" id="demo-float" type="button">Free Demo</button>
 <a class="wa-float" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp Us</a>
 
 <div class="lead-overlay" id="lead-popup" role="dialog" aria-modal="true" aria-label="Free website demo offer">
@@ -478,12 +480,12 @@ fetch('/api/track', {
 <script>
 (function(){
   var KEY='aj_lead_popup_seen';
-  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  var seen=false; try{ seen=!!localStorage.getItem(KEY); }catch(e){}
   var shown=false;
   function show(){ if(shown) return; shown=true; document.getElementById('lead-popup').classList.add('show'); }
   function hide(){ document.getElementById('lead-popup').classList.remove('show'); try{localStorage.setItem(KEY,'1');}catch(e){} }
-  setTimeout(show, 12000);
-  window.addEventListener('scroll', function(){ if(window.scrollY > 900) show(); }, {passive:true});
+  if(!seen){ setTimeout(show, 12000); window.addEventListener('scroll', function(){ if(window.scrollY > 900) show(); }, {passive:true}); }
+  document.getElementById('demo-float').addEventListener('click', function(){ shown=false; show(); });
   document.getElementById('lead-close').addEventListener('click', hide);
   document.getElementById('lead-popup').addEventListener('click', function(e){ if(e.target===this) hide(); });
   document.getElementById('lead-submit').addEventListener('click', async function(){
