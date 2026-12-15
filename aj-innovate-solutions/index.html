@@ -288,6 +288,19 @@
     .mobile-action-bar .m-wa{background:#1eb856}
     .mobile-action-bar .m-demo{background:linear-gradient(92deg,#1457a8,#0f766e)}
   }
+  /* founder photo cards */
+  .founders{grid-template-columns:1fr 1fr}
+  .founder-card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 48px rgba(11,42,74,.14);text-align:center;transition:transform .25s ease,box-shadow .25s ease}
+  .founder-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(11,42,74,.2)}
+  .founder-photo{height:230px;display:grid;place-items:center;background:radial-gradient(300px 200px at 80% 10%,rgba(45,212,191,.45),transparent 60%),linear-gradient(140deg,#0b2a4a,#1457a8 60%,#0f766e);position:relative;overflow:hidden}
+  .founder-photo::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:22px 22px;opacity:.5}
+  .founder-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .founder-initial{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.75);color:#fff;font-size:54px;font-weight:800;position:relative;z-index:1;box-shadow:0 18px 38px rgba(0,0,0,.3)}
+  .founder-info{padding:22px 20px 26px}
+  .founder-info strong{color:var(--navy);font-size:24px;display:block}
+  .founder-role{color:var(--blue);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;margin:4px 0 10px}
+  .founder-info p{color:var(--muted);margin:0}
+  @media (max-width:560px){.founders{grid-template-columns:1fr}.founder-photo{height:200px}}
 </style>
 </head>
 <body>
@@ -705,13 +718,30 @@
   <section id="about">
     <div class="wrap about">
       <div>
-        <h2>About AJ Innovate Solutions</h2>
+        <h2>Meet the founders</h2>
         <p class="section-lead">AJ Innovate Solutions was founded by Ashok and Jhansi with a simple idea: businesses should get professional technology without confusion. A stands for Ashok and J stands for Jhansi.</p>
         <p>We focus on clean design, honest communication and solutions that are useful from day one — whether you are a small local business, a growing company or an individual with a new idea.</p>
+        <div class="actions" style="margin-top:22px">
+          <a class="btn" href="https://wa.me/917075881589?text=Hello%20Ashok%20and%20Jhansi%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Talk to Us on WhatsApp</a>
+        </div>
       </div>
       <div class="founders">
-        <div class="founder"><strong>Ashok</strong><p>Co-founder</p></div>
-        <div class="founder"><strong>Jhansi</strong><p>Co-founder</p></div>
+        <article class="founder-card">
+          <div class="founder-photo"><div class="founder-initial" aria-hidden="true">A</div></div>
+          <div class="founder-info">
+            <strong>Ashok</strong>
+            <div class="founder-role">Co-founder · “A” in AJ</div>
+            <p>You speak directly with us about your website, price and delivery — no call centres, no confusion.</p>
+          </div>
+        </article>
+        <article class="founder-card">
+          <div class="founder-photo"><div class="founder-initial" aria-hidden="true">J</div></div>
+          <div class="founder-info">
+            <strong>Jhansi</strong>
+            <div class="founder-role">Co-founder · “J” in AJ</div>
+            <p>AJ Innovate Solutions is built by both of us, with honest pricing and support after your website goes live.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
