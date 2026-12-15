@@ -173,7 +173,8 @@ function buildDocHtml(){
   const upi=document.getElementById('doc-upi').value.trim();
   const notes=document.getElementById('doc-notes').value.trim();
   const today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
-  const docNo='AJ-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-6);
+  if(!window.__ajDocNo) window.__ajDocNo='AJ-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-6);
+  const docNo=window.__ajDocNo;
   const balance=Math.max(amount-advance,0);
   let rows=items.map((i,idx)=>'<tr><td>'+(idx+1)+'</td><td>'+esc(i.name)+'</td><td style="text-align:right">'+inr(i.price)+'</td></tr>').join('');
   rows+='<tr><td></td><td><strong>Total</strong></td><td style="text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
@@ -211,6 +212,10 @@ function printDoc(){
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5} @media print{body{margin:0}}</style></head><body>'+d.html+'<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body></html>');
   w.document.close();
 }
+['doc-type','doc-client','doc-phone'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{window.__ajDocNo=null;}));
+// remember UPI ID in this browser only
+try{ const savedUpi=localStorage.getItem('aj_upi_id'); if(savedUpi) document.getElementById('doc-upi').value=savedUpi; }catch(e){}
+document.getElementById('doc-upi').addEventListener('change',(e)=>{ try{ localStorage.setItem('aj_upi_id', e.target.value.trim()); }catch(err){} });
 document.getElementById('doc-generate').addEventListener('click', generateDoc);
 document.getElementById('doc-print').addEventListener('click', printDoc);
 
