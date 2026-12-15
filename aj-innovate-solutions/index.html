@@ -191,9 +191,64 @@
     .mock-body h3{font-size:22px}
     .enquiry-chip{bottom:8px}
   }
+  /* extraordinary interactive landing upgrades */
+  #scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#1f74c9,#2dd4bf);z-index:200}
+  .hero{position:relative}
+  #hero-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+  .hero-grid{position:relative;z-index:2}
+  .hero .btn{position:relative;overflow:hidden}
+  .hero .btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnShine 3.2s ease-in-out infinite}
+  @keyframes btnShine{0%,55%{left:-80%}85%,100%{left:135%}}
+  .offer-chip{display:inline-flex;gap:8px;align-items:center;margin-top:20px;background:rgba(255,255,255,.09);border:1px solid rgba(127,194,242,.4);color:#e3effa;border-radius:999px;padding:9px 15px;font-size:14px}
+  .offer-chip s{color:#9fc3e2}
+  .offer-chip strong{color:#5eead4}
+  #hero-rotator{color:#5eead4;display:inline-block;min-width:118px;text-align:left;transition:opacity .3s ease,transform .3s ease}
+  #hero-rotator.swap{opacity:0;transform:translateY(8px)}
+  .mock{animation:floatMock 6s ease-in-out infinite}
+  .mock-2{animation-delay:-2s}.mock-3{animation-delay:-4s}
+  @keyframes floatMock{0%,100%{margin-top:0}50%{margin-top:-12px}}
+  .enquiry-chip{animation:floatMock 5s ease-in-out infinite}
+  .marquee{background:#071d35;color:#c9dcee;overflow:hidden;padding:15px 0;border-bottom:1px solid rgba(127,194,242,.25)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:marqueeMove 28s linear infinite;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+  .marquee-track span::before{content:"✦ ";color:#2dd4bf}
+  @keyframes marqueeMove{to{transform:translateX(-50%)}}
+  .preview-lab{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(232,241,250,.75))}
+  .preview-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:38px;align-items:center}
+  .biz-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+  .biz-tab{border:1px solid #b9c8d6;background:#fff;color:var(--navy);font:inherit;font-weight:700;padding:11px 17px;border-radius:999px;cursor:pointer;transition:all .2s ease}
+  .biz-tab:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .biz-tab.active{background:linear-gradient(92deg,#0b2a4a,#1457a8 60%,#0f766e);color:#fff;border-color:transparent;box-shadow:0 12px 26px rgba(20,87,168,.3)}
+  .preview-points{list-style:none;padding:0;margin:0 0 26px;color:var(--muted)}
+  .preview-points li{padding:7px 0 7px 28px;position:relative}
+  .preview-points li::before{content:"✓";position:absolute;left:0;color:#0f766e;font-weight:800}
+  .browser-preview{background:#fff;border-radius:20px;box-shadow:0 34px 70px rgba(11,42,74,.24);overflow:hidden;transform:perspective(1100px) rotateY(-4deg) rotateX(1deg);transition:transform .45s ease}
+  .browser-preview:hover{transform:perspective(1100px) rotateY(0) rotateX(0)}
+  .preview-hero{padding:42px 36px;color:#fff;background:linear-gradient(135deg,#0b2a4a,#1457a8 60%,#0f766e);min-height:250px;transition:opacity .25s ease}
+  .preview-hero small{letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#7fc2f2}
+  .preview-hero h3{color:#fff;font-size:clamp(30px,4vw,44px);line-height:1.12;margin:12px 0}
+  .preview-hero p{color:#d7e9f8;margin:0 0 22px;max-width:440px}
+  .preview-hero .mock-cta{background:#25d366}
+  .preview-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 24px;color:var(--muted);font-size:14px}
+  .preview-foot strong{color:var(--navy)}
+  .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:44px}
+  .counter{background:linear-gradient(145deg,#0b2a4a,#123f6e);color:#fff;border-radius:16px;padding:26px;text-align:center;box-shadow:0 18px 38px rgba(11,42,74,.22)}
+  .counter b{display:block;font-size:36px;line-height:1.1;color:#5eead4}
+  .counter span{color:#c9dcee;font-size:14px}
+  .compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .compare-card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .compare-card.featured{border:2px solid var(--blue);box-shadow:0 22px 48px rgba(20,87,168,.18);transform:translateY(-6px)}
+  .compare-card ul{list-style:none;padding:0;margin:16px 0 0;color:var(--muted)}
+  .compare-card li{padding:8px 0 8px 28px;position:relative}
+  .compare-card li.yes::before{content:"✓";position:absolute;left:0;color:#0f766e;font-weight:800}
+  .compare-card li.no::before{content:"✕";position:absolute;left:0;color:#c2410c;font-weight:800}
+  html.js-reveal .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  html.js-reveal .reveal.visible{opacity:1;transform:none}
+  @media (max-width:900px){.preview-grid{grid-template-columns:1fr}.browser-preview{transform:none}.compare-card.featured{transform:none}}
+  @media (prefers-reduced-motion:reduce){.mock,.enquiry-chip,.marquee-track,.hero .btn::after{animation:none}html.js-reveal .reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+<div id="scroll-progress" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="AJ Innovate Solutions home">
@@ -221,15 +276,18 @@
 
 <main id="top">
   <div class="hero">
+    <canvas id="hero-particles" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
-        <div class="hero-badge">Websites for local businesses</div>
+        <div class="hero-badge">Websites for <span id="hero-rotator">shops</span></div>
         <h1>Get your business <span class="hero-accent">online</span> in 2–3 days</h1>
         <p class="lead">Professional websites for shops, salons, clinics &amp; restaurants. Mobile-ready, WhatsApp-enabled, starting at <strong>₹3,999</strong>.</p>
         <div class="actions">
-          <a class="btn" href="#packages">Explore Packages</a>
+          <button class="btn js-open-demo" type="button" style="cursor:pointer;font-size:16px">Get My FREE Demo</button>
           <a class="btn whatsapp" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp Us</a>
+          <a class="btn light" href="#packages">Explore Packages</a>
         </div>
+        <div class="offer-chip">Launch offer for first 10 clients: <strong>₹3,999</strong> <s>₹7,999</s> · Pay only 50% advance</div>
         <div class="trust">
           <span>Free demo first</span>
           <span>Admin panel included</span>
@@ -269,6 +327,92 @@
       </div>
     </div>
   </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Supermarkets</span><span>Salons</span><span>Clinics</span><span>Restaurants</span><span>Tailors &amp; Boutiques</span><span>Institutes</span><span>Hotels</span><span>Local Services</span>
+    <span>Supermarkets</span><span>Salons</span><span>Clinics</span><span>Restaurants</span><span>Tailors &amp; Boutiques</span><span>Institutes</span><span>Hotels</span><span>Local Services</span>
+  </div></div>
+
+  <section id="live-preview" class="preview-lab">
+    <div class="wrap">
+      <div class="preview-grid">
+        <div>
+          <h2>See your business online — before you pay</h2>
+          <p class="section-lead" style="margin-bottom:0">Tap your business type and see the kind of website we will build for you. Then get a free demo with your own business name. No payment needed to see it.</p>
+          <div class="biz-tabs" role="tablist" aria-label="Choose your business type">
+            <button class="biz-tab active" type="button" data-biz="supermarket">Supermarket</button>
+            <button class="biz-tab" type="button" data-biz="salon">Salon</button>
+            <button class="biz-tab" type="button" data-biz="clinic">Clinic</button>
+            <button class="biz-tab" type="button" data-biz="restaurant">Restaurant</button>
+            <button class="biz-tab" type="button" data-biz="tailor">Tailor</button>
+            <button class="biz-tab" type="button" data-biz="institute">Institute</button>
+          </div>
+          <ul class="preview-points" id="preview-points"></ul>
+          <button class="btn js-open-demo" id="preview-demo-btn" type="button" style="cursor:pointer;font-size:16px">Get This FREE Demo</button>
+          <p class="note">Free demo first. You pay only if you like it — 50% advance to start, 50% after your website is live.</p>
+        </div>
+        <div class="browser-preview" id="browser-preview">
+          <div class="mock-head"><i></i><i></i><i></i><span id="preview-url">yourshop.com</span></div>
+          <div class="preview-hero" id="preview-hero">
+            <small id="preview-kicker">Supermarket</small>
+            <h3 id="preview-title">Fresh offers, every week</h3>
+            <p id="preview-text">Show your products and weekly offers, and let customers order easily on WhatsApp.</p>
+            <span class="mock-cta" id="preview-cta">Order on WhatsApp</span>
+          </div>
+          <div class="preview-foot">
+            <span><strong>Mobile-ready</strong> design</span>
+            <span><strong>WhatsApp</strong> enquiries</span>
+            <span><strong>Admin panel</strong> included</span>
+          </div>
+        </div>
+      </div>
+      <div class="counters">
+        <div class="counter"><b>₹<span data-count="3999">0</span></b><span>Starter website launch price</span></div>
+        <div class="counter"><b>2–3 days</b><span>Starter website delivery</span></div>
+        <div class="counter"><b><span data-count="50">0</span>%</b><span>Advance only — rest after live</span></div>
+        <div class="counter"><b><span data-count="4">0</span> types</b><span>Static · Dynamic · E-commerce · Enterprise</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-website">
+    <div class="wrap">
+      <h2>Why smart businesses choose AJ Innovate Solutions</h2>
+      <p class="section-lead">Your customers already search on Google and WhatsApp. A professional website makes them trust you and contact you — instead of going to your competitor.</p>
+      <div class="compare-grid">
+        <article class="compare-card">
+          <h3>Only Instagram / WhatsApp status</h3>
+          <ul>
+            <li class="no">Customers cannot find you on Google search</li>
+            <li class="no">No proper price, service or location page</li>
+            <li class="no">Looks small and less trusted</li>
+            <li class="no">Enquiries get lost in chats</li>
+          </ul>
+        </article>
+        <article class="compare-card featured">
+          <span class="offer">Best value · Launch offer</span>
+          <h3>AJ Innovate Solutions website</h3>
+          <ul>
+            <li class="yes">Professional website from ₹3,999</li>
+            <li class="yes">Free demo before you decide</li>
+            <li class="yes">Call, WhatsApp and enquiry form built in</li>
+            <li class="yes">Admin panel to see traffic and enquiries</li>
+            <li class="yes">Talk directly with founders Ashok &amp; Jhansi</li>
+            <li class="yes">SEO and marketing support as you grow</li>
+          </ul>
+        </article>
+        <article class="compare-card">
+          <h3>Big agency website</h3>
+          <ul>
+            <li class="no">Usually costs many times more</li>
+            <li class="no">Slow process and many middlemen</li>
+            <li class="no">Extra charges for small changes</li>
+            <li class="no">Hard for a small business to manage</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="services">
     <div class="wrap">
@@ -653,6 +797,135 @@ fetch('/api/track', {
       setTimeout(hide, 2200);
     }catch(err){ status.textContent=err.message; }
   });
+})();
+</script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress */
+  var bar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* rotating business word */
+  var words = ['shops','salons','clinics','restaurants','tailors','institutes'];
+  var rot = document.getElementById('hero-rotator'), wi = 0;
+  if (rot && !reduced) setInterval(function(){
+    rot.classList.add('swap');
+    setTimeout(function(){ wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('swap'); }, 300);
+  }, 2200);
+
+  /* hero particles */
+  var canvas = document.getElementById('hero-particles');
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext('2d'), pts = [], W = 0, H = 0, running = true;
+    function size(){
+      W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight;
+      var n = Math.min(70, Math.floor(W / 16));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*1.8+.6});
+    }
+    size(); window.addEventListener('resize', size);
+    new IntersectionObserver(function(e){ running = e[0].isIntersecting; }).observe(canvas);
+    (function draw(){
+      requestAnimationFrame(draw);
+      if (!running) return;
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283);
+        ctx.fillStyle = 'rgba(127,194,242,.8)'; ctx.fill();
+      });
+      for (var i = 0; i < pts.length; i++) for (var j = i+1; j < pts.length; j++) {
+        var a = pts[i], b = pts[j], dx = a.x-b.x, dy = a.y-b.y, d = dx*dx+dy*dy;
+        if (d < 11000) { ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.strokeStyle = 'rgba(45,212,191,' + (0.16*(1-d/11000)) + ')'; ctx.stroke(); }
+      }
+    })();
+  }
+
+  /* interactive business preview */
+  var data = {
+    supermarket:{url:'yourshop.com',kicker:'Supermarket',title:'Fresh offers, every week',text:'Show your products and weekly offers, and let customers order easily on WhatsApp.',cta:'Order on WhatsApp',lead:'Shop / Supermarket',points:['Product categories and weekly offers','WhatsApp ordering to your number','Home delivery and shop timings','Enquiries saved in your admin panel']},
+    salon:{url:'yoursalon.com',kicker:'Salon & Spa',title:'Look your best, every day',text:'Show your services, prices and photos, and let customers book appointments in one tap.',cta:'Book Appointment',lead:'Salon / Beauty',points:['Services and price list','Photo gallery of your work','WhatsApp appointment booking','Google Maps and opening hours']},
+    clinic:{url:'yourclinic.com',kicker:'Clinic',title:'Care you can trust',text:'Show doctor timings, treatments and location so patients can call and book with confidence.',cta:'Call the Clinic',lead:'Clinic / Hospital',points:['Doctor profile and timings','Treatments and services','One-tap call and WhatsApp','Patient enquiry form']},
+    restaurant:{url:'yourrestaurant.com',kicker:'Restaurant',title:'Taste the difference',text:'Show your menu, photos and offers, and turn hungry visitors into orders and table bookings.',cta:'Order on WhatsApp',lead:'Restaurant / Hotel',points:['Menu with prices and photos','WhatsApp orders and bookings','Offers and party enquiries','Location, timings and reviews']},
+    tailor:{url:'yourtailoring.com',kicker:'Tailoring & Boutique',title:'Stitched to perfection',text:'Show your designs, stitching prices and delivery time, and receive orders on WhatsApp.',cta:'Enquire on WhatsApp',lead:'Tailoring / Boutique',points:['Design and blouse gallery','Stitching price list','WhatsApp order enquiries','Delivery time and location']},
+    institute:{url:'yourinstitute.com',kicker:'Institute & Coaching',title:'Learn. Grow. Succeed.',text:'Show your courses, fees and results, and collect admission enquiries day and night.',cta:'Enquire for Admission',lead:'Institute / Coaching',points:['Courses and fee details','Admission enquiry form','Results and student photos','WhatsApp counselling chat']}
+  };
+  var currentLead = 'Shop / Supermarket';
+  function setBiz(key){
+    var d = data[key]; if (!d) return;
+    currentLead = d.lead;
+    var hero = document.getElementById('preview-hero');
+    hero.style.opacity = '0';
+    setTimeout(function(){
+      document.getElementById('preview-url').textContent = d.url;
+      document.getElementById('preview-kicker').textContent = d.kicker;
+      document.getElementById('preview-title').textContent = d.title;
+      document.getElementById('preview-text').textContent = d.text;
+      document.getElementById('preview-cta').textContent = d.cta;
+      document.getElementById('preview-points').innerHTML = d.points.map(function(p){ return '<li>' + p + '</li>'; }).join('');
+      hero.style.opacity = '1';
+    }, reduced ? 0 : 180);
+    document.querySelectorAll('.biz-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.biz === key); });
+  }
+  document.querySelectorAll('.biz-tab').forEach(function(t){
+    t.addEventListener('click', function(){ setBiz(t.dataset.biz); });
+  });
+  setBiz('supermarket');
+
+  /* free demo buttons open the existing popup, with business type pre-selected */
+  document.querySelectorAll('.js-open-demo').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var sel = document.getElementById('lead-type');
+      if (sel) sel.value = currentLead;
+      document.getElementById('demo-float').click();
+    });
+  });
+
+  /* 3D tilt on hero showcase (desktop) */
+  var showcase = document.querySelector('.hero-showcase');
+  if (showcase && !reduced && window.matchMedia('(hover:hover)').matches) {
+    showcase.addEventListener('mousemove', function(e){
+      var r = showcase.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      showcase.style.transform = 'perspective(1000px) rotateY(' + (x*7) + 'deg) rotateX(' + (-y*7) + 'deg)';
+    });
+    showcase.addEventListener('mouseleave', function(){ showcase.style.transform = ''; });
+  }
+
+  /* scroll reveal */
+  document.documentElement.classList.add('js-reveal');
+  var revealEls = document.querySelectorAll('section .card, section .step, section .price-card, section .counter, section .compare-card, section h2, .browser-preview');
+  revealEls.forEach(function(el){ el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  /* animated counters */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      var target = parseInt(en.target.dataset.count, 10), start = null;
+      function tick(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 1300, 1);
+        en.target.textContent = Math.round(target * p).toLocaleString('en-IN');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      if (reduced) en.target.textContent = target.toLocaleString('en-IN');
+      else requestAnimationFrame(tick);
+    });
+  }, {threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
 })();
 </script>
 </body>
