@@ -245,6 +245,49 @@
   html.js-reveal .reveal.visible{opacity:1;transform:none}
   @media (max-width:900px){.preview-grid{grid-template-columns:1fr}.browser-preview{transform:none}.compare-card.featured{transform:none}}
   @media (prefers-reduced-motion:reduce){.mock,.enquiry-chip,.marquee-track,.hero .btn::after{animation:none}html.js-reveal .reveal{opacity:1;transform:none;transition:none}}
+  /* deal-closing upgrades */
+  .service-price{margin-top:16px!important;color:var(--navy)!important;font-weight:800;font-size:17px}
+  .service-cta{display:inline-block;margin-top:10px;font-weight:700}
+  .quote-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+  .quote-box{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 46px rgba(11,42,74,.12)}
+  .quote-box label{margin-top:18px}
+  .quote-box label:first-child{margin-top:0}
+  .addon{display:flex;gap:12px;align-items:flex-start;background:#f4f7fa;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;cursor:pointer}
+  .addon input{width:auto;margin-top:4px;transform:scale(1.25)}
+  .addon strong{color:var(--navy);display:block}
+  .addon span{color:var(--muted);font-size:14px}
+  .quote-result{background:linear-gradient(150deg,#04182e,#0b2a4a 60%,#0d3a5c);color:#fff;border-radius:18px;padding:30px;box-shadow:0 24px 54px rgba(11,42,74,.3);position:sticky;top:96px}
+  .quote-result h3{color:#fff;font-size:24px}
+  .quote-line{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .quote-line span{color:#c9dcee}
+  .quote-line strong{text-align:right}
+  .quote-total{font-size:30px;color:#5eead4}
+  .quote-result .btn{width:100%;text-align:center;margin-top:18px;box-sizing:border-box}
+  .quote-result .btn.whatsapp{background:linear-gradient(92deg,#1eb856,#25d366);color:#fff}
+  .quote-note{color:#c9dcee;font-size:13px;margin:14px 0 0}
+  .close-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .close-step{background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(232,241,250,.94));border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
+  .close-step b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#1457a8,#0f766e);color:#fff;font-size:19px;margin-bottom:15px}
+  .close-step p{color:var(--muted);margin:0}
+  .risk-strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .risk-strip span{background:#e6f4f1;border:1px solid #bfe6dc;color:#0b4f46;font-weight:700;border-radius:999px;padding:10px 16px}
+  .quick-contact{display:grid;gap:14px;margin-top:24px}
+  .quick-card{display:flex;justify-content:space-between;align-items:center;gap:16px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink)}
+  .quick-card strong{color:var(--navy);display:block;font-size:17px}
+  .quick-card span{color:var(--muted);font-size:14px}
+  .quick-card em{font-style:normal;background:linear-gradient(92deg,#1457a8,#0f766e);color:#fff;font-weight:700;border-radius:999px;padding:9px 15px;white-space:nowrap}
+  .quick-card.green em{background:linear-gradient(92deg,#1eb856,#25d366)}
+  .call-float{position:fixed;right:18px;bottom:84px;z-index:50;background:linear-gradient(92deg,#1457a8,#1f74c9);color:#fff;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(11,42,74,.35);font-size:16px}
+  .mobile-action-bar{display:none}
+  @media (max-width:900px){.quote-grid{grid-template-columns:1fr}.quote-result{position:static}}
+  @media (max-width:760px){
+    .wa-float,.demo-float,.call-float{display:none}
+    body{padding-bottom:74px}
+    .mobile-action-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:80;background:#071d35;box-shadow:0 -10px 30px rgba(0,0,0,.28)}
+    .mobile-action-bar a,.mobile-action-bar button{border:0;background:none;color:#fff;font:inherit;font-weight:800;text-align:center;padding:17px 6px;cursor:pointer}
+    .mobile-action-bar .m-wa{background:#1eb856}
+    .mobile-action-bar .m-demo{background:linear-gradient(92deg,#1457a8,#0f766e)}
+  }
 </style>
 </head>
 <body>
@@ -265,7 +308,7 @@
       <a href="#packages">Packages</a>
       <a href="#website-types">Website Types</a>
       <a href="#why-us">Why Us</a>
-      <a href="#process">Process</a>
+      <a href="#instant-quote">Instant Quote</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -419,11 +462,11 @@
       <h2>Our services</h2>
       <p class="section-lead">One team for building your digital presence and helping customers find it.</p>
       <div class="grid">
-        <article class="card"><div class="icon">&lt;/&gt;</div><h3>Software Applications</h3><p>Custom business software that simplifies daily work, records, billing, reporting and customer management.</p></article>
-        <article class="card"><div class="icon">◎</div><h3>Websites</h3><p>Fast, professional websites that explain your services clearly and turn visitors into enquiries.</p></article>
-        <article class="card"><div class="icon">▣</div><h3>Mobile Applications</h3><p>User-friendly mobile apps for customers and teams, designed around the way your business actually works.</p></article>
-        <article class="card"><div class="icon">↗</div><h3>Digital Marketing</h3><p>Practical campaigns and content that help the right customers discover and contact your business.</p></article>
-        <article class="card"><div class="icon">⌕</div><h3>SEO Services</h3><p>Search improvements that help your website appear for relevant local and service searches on Google.</p></article>
+        <article class="card"><div class="icon">&lt;/&gt;</div><h3>Software Applications</h3><p>Custom business software that simplifies daily work, records, billing, reporting and customer management.</p><p class="service-price">Custom quote</p><a class="service-cta" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20Software%20Application%20for%20my%20business.%20Please%20share%20details%20and%20price." target="_blank" rel="noopener">Ask on WhatsApp →</a></article>
+        <article class="card"><div class="icon">◎</div><h3>Websites</h3><p>Fast, professional websites that explain your services clearly and turn visitors into enquiries.</p><p class="service-price">From ₹3,999</p><a class="service-cta" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20Website%20for%20my%20business.%20Please%20share%20details%20and%20price." target="_blank" rel="noopener">Ask on WhatsApp →</a></article>
+        <article class="card"><div class="icon">▣</div><h3>Mobile Applications</h3><p>User-friendly mobile apps for customers and teams, designed around the way your business actually works.</p><p class="service-price">Custom quote</p><a class="service-cta" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20Mobile%20Application%20for%20my%20business.%20Please%20share%20details%20and%20price." target="_blank" rel="noopener">Ask on WhatsApp →</a></article>
+        <article class="card"><div class="icon">↗</div><h3>Digital Marketing</h3><p>Practical campaigns and content that help the right customers discover and contact your business.</p><p class="service-price">₹4,999/month</p><a class="service-cta" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20Digital%20Marketing%20for%20my%20business.%20Please%20share%20details%20and%20price." target="_blank" rel="noopener">Ask on WhatsApp →</a></article>
+        <article class="card"><div class="icon">⌕</div><h3>SEO Services</h3><p>Search improvements that help your website appear for relevant local and service searches on Google.</p><p class="service-price">₹4,999/month</p><a class="service-cta" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20SEO%20Services%20for%20my%20business.%20Please%20share%20details%20and%20price." target="_blank" rel="noopener">Ask on WhatsApp →</a></article>
       </div>
     </div>
   </section>
@@ -484,6 +527,48 @@
         </article>
       </div>
       <p class="note" style="margin-top:18px">Payment: 50% advance to start, 50% after your website is live. Starter uses a free Cloudflare subdomain; you can upgrade to your own domain anytime.</p>
+    </div>
+  </section>
+
+  <section id="instant-quote" class="alt">
+    <div class="wrap">
+      <h2>Get your instant quote</h2>
+      <p class="section-lead">No waiting, no confusion. Choose what you need and see your price immediately. Then send it to us on WhatsApp and we will prepare your free demo.</p>
+      <div class="quote-grid">
+        <div class="quote-box">
+          <label for="quote-business">Your business type</label>
+          <select id="quote-business">
+            <option>Shop / Supermarket</option><option>Salon / Beauty</option><option>Clinic / Hospital</option>
+            <option>Restaurant / Hotel</option><option>Tailoring / Boutique</option><option>Institute / Coaching</option><option>Other business</option>
+          </select>
+          <label for="quote-package">Website package</label>
+          <select id="quote-package">
+            <option value="starter">Starter Website — ₹3,999 (launch offer)</option>
+            <option value="professional">Professional Website — ₹9,999 (launch offer)</option>
+            <option value="dynamic">Fully Dynamic Website — custom quote</option>
+            <option value="ecommerce">E-commerce Website — custom quote</option>
+            <option value="enterprise">Enterprise Website / System — custom quote</option>
+            <option value="notsure">Not sure — suggest the best for me</option>
+          </select>
+          <label>Add growth services (optional)</label>
+          <label class="addon"><input type="checkbox" id="quote-marketing"><span><strong>Digital Marketing — ₹4,999/month</strong><span>Google profile, social media, WhatsApp setup and ad campaign management. Ad spend extra.</span></span></label>
+          <label class="addon"><input type="checkbox" id="quote-seo"><span><strong>SEO Services — ₹4,999/month</strong><span>Appear on Google for local “near me” searches, with monthly report.</span></span></label>
+          <label class="addon"><input type="checkbox" id="quote-care"><span><strong>Care Plan — updates &amp; support</strong><span id="quote-care-note">₹2,999/year with Starter Website.</span></span></label>
+          <p class="note" style="margin-top:16px">Select both Marketing + SEO and the Growth Combo price of ₹7,999/month applies automatically — you save ₹1,999/month.</p>
+        </div>
+        <div class="quote-result">
+          <h3>Your estimate</h3>
+          <div class="quote-line"><span>Website (one-time)</span><strong id="quote-onetime">₹3,999</strong></div>
+          <div class="quote-line"><span>Advance to start (50%)</span><strong id="quote-advance">₹2,000</strong></div>
+          <div class="quote-line"><span>Balance after website is live</span><strong id="quote-balance">₹1,999</strong></div>
+          <div class="quote-line"><span>Monthly growth services</span><strong id="quote-monthly">₹0</strong></div>
+          <div class="quote-line"><span>Care plan (per year)</span><strong id="quote-care-total">₹0</strong></div>
+          <div class="quote-line"><span>To start today</span><strong class="quote-total" id="quote-start">₹2,000</strong></div>
+          <a class="btn whatsapp" id="quote-whatsapp" href="https://wa.me/917075881589" target="_blank" rel="noopener">Send This Quote on WhatsApp</a>
+          <button class="btn light js-open-demo" type="button" style="cursor:pointer;font-size:16px">Get My FREE Demo First</button>
+          <p class="quote-note" id="quote-note">Launch offer for first 10 clients. Final price is confirmed in writing before you pay anything.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -631,6 +716,30 @@
     </div>
   </section>
 
+  <section id="start-today">
+    <div class="wrap">
+      <h2>Start today in 4 simple steps</h2>
+      <p class="section-lead">No risk, no confusion. You see your free demo first and pay the balance only after your website is live.</p>
+      <div class="close-steps">
+        <article class="close-step"><b>1</b><h3>Get your free demo</h3><p>Tell us your business name on WhatsApp or in the form. We prepare a free demo website for your business.</p></article>
+        <article class="close-step"><b>2</b><h3>Approve design &amp; price</h3><p>Like the demo? We confirm the package, features and final price clearly in a written quotation.</p></article>
+        <article class="close-step"><b>3</b><h3>Pay 50% advance</h3><p>Pay only half to start. For Starter that is about ₹2,000. We build your complete website.</p></article>
+        <article class="close-step"><b>4</b><h3>Go live in 2–3 days</h3><p>Starter websites go live in 2–3 working days. Pay the balance only after your website is live.</p></article>
+      </div>
+      <div class="risk-strip">
+        <span>✓ Free demo first</span>
+        <span>✓ Price confirmed in writing</span>
+        <span>✓ Balance after live</span>
+        <span>✓ Admin panel included</span>
+        <span>✓ Talk directly with founders</span>
+      </div>
+      <div class="actions" style="margin-top:28px">
+        <button class="btn js-open-demo" type="button" style="cursor:pointer;font-size:16px">Start With My FREE Demo</button>
+        <a class="btn" href="tel:+917075881589" style="background:linear-gradient(92deg,#1457a8,#1f74c9)">Call +91 70758 81589</a>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" class="alt">
     <div class="wrap">
       <h2>Frequently asked questions</h2>
@@ -639,10 +748,15 @@
       <details><summary>Can you build both the website and its marketing?</summary><p>Yes. We can build the website or application and also support digital marketing and SEO so customers can find it.</p></details>
       <details><summary>How do we start?</summary><p>Send a short project brief using the form below, call us, or message us. We will discuss your requirement and suggest the next step.</p></details>
       <details><summary>Will you support us after launch?</summary><p>Yes. We can help with updates, improvements and ongoing support after your website or application goes live.</p></details>
-    </div>
       <details><summary>How much does a website cost?</summary><p>Our launch offer: Starter website ₹3,999 (regular ₹7,999) and Professional website ₹9,999 (regular ₹19,999) for our first 10 clients. Digital Marketing and SEO plans start at ₹4,999/month.</p></details>
       <details><summary>How many days will my website take?</summary><p>Starter websites are ready in 2–3 working days and Professional websites in 5–7 working days after we receive your business details and photos.</p></details>
       <details><summary>How do I pay?</summary><p>50% advance to start and 50% after your website is live. Monthly marketing and SEO plans are paid monthly in advance.</p></details>
+      <details><summary>Is the demo really free?</summary><p>Yes. We prepare a free demo for your business first. You pay only if you like it and want to continue — there is no payment needed to see the demo.</p></details>
+      <details><summary>I don't have photos or content. Can you still make my website?</summary><p>Yes. Share your business name, services, prices and phone number on WhatsApp. We will prepare the design and writing, and you can send real photos later to replace them.</p></details>
+      <details><summary>I already have Instagram and WhatsApp. Why do I need a website?</summary><p>Instagram and WhatsApp are good for existing customers, but new customers search on Google. A website helps them find you, trust you, see your prices and contact you — and your enquiries are saved safely in your admin panel.</p></details>
+      <details><summary>Do I need to buy a domain and hosting?</summary><p>Not to start. The Starter website uses a free live link. With the Professional package we connect your own domain like yourbusiness.com, and the domain cost is extra at actual price. We handle the setup for you.</p></details>
+      <details><summary>Can I update my website later?</summary><p>Yes. Small updates are covered by our care plans, and if you want to update offers, photos or products yourself, choose a Fully Dynamic website with your own admin login.</p></details>
+    </div>
   </section>
 
   <section id="contact">
@@ -650,10 +764,12 @@
       <div>
         <h2>Start a project</h2>
         <p class="section-lead">Tell us what you want to build. Submit the form and AJ Innovate Solutions will contact you. You can also send the same details on WhatsApp.</p>
-        <ul class="contact-list">
-          <li><strong>Call / WhatsApp:</strong><br><a href="tel:+917075881589">+91 70758 81589</a><br><a href="tel:+919701412147">+91 97014 12147</a></li>
-          <li><strong>Email:</strong><br><a href="mailto:ajinnovatesolutions@gmail.com">ajinnovatesolutions@gmail.com</a></li>
-        </ul>
+        <div class="quick-contact">
+          <a class="quick-card green" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20free%20website%20demo%20for%20my%20business." target="_blank" rel="noopener"><span><strong>WhatsApp us</strong><span>Fastest way — get your free demo</span></span><em>Chat Now</em></a>
+          <a class="quick-card" href="tel:+917075881589"><span><strong>Call us</strong><span>+91 70758 81589</span></span><em>Call Now</em></a>
+          <a class="quick-card" href="tel:+919701412147"><span><strong>Call us</strong><span>+91 97014 12147</span></span><em>Call Now</em></a>
+          <a class="quick-card" href="mailto:ajinnovatesolutions@gmail.com"><span><strong>Email us</strong><span>ajinnovatesolutions@gmail.com</span></span><em>Send Email</em></a>
+        </div>
       </div>
       <form id="project-form">
         <label for="name">Your name</label>
@@ -748,7 +864,13 @@ fetch('/api/track', {
   keepalive: true
 }).catch(function () {});
 </script>
+<a class="call-float" href="tel:+917075881589" aria-label="Call AJ Innovate Solutions">Call Now</a>
 <button class="demo-float" id="demo-float" type="button">Free Demo</button>
+<nav class="mobile-action-bar" aria-label="Quick contact">
+  <a href="tel:+917075881589">Call Now</a>
+  <a class="m-wa" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20free%20website%20demo%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a>
+  <button class="m-demo js-open-demo" type="button">Free Demo</button>
+</nav>
 <a class="wa-float" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp Us</a>
 
 <div class="lead-overlay" id="lead-popup" role="dialog" aria-modal="true" aria-label="Free website demo offer">
@@ -926,6 +1048,52 @@ fetch('/api/track', {
     });
   }, {threshold:.5});
   document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+})();
+</script>
+<script>
+(function(){
+  var packages = {
+    starter:{label:'Starter Website', price:3999, care:2999, note:'Launch offer for first 10 clients. Free live link included. Final price is confirmed in writing before you pay anything.'},
+    professional:{label:'Professional Website', price:9999, care:4999, note:'Launch offer for first 10 clients. Your own domain cost is extra at actual price. Final price is confirmed in writing before you pay anything.'},
+    dynamic:{label:'Fully Dynamic Website', price:null, care:null, note:'Dynamic website price depends on features. Send this quote and we will confirm the exact price in writing — free demo first.'},
+    ecommerce:{label:'E-commerce Website', price:null, care:null, note:'E-commerce price depends on products and features. Send this quote and we will confirm the exact price in writing — free demo first.'},
+    enterprise:{label:'Enterprise Website / System', price:null, care:null, note:'Enterprise price is quoted after understanding your requirements. Send this quote and we will discuss your system.'},
+    notsure:{label:'Not sure — suggest the best for me', price:null, care:null, note:'No problem. Send this quote and we will honestly suggest the simplest and most affordable option for your business.'}
+  };
+  function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+  function update(){
+    var biz = document.getElementById('quote-business').value;
+    var key = document.getElementById('quote-package').value;
+    var pkg = packages[key];
+    var marketing = document.getElementById('quote-marketing').checked;
+    var seo = document.getElementById('quote-seo').checked;
+    var care = document.getElementById('quote-care').checked;
+    var monthly = (marketing && seo) ? 7999 : (marketing || seo) ? 4999 : 0;
+    var careTotal = (care && pkg.care) ? pkg.care : 0;
+    document.getElementById('quote-care-note').textContent = pkg.care ? (inr(pkg.care) + '/year with ' + pkg.label + '.') : 'Care plan price confirmed with your custom quote.';
+    var advance = pkg.price ? Math.ceil(pkg.price / 2) : null;
+    document.getElementById('quote-onetime').textContent = pkg.price ? inr(pkg.price) : 'Custom quote';
+    document.getElementById('quote-advance').textContent = pkg.price ? inr(advance) : '50% of final price';
+    document.getElementById('quote-balance').textContent = pkg.price ? inr(pkg.price - advance) : '50% after live';
+    document.getElementById('quote-monthly').textContent = monthly ? inr(monthly) + '/month' + ((marketing && seo) ? ' (Growth Combo — you save ₹1,999/month)' : '') : '₹0';
+    document.getElementById('quote-care-total').textContent = care ? (pkg.care ? inr(careTotal) + '/year' : 'Custom quote') : '₹0';
+    document.getElementById('quote-start').textContent = pkg.price ? inr(advance + monthly) : 'Free demo first';
+    document.getElementById('quote-note').textContent = pkg.note;
+    var lines = ['Hello AJ Innovate Solutions, I used your Instant Quote on the website.','',
+      'Business type: ' + biz,
+      'Package: ' + pkg.label + (pkg.price ? ' — ' + inr(pkg.price) : ' — custom quote')];
+    if (marketing && seo) lines.push('Growth Combo (Marketing + SEO): ₹7,999/month');
+    else if (marketing) lines.push('Digital Marketing: ₹4,999/month');
+    else if (seo) lines.push('SEO Services: ₹4,999/month');
+    if (care) lines.push('Care Plan: ' + (pkg.care ? inr(pkg.care) + '/year' : 'please quote'));
+    if (pkg.price) lines.push('Advance to start (50%): ' + inr(advance));
+    lines.push('', 'Please prepare my FREE demo and confirm the final price.');
+    document.getElementById('quote-whatsapp').href = 'https://wa.me/917075881589?text=' + encodeURIComponent(lines.join('\n'));
+  }
+  ['quote-business','quote-package','quote-marketing','quote-seo','quote-care'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', update);
+  });
+  update();
 })();
 </script>
 </body>
