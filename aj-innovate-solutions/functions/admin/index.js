@@ -51,7 +51,7 @@ const PAGE = `<!doctype html>
     <div class="panel"><h2>Devices (30 days)</h2><ul id="devices"></ul></div>
   </section>
   <section class="panel">
-    <h2>Customer enquiries</h2>
+    <h2>Customer enquiries</h2><button id="export-csv" type="button">Download enquiries backup (CSV)</button>
     <div id="enquiries" class="muted">Loading enquiries...</div>
   </section>
 
@@ -120,6 +120,11 @@ async function load() {
     list('countries', summary.top_countries);
     list('devices', summary.devices);
     const rows = enquiryData.enquiries || [];
+    document.getElementById('export-csv').onclick = function(){
+      const esc = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+      const csv = 'id,created_at,name,phone,service,details,status\n' + rows.map(r=>[r.id,r.created_at,r.name,r.phone,r.service,r.details,r.status].map(esc).join(',')).join('\n');
+      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='aj-innovate-enquiries-backup.csv'; a.click(); URL.revokeObjectURL(a.href);
+    };
     document.getElementById('enquiries').innerHTML = rows.length ? '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Reply</th></tr></thead><tbody>' +
       rows.map(r => {
         const phone = String(r.phone).replace(/[^\\d]/g, '');
