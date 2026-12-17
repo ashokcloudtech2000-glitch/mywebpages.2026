@@ -605,6 +605,31 @@
     .flow-packet{display:none}
     #network-canvas{opacity:.35}
   }
+
+  /* floating-actions-alignment-v2 — Ashok 2026-12-17: clean vertical stack bottom-right, no overlap/cutoff */
+  .call-float,.wa-float,.demo-float{
+    position:fixed!important;left:auto!important;right:20px!important;z-index:90!important;
+    display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+    width:172px;height:54px;min-height:54px;padding:0 18px;margin:0;box-sizing:border-box;
+    border-radius:999px;border:1.5px solid rgba(255,255,255,.38);
+    color:#fff!important;font-size:16px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;
+    overflow:hidden;transform:none;
+  }
+  .call-float{bottom:152px!important;background:linear-gradient(92deg,#1565d8,#00a8e8)!important;box-shadow:0 0 26px rgba(0,168,232,.42),0 16px 34px rgba(0,0,0,.45)!important}
+  .wa-float{bottom:86px!important;background:linear-gradient(92deg,#128c4a,#25d366)!important;box-shadow:0 0 26px rgba(37,211,102,.42),0 16px 34px rgba(0,0,0,.45)!important}
+  .demo-float{bottom:20px!important;background:linear-gradient(92deg,#7c4dff,#ff40c8)!important;box-shadow:0 0 26px rgba(255,64,200,.42),0 16px 34px rgba(0,0,0,.45)!important}
+  .call-float svg,.wa-float svg,.demo-float svg{width:19px;height:19px;flex:0 0 auto}
+  @media (hover:hover) and (pointer:fine){
+    .call-float:hover,.wa-float:hover,.demo-float:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  }
+  @media (min-width:761px){footer.site-footer{padding-bottom:206px}}
+  @media (min-width:761px) and (max-width:1100px){
+    .call-float,.wa-float,.demo-float{right:16px!important;width:160px;font-size:15px}
+  }
+  @media (max-width:760px){
+    .call-float,.wa-float,.demo-float{display:none!important}
+  }
+  @media (prefers-reduced-motion:reduce){.call-float:hover,.wa-float:hover,.demo-float:hover{transform:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AJ Innovate Solutions","slogan":"Smart Software. Stronger Growth.","url":"https://ajinnovatesolutions.com/","email":"ajinnovatesolutions@gmail.com","telephone":"+91-70758-81589","founders":[{"@type":"Person","name":"Ashok","jobTitle":"Founder"},{"@type":"Person","name":"Jhansi","jobTitle":"Co-founder"}]}
@@ -1561,7 +1586,7 @@ fetch('/api/track', {
     },{passive:true});
   });
   /* magnetic CTAs */
-  document.querySelectorAll('.btn,.demo-float,.call-float').forEach(function(el){
+  document.querySelectorAll('.btn').forEach(function(el){
     el.addEventListener('mousemove',function(e){
       var r=el.getBoundingClientRect();
       var x=(e.clientX-r.left-r.width/2)*0.18, y=(e.clientY-r.top-r.height/2)*0.28;
