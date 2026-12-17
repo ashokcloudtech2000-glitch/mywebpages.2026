@@ -44,16 +44,16 @@ const PAGE = `<!doctype html>
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Open detailed Cloudflare traffic</a>
     <a href="/">View website</a>
   </div>
-  <p id="status" class="muted">Loading...</p>
-  <section class="cards" id="cards"></section>
+  <p id="status" class="muted">__STATUS__</p>
+  <section class="cards" id="cards">__CARDS__</section>
   <section class="grid">
-    <div class="panel"><h2>Traffic sources (30 days)</h2><ul id="referrers"></ul></div>
-    <div class="panel"><h2>Countries (30 days)</h2><ul id="countries"></ul></div>
-    <div class="panel"><h2>Devices (30 days)</h2><ul id="devices"></ul></div>
+    <div class="panel"><h2>Traffic sources (30 days)</h2><ul id="referrers">__REFERRERS__</ul></div>
+    <div class="panel"><h2>Countries (30 days)</h2><ul id="countries">__COUNTRIES__</ul></div>
+    <div class="panel"><h2>Devices (30 days)</h2><ul id="devices">__DEVICES__</ul></div>
   </section>
   <section class="panel">
     <h2>Customer enquiries</h2><button id="export-csv" type="button">Download enquiries backup (CSV)</button>
-    <div id="enquiries" class="muted">Loading enquiries...</div>
+    <div id="enquiries" class="muted">__ENQUIRIES__</div>
   </section>
 
   <section class="panel" id="doc-panel">
@@ -88,6 +88,7 @@ const PAGE = `<!doctype html>
     <div class="actions"><button id="doc-generate">Generate Document</button><button id="doc-print">Print / Save PDF</button><a id="doc-wa" target="_blank" rel="noopener" href="#">Send summary on WhatsApp</a></div>
     <div id="doc-preview"></div>
   </section>
+<p class="muted" style="margin-top:28px;font-size:13px">Admin v3 · 2026-12-17</p>
 </main>
 <script>
 const INITIAL_DATA = __INITIAL_DATA__;
@@ -99,7 +100,7 @@ function list(id, rows) {
 }
 function render(summary, enquiryData) {
   const status = document.getElementById('status');
-    status.textContent = 'Signed in as ' + summary.admin_email;
+    status.textContent = 'Signed in as ' + summary.admin_email + ' \u00b7 Updated ' + new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
     const t = summary.traffic, e = summary.enquiries;
     const cards = [
       ['Visitors today', t.today.visitors], ['Page views today', t.today.pageviews],
@@ -134,7 +135,7 @@ function render(summary, enquiryData) {
 }
 async function load() {
   const status = document.getElementById('status');
-  if (!INITIAL_DATA) status.textContent = 'Loading...';
+  if (!INITIAL_DATA) status.textContent = 'Refreshing data...';
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 12000);
@@ -243,23 +244,78 @@ load();
 </body>
 </html>`;
 
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ssrList(rows) {
+  return rows && rows.length
+    ? rows.map(r => '<li><span>' + escHtml(r.label || 'Unknown') + '</span><strong>' + escHtml(r.count) + '</strong></li>').join('')
+    : '<li><span>No data yet</span></li>';
+}
+
+function ssrEnquiries(rows) {
+  if (!rows || !rows.length) return 'No enquiries yet. When a customer submits the website form, it will appear here.';
+  return '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Reply</th></tr></thead><tbody>' +
+    rows.map(r => {
+      const phone = String(r.phone || '').replace(/[^\d]/g, '');
+      const wa = phone.length === 10 ? '91' + phone : phone;
+      let date = r.created_at || '';
+      try { date = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }); } catch (e) {}
+      return '<tr><td>' + escHtml(date) + '</td><td><strong>' + escHtml(r.name) + '</strong><br>' + escHtml(r.phone) + '</td><td>' + escHtml(r.service) + '</td><td>' + escHtml(r.details) + '</td>' +
+        '<td><select data-id="' + escHtml(r.id) + '" class="status-select">' +
+        ['new','contacted','closed'].map(st => '<option value="' + st + '"' + (r.status === st ? ' selected' : '') + '>' + st + '</option>').join('') +
+        '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/' + escHtml(wa) + '">WhatsApp</a></td></tr>';
+    }).join('') + '</tbody></table>';
+}
+
 export async function onRequestGet({ request, env }) {
   const auth = await verifyAdmin(request, env);
   if (!auth.ok) {
     return new Response(
-      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Admin login required</h1><p>${auth.error}</p><p>Please open <a href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
-      { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Admin login required</h1><p>${escHtml(auth.error)}</p><p>Please open <a href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
+      { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache', 'X-Robots-Tag': 'noindex, nofollow' } }
     );
   }
   let initial = null;
+  let dataError = '';
   try {
-    if (env.DB) initial = { summary: await getSummaryData(env, auth.email), enquiries: await getEnquiriesData(env) };
-  } catch (err) { initial = null; }
+    if (!env.DB) throw new Error('Database is not configured yet.');
+    initial = { summary: await getSummaryData(env, auth.email), enquiries: await getEnquiriesData(env) };
+  } catch (err) { dataError = err?.message || 'unknown error'; }
+
+  const updated = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+  let status, cards = '', referrers = ssrList([]), countries = ssrList([]), devices = ssrList([]), enquiriesHtml;
+  if (initial) {
+    const t = initial.summary.traffic, e = initial.summary.enquiries;
+    status = 'Signed in as ' + auth.email + ' \u00b7 Updated ' + updated;
+    cards = [
+      ['Visitors today', t.today.visitors], ['Page views today', t.today.pageviews],
+      ['Visitors (7 days)', t.last_7_days.visitors], ['Visitors (30 days)', t.last_30_days.visitors],
+      ['New enquiries', e.new], ['Total enquiries', e.total]
+    ].map(c => '<div class="card"><div class="label">' + escHtml(c[0]) + '</div><div class="big">' + escHtml(c[1]) + '</div></div>').join('');
+    referrers = ssrList(initial.summary.top_referrers);
+    countries = ssrList(initial.summary.top_countries);
+    devices = ssrList(initial.summary.devices);
+    enquiriesHtml = ssrEnquiries(initial.enquiries.enquiries || []);
+  } else {
+    status = 'Signed in as ' + auth.email + ' \u00b7 Could not load data: ' + dataError + ' \u00b7 Updated ' + updated;
+    enquiriesHtml = 'Could not load enquiries: ' + escHtml(dataError);
+  }
+
   const safeJson = JSON.stringify(initial).replace(/</g, '\\u003c');
-  return new Response(PAGE.replace('__INITIAL_DATA__', safeJson), {
+  const html = PAGE
+    .replace('__INITIAL_DATA__', safeJson)
+    .replace('__STATUS__', escHtml(status))
+    .replace('__CARDS__', cards)
+    .replace('__REFERRERS__', referrers)
+    .replace('__COUNTRIES__', countries)
+    .replace('__DEVICES__', devices)
+    .replace('__ENQUIRIES__', enquiriesHtml);
+  return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-store',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
       'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
     },
