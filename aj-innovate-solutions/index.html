@@ -468,6 +468,33 @@
   }
   @media (prefers-reduced-motion:reduce){.parallax-orb,#cursor-glow,#cursor-dot,.click-spark{display:none!important}html.js-reveal .reveal{opacity:1!important;transform:none!important;transition:none!important}section h2::after{transform:scaleX(1);transition:none}.card:hover,.step:hover,.btn:hover{transform:none!important}.btn::after{display:none}}
 
+
+  /* footer-clean-v1 — Ashok 2026-12-17: clear, spacious footer */
+  footer.site-footer{position:relative;background:linear-gradient(180deg,#050816,#02040d 60%,#0a0620);color:#e8f1ff;padding:64px 0 0;margin-top:0;overflow:hidden}
+  footer.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#7c4dff,#ff40c8,transparent);box-shadow:0 0 18px rgba(0,229,255,.75)}
+  footer.site-footer .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:44px;align-items:start}
+  .footer-brand-name{font-size:24px;font-weight:800;color:#fff;letter-spacing:.2px;line-height:1.25}
+  .footer-brand-name span{background:linear-gradient(90deg,#00e5ff,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .footer-tagline{margin:10px 0 0;font-size:16px;line-height:1.6;color:#c7d8f5}
+  .footer-desc{margin:14px 0 0;font-size:15px;line-height:1.7;color:#a9bde0;max-width:340px}
+  .footer-col h3{margin:4px 0 18px;font-size:15px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#fff}
+  .footer-col h3::after{content:"";display:block;width:36px;height:3px;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,#00e5ff,#7c4dff);box-shadow:0 0 12px rgba(0,229,255,.8)}
+  .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .footer-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 0;font-size:16px;line-height:1.5;color:#dbeafe;text-decoration:none}
+  .footer-links a:hover,footer.site-footer a:focus-visible{color:#00e5ff;text-shadow:0 0 12px rgba(0,229,255,.8)}
+  .footer-contact{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:16px;line-height:1.55;color:#dbeafe}
+  .footer-contact .fc-label{display:block;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8fd8ff;margin-bottom:3px}
+  .footer-contact a{color:#fff;text-decoration:none;word-break:break-word}
+  .footer-contact a:hover{color:#00e5ff}
+  .footer-bottom{margin-top:52px;border-top:1px solid rgba(148,197,255,.22);background:rgba(255,255,255,.03)}
+  .footer-bottom-inner{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:14.5px;line-height:1.6;color:#b9cbe8}
+  .footer-bottom a{color:#e8f1ff;text-decoration:none}
+  .footer-bottom a:hover{color:#00e5ff}
+  .footer-legal{display:flex;gap:10px 22px;flex-wrap:wrap}
+  .footer-legal a{display:inline-flex;align-items:center;min-height:40px}
+  @media (max-width:900px){footer.site-footer .footer-grid{grid-template-columns:1fr 1fr;gap:38px 32px}}
+  @media (max-width:760px){footer.site-footer{padding:52px 0 92px}.footer-desc{max-width:none}}
+  @media (max-width:560px){footer.site-footer .footer-grid{grid-template-columns:1fr;gap:34px}.footer-bottom-inner{flex-direction:column;align-items:flex-start;gap:6px}.footer-legal{gap:4px 22px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AJ Innovate Solutions","slogan":"Smart Software. Stronger Growth.","url":"https://ajinnovatesolutions.com/","email":"ajinnovatesolutions@gmail.com","telephone":"+91-70758-81589","founders":[{"@type":"Person","name":"Ashok","jobTitle":"Founder"},{"@type":"Person","name":"Jhansi","jobTitle":"Co-founder"}]}
@@ -1000,18 +1027,52 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><strong>AJ Innovate Solutions</strong><br>Smart Software. Stronger Growth.
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-brand-name">AJ <span>Innovate Solutions</span></div>
+      <p class="footer-tagline">Smart Software. Stronger Growth.</p>
+      <p class="footer-desc">Websites, software, mobile apps, digital marketing and SEO for growing businesses.</p>
     </div>
-    <div>
-      <a href="tel:+917075881589">+91 70758 81589</a> · <a href="tel:+919160743462">+91 91607 43462</a><br>
-      <a href="mailto:ajinnovatesolutions@gmail.com">ajinnovatesolutions@gmail.com</a>
+    <nav class="footer-col" aria-label="Quick links">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages &amp; Prices</a></li>
+        <li><a href="#instant-quote">Instant Quote</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Services">
+      <h3>Services</h3>
+      <ul class="footer-links">
+        <li><a href="#services">Websites</a></li>
+        <li><a href="#services">Software Applications</a></li>
+        <li><a href="#services">Mobile Applications</a></li>
+        <li><a href="#marketing-seo">Digital Marketing</a></li>
+        <li><a href="#marketing-seo">SEO Services</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h3>Contact</h3>
+      <ul class="footer-contact">
+        <li><span class="fc-label">Call / WhatsApp</span><a href="tel:+917075881589">+91 70758 81589</a></li>
+        <li><span class="fc-label">Call</span><a href="tel:+919160743462">+91 91607 43462</a></li>
+        <li><span class="fc-label">Email</span><a href="mailto:ajinnovatesolutions@gmail.com">ajinnovatesolutions@gmail.com</a></li>
+        <li><span class="fc-label">Website</span><a href="https://ajinnovatesolutions.com">ajinnovatesolutions.com</a></li>
+      </ul>
     </div>
   </div>
-  <div class="wrap" style="margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:14px">
-    <div>© <span id="copyright-year">2026</span> AJ Innovate Solutions. All rights reserved.</div>
-    <div>Developed by <a href="https://ajinnovatesolutions.com">ajinnovatesolutions.com</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-inner">
+      <div>&copy; <span id="copyright-year">2026</span> AJ Innovate Solutions. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </div>
+    </div>
   </div>
 </footer>
 <script>document.getElementById('copyright-year').textContent = new Date().getFullYear();</script>
