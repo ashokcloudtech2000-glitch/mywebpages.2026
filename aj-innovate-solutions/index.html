@@ -630,6 +630,32 @@
     .call-float,.wa-float,.demo-float{display:none!important}
   }
   @media (prefers-reduced-motion:reduce){.call-float:hover,.wa-float:hover,.demo-float:hover{transform:none}}
+
+  /* scroll-squeeze-reflection-v1 — Ashok 2026-12-17: whole system squeezes + reflects while scrolling */
+  :root{--sq-scale:1;--sq-skew:0deg;--sq-glow:0;--sq-shine-x:-40%}
+  main > .hero, main > section, footer.site-footer{
+    transform:scaleY(var(--sq-scale)) skewY(var(--sq-skew));
+    transform-origin:50% 50%;
+  }
+  body.sq-active main > .hero, body.sq-active main > section, body.sq-active footer.site-footer{will-change:transform}
+  /* neon reflection sweep across glass cards while scrolling */
+  .card,.price-card,.compare-card,.quick-card,.close-step,.founder-card{position:relative}
+  .card::after,.price-card::after,.compare-card::after,.quick-card::after,.close-step::after,.founder-card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:linear-gradient(115deg,transparent 32%,rgba(0,229,255,.20) 46%,rgba(255,255,255,.30) 50%,rgba(255,64,200,.16) 54%,transparent 68%);
+    background-size:260% 100%;background-position:var(--sq-shine-x) 0;
+    opacity:var(--sq-glow);mix-blend-mode:screen;
+  }
+  /* full-viewport reflection band that travels as you scroll */
+  #scroll-reflection{position:fixed;inset:-10% -30%;z-index:5;pointer-events:none;
+    background:linear-gradient(115deg,transparent 42%,rgba(0,229,255,.07) 48%,rgba(255,255,255,.10) 50%,rgba(124,77,255,.07) 52%,transparent 58%);
+    background-size:220% 100%;background-position:var(--sq-shine-x) 0;
+    opacity:var(--sq-glow);mix-blend-mode:screen}
+  @media (prefers-reduced-motion:reduce){
+    main > .hero, main > section, footer.site-footer{transform:none!important}
+    #scroll-reflection{display:none}
+    .card::after,.price-card::after,.compare-card::after,.quick-card::after,.close-step::after,.founder-card::after{display:none}
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"AJ Innovate Solutions","slogan":"Smart Software. Stronger Growth.","url":"https://ajinnovatesolutions.com/","email":"ajinnovatesolutions@gmail.com","telephone":"+91-70758-81589","founders":[{"@type":"Person","name":"Ashok","jobTitle":"Founder"},{"@type":"Person","name":"Jhansi","jobTitle":"Co-founder"}]}
@@ -637,6 +663,7 @@
 </head>
 <body>
 <div id="scroll-progress" aria-hidden="true"></div>
+<div id="scroll-reflection" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="AJ Innovate Solutions home">
@@ -1693,6 +1720,58 @@ fetch('/api/track', {
     },{passive:true});
     el.addEventListener('mouseleave',function(){if(rafT)cancelAnimationFrame(rafT);rafT=null;el.style.transform='';});
   });
+})();
+</script>
+
+<script>
+/* scroll-squeeze-reflection-v1 — velocity squeeze + reflection, springs back on stop */
+(function(){
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root = document.documentElement, body = document.body;
+  var lastY = window.scrollY || 0, vel = 0, squeeze = 0, skew = 0, raf = null, lastT = 0;
+  function isMobile(){ return window.innerWidth <= 760; }
+  function blocked(){
+    var popup = document.getElementById('lead-popup');
+    if (popup && popup.classList.contains('show')) return true;
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    return document.hidden;
+  }
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function frame(t){
+    raf = null;
+    var dt = lastT ? Math.min(t - lastT, 50) : 16; lastT = t;
+    var y = window.scrollY || 0;
+    var instVel = (y - lastY) / Math.max(dt, 1) * 16.7; /* px per frame */
+    lastY = y;
+    vel += (instVel - vel) * 0.35;          /* smooth velocity */
+    vel *= 0.82;                             /* decay -> spring back */
+    var maxSq = isMobile() ? 0.016 : 0.030;  /* scaleY down to ~0.97 desktop */
+    var maxSkew = isMobile() ? 0.6 : 1.15;   /* degrees */
+    var norm = clamp(Math.abs(vel) / 55, 0, 1);
+    var targetSq = blocked() ? 0 : norm * maxSq;
+    var targetSkew = blocked() ? 0 : clamp(-vel / 55, -1, 1) * maxSkew;
+    squeeze += (targetSq - squeeze) * 0.22;  /* lerp smoothing */
+    skew += (targetSkew - skew) * 0.22;
+    var glow = clamp(squeeze / maxSq, 0, 1);
+    root.style.setProperty('--sq-scale', (1 - squeeze).toFixed(4));
+    root.style.setProperty('--sq-skew', skew.toFixed(3) + 'deg');
+    root.style.setProperty('--sq-glow', glow.toFixed(3));
+    root.style.setProperty('--sq-shine-x', (((y * 0.55) % 240) - 70).toFixed(1) + '%');
+    if (squeeze > 0.0004 || Math.abs(skew) > 0.01 || Math.abs(vel) > 0.4) {
+      body.classList.add('sq-active');
+      raf = requestAnimationFrame(frame);
+    } else {
+      squeeze = 0; skew = 0; vel = 0; lastT = 0;
+      root.style.setProperty('--sq-scale', '1');
+      root.style.setProperty('--sq-skew', '0deg');
+      root.style.setProperty('--sq-glow', '0');
+      body.classList.remove('sq-active');
+    }
+  }
+  function kick(){ if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
 })();
 </script>
 </body>
