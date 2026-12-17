@@ -100,11 +100,12 @@ async function load() {
   status.textContent = 'Loading...';
   try {
     const [summaryRes, enquiriesRes] = await Promise.all([
-      fetch('/api/admin/summary', {headers:{'Accept':'application/json'}}),
-      fetch('/api/admin/enquiries', {headers:{'Accept':'application/json'}})
+      fetch('/admin/api/summary', {credentials:'same-origin', headers:{'Accept':'application/json'}}),
+      fetch('/admin/api/enquiries', {credentials:'same-origin', headers:{'Accept':'application/json'}})
     ]);
-    const summary = await summaryRes.json();
-    const enquiryData = await enquiriesRes.json();
+    const readJson = async (res) => { const text = await res.text(); try { return JSON.parse(text); } catch { throw new Error('Login session not accepted for data (HTTP ' + res.status + '). Please refresh this page and sign in again.'); } };
+    const summary = await readJson(summaryRes);
+    const enquiryData = await readJson(enquiriesRes);
     if (!summaryRes.ok) throw new Error(summary.error || 'Could not load traffic');
     if (!enquiriesRes.ok) throw new Error(enquiryData.error || 'Could not load enquiries');
     status.textContent = 'Signed in as ' + summary.admin_email;
@@ -136,7 +137,7 @@ async function load() {
           '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '">WhatsApp</a></td></tr>';
       }).join('') + '</tbody></table>' : 'No enquiries yet. When a customer submits the website form, it will appear here.';
     document.querySelectorAll('.status-select').forEach(sel => sel.addEventListener('change', async () => {
-      await fetch('/api/admin/enquiries', {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:Number(sel.dataset.id), status:sel.value})});
+      await fetch('/admin/api/enquiries', {method:'PATCH', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:Number(sel.dataset.id), status:sel.value})});
       load();
     }));
   } catch (err) {

@@ -76,7 +76,8 @@ export async function verifyAdmin(request, env) {
     return { ok: false, status: 403, error: 'This email is not allowed to use the admin panel.' };
   }
 
-  const jwks = await getJwks(teamDomain);
+  let jwks;
+  try { jwks = await getJwks(teamDomain); } catch { return { ok: false, status: 500, error: 'Could not verify login right now. Please refresh.' }; }
   const jwk = (jwks.keys || []).find((key) => key.kid === header.kid);
   if (!jwk) return { ok: false, status: 401, error: 'Unknown login signing key.' };
 
