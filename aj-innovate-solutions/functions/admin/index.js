@@ -188,7 +188,7 @@ function buildDocHtml(){
     ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Starter includes 2 revisions, Professional includes 3 revisions. Extra work quoted separately.</li><li><strong>Free link / domain:</strong> Starter Website is on a free pages.dev link, not client own domain. Upgrade to own domain anytime, domain cost extra.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
     : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.' + (type==='Quotation' ? ' This quotation is valid for 7 days.' : '') + '</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
   const html =
-    '<div style="border-bottom:4px solid #123a6d;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#123a6d;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.pages.dev<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462</div></div><div style="text-align:right"><h2 style="color:#123a6d;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
+    '<div style="border-bottom:4px solid #123a6d;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#123a6d;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462</div></div><div style="text-align:right"><h2 style="color:#123a6d;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
     '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="border:1px solid #d7e0ea;padding:10px;width:35%"><strong>Client / Business Name</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(client)+'</td></tr>' +
     (phone?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Phone / WhatsApp</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(phone)+'</td></tr>':'') +
     (delivery?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Delivery Time</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(delivery)+'</td></tr>':'') + '</table>' +
@@ -197,7 +197,7 @@ function buildDocHtml(){
     '</tbody></table>' +
     (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'') +
     (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'') + terms +
-    '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.pages.dev</p>';
+    '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.com</p>';
   return {html:html, type:type, client:client, phone:phone, amount:amount, balance:balance, items:items};
 }
 function generateDoc(){
@@ -206,7 +206,7 @@ function generateDoc(){
   preview.innerHTML=d.html; preview.style.display='block';
   const digits=d.phone.replace(/[^0-9]/g,''); const wa=digits.length===10?'91'+digits:digits;
   const itemText=d.items.map(i=>i.name+' - '+inr(i.price)).join(', ');
-  const msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.pages.dev/#packages';
+  const msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/#packages';
   document.getElementById('doc-wa').href = wa ? 'https://wa.me/'+wa+'?text='+encodeURIComponent(msg) : '#';
   return d;
 }
@@ -234,7 +234,7 @@ export async function onRequestGet({ request, env }) {
   const auth = await verifyAdmin(request, env);
   if (!auth.ok) {
     return new Response(
-      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Admin login required</h1><p>${auth.error}</p><p>Please open <a href="https://ajinnovatesolutions.pages.dev/admin">ajinnovatesolutions.pages.dev/admin</a> and sign in with your approved email.</p></body></html>`,
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Admin login required</h1><p>${auth.error}</p><p>Please open <a href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
       { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }
     );
   }

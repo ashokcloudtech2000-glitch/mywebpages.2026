@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
-Sitemap: https://ajinnovatesolutions.pages.dev/sitemap.xml
+Sitemap: https://ajinnovatesolutions.com/sitemap.xml
