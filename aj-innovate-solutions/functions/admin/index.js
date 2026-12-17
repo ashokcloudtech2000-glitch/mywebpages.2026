@@ -1,4 +1,5 @@
 import { verifyAdmin } from '../_lib/auth.js';
+import { getSummaryData, getEnquiriesData } from '../_lib/admin-data.js';
 
 const PAGE = `<!doctype html>
 <html lang="en">
@@ -89,25 +90,15 @@ const PAGE = `<!doctype html>
   </section>
 </main>
 <script>
+const INITIAL_DATA = __INITIAL_DATA__;
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function list(id, rows) {
   document.getElementById(id).innerHTML = rows.length
     ? rows.map(r => '<li><span>' + esc(r.label || 'Unknown') + '</span><strong>' + esc(r.count) + '</strong></li>').join('')
     : '<li><span>No data yet</span></li>';
 }
-async function load() {
+function render(summary, enquiryData) {
   const status = document.getElementById('status');
-  status.textContent = 'Loading...';
-  try {
-    const [summaryRes, enquiriesRes] = await Promise.all([
-      fetch('/admin/api/summary', {credentials:'same-origin', headers:{'Accept':'application/json'}}),
-      fetch('/admin/api/enquiries', {credentials:'same-origin', headers:{'Accept':'application/json'}})
-    ]);
-    const readJson = async (res) => { const text = await res.text(); try { return JSON.parse(text); } catch { throw new Error('Login session not accepted for data (HTTP ' + res.status + '). Please refresh this page and sign in again.'); } };
-    const summary = await readJson(summaryRes);
-    const enquiryData = await readJson(enquiriesRes);
-    if (!summaryRes.ok) throw new Error(summary.error || 'Could not load traffic');
-    if (!enquiriesRes.ok) throw new Error(enquiryData.error || 'Could not load enquiries');
     status.textContent = 'Signed in as ' + summary.admin_email;
     const t = summary.traffic, e = summary.enquiries;
     const cards = [
@@ -140,10 +131,31 @@ async function load() {
       await fetch('/admin/api/enquiries', {method:'PATCH', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:Number(sel.dataset.id), status:sel.value})});
       load();
     }));
+}
+async function load() {
+  const status = document.getElementById('status');
+  if (!INITIAL_DATA) status.textContent = 'Loading...';
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    let summaryRes, enquiriesRes;
+    try {
+      [summaryRes, enquiriesRes] = await Promise.all([
+        fetch('/admin/api/summary', {credentials:'same-origin', headers:{'Accept':'application/json'}, signal:ctrl.signal}),
+        fetch('/admin/api/enquiries', {credentials:'same-origin', headers:{'Accept':'application/json'}, signal:ctrl.signal})
+      ]);
+    } finally { clearTimeout(timer); }
+    const readJson = async (res) => { const text = await res.text(); try { return JSON.parse(text); } catch { throw new Error('Login session not accepted for data (HTTP ' + res.status + '). Please refresh this page and sign in again.'); } };
+    const summary = await readJson(summaryRes);
+    const enquiryData = await readJson(enquiriesRes);
+    if (!summaryRes.ok) throw new Error(summary.error || 'Could not load traffic');
+    if (!enquiriesRes.ok) throw new Error(enquiryData.error || 'Could not load enquiries');
+    render(summary, enquiryData);
   } catch (err) {
-    status.textContent = err.message;
+    if (!INITIAL_DATA) status.textContent = err.name === 'AbortError' ? 'Data request timed out. Tap Refresh.' : err.message;
   }
 }
+if (INITIAL_DATA) { try { render(INITIAL_DATA.summary, INITIAL_DATA.enquiries); } catch(e) { document.getElementById('status').textContent = 'Could not show data: ' + e.message; } }
 
 const inr = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-IN');
 function addItemRow(name, price){
@@ -239,7 +251,12 @@ export async function onRequestGet({ request, env }) {
       { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } }
     );
   }
-  return new Response(PAGE, {
+  let initial = null;
+  try {
+    if (env.DB) initial = { summary: await getSummaryData(env, auth.email), enquiries: await getEnquiriesData(env) };
+  } catch (err) { initial = null; }
+  const safeJson = JSON.stringify(initial).replace(/</g, '\\u003c');
+  return new Response(PAGE.replace('__INITIAL_DATA__', safeJson), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',

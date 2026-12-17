@@ -22,11 +22,7 @@ async function top(env, column) {
   return results || [];
 }
 
-export async function summaryGet({ request, env }) {
-  try {
-    const auth = await verifyAdmin(request, env);
-    if (!auth.ok) return json({ error: auth.error }, auth.status);
-    if (!env.DB) return json({ error: 'Database is not configured yet.' }, 500);
+export async function getSummaryData(env, email) {
     const [today, week, month, referrers, countries, devices, enquiryCounts] = await Promise.all([
       trafficForDays(env, 1), trafficForDays(env, 7), trafficForDays(env, 30),
       top(env, 'referrer_host'), top(env, 'country'), top(env, 'device'),
@@ -37,10 +33,25 @@ export async function summaryGet({ request, env }) {
       if (row.status in enquiries) enquiries[row.status] = row.count;
       enquiries.total += row.count;
     }
-    return json({ admin_email: auth.email, traffic: { today, last_7_days: week, last_30_days: month }, top_referrers: referrers, top_countries: countries, devices, enquiries });
+    return { admin_email: email, traffic: { today, last_7_days: week, last_30_days: month }, top_referrers: referrers, top_countries: countries, devices, enquiries };
+}
+
+export async function summaryGet({ request, env }) {
+  try {
+    const auth = await verifyAdmin(request, env);
+    if (!auth.ok) return json({ error: auth.error }, auth.status);
+    if (!env.DB) return json({ error: 'Database is not configured yet.' }, 500);
+    return json(await getSummaryData(env, auth.email));
   } catch (err) {
     return json({ error: 'Could not load traffic data: ' + (err?.message || 'unknown error') }, 500);
   }
+}
+
+export async function getEnquiriesData(env) {
+    const { results } = await env.DB.prepare(
+      `SELECT id, created_at, name, phone, service, details, status, source_host FROM enquiries ORDER BY id DESC LIMIT 100`
+    ).all();
+    return { enquiries: results || [] };
 }
 
 export async function enquiriesGet({ request, env }) {
@@ -48,10 +59,7 @@ export async function enquiriesGet({ request, env }) {
     const auth = await verifyAdmin(request, env);
     if (!auth.ok) return json({ error: auth.error }, auth.status);
     if (!env.DB) return json({ error: 'Database is not configured yet.' }, 500);
-    const { results } = await env.DB.prepare(
-      `SELECT id, created_at, name, phone, service, details, status, source_host FROM enquiries ORDER BY id DESC LIMIT 100`
-    ).all();
-    return json({ enquiries: results || [] });
+    return json(await getEnquiriesData(env));
   } catch (err) {
     return json({ error: 'Could not load enquiries: ' + (err?.message || 'unknown error') }, 500);
   }
