@@ -25,13 +25,16 @@ async function getJwks(teamDomain) {
 
 export async function verifyAdmin(request, env) {
   const teamDomain = env.ACCESS_TEAM_DOMAIN;
-  const expectedAud = env.ACCESS_AUD;
+  const expectedAuds = String(env.ACCESS_AUD || '')
+    .split(',')
+    .map((aud) => aud.trim())
+    .filter(Boolean);
   const allowed = String(env.ADMIN_EMAILS || '')
     .split(',')
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
 
-  if (!teamDomain || !expectedAud || allowed.length === 0) {
+  if (!teamDomain || expectedAuds.length === 0 || allowed.length === 0) {
     return { ok: false, status: 500, error: 'Admin login is not configured yet.' };
   }
 
@@ -62,7 +65,7 @@ export async function verifyAdmin(request, env) {
     return { ok: false, status: 401, error: 'Invalid login issuer.' };
   }
   const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
-  if (!audiences.includes(expectedAud)) {
+  if (!audiences.some((aud) => expectedAuds.includes(aud))) {
     return { ok: false, status: 401, error: 'Invalid login audience.' };
   }
   if (!payload.exp || payload.exp * 1000 <= Date.now()) {
