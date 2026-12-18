@@ -73,14 +73,13 @@ const PAGE = `<!doctype html>
       <button type="button" id="doc-add-row">+ Add Row</button>
       <select id="doc-quick" style="width:auto">
         <option value="">Quick add package...</option>
-        <option value="Static Website|4999">Static Website - Rs 4,999</option><option value="Dynamic Website|9999">Dynamic Website - Rs 9,999</option><option value="Dynamic + Payment Gateway|19999">Dynamic + Payment Gateway - Rs 19,999</option><option value="E-commerce Website|29999">E-commerce Website - Rs 29,999</option><option value="Enterprise / Software / Mobile App|49999">Enterprise / Software / App - Rs 49,999 onwards</option>
-        <option value="Professional Website|9999">Professional Website - Rs 9,999</option>
-        <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
+        <option value="Static Website|3999">Static Website - Rs 3,999</option><option value="Dynamic Website|7999">Dynamic Website - Rs 7,999</option><option value="Dynamic + Payment Gateway|14999">Dynamic + Payment Gateway - Rs 14,999</option><option value="E-commerce Website|24999">E-commerce Website - Rs 24,999</option><option value="Enterprise / Software / Mobile App|39999">Enterprise / Software / App - Rs 39,999 onwards</option>
+                <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
         <option value="SEO Services (per month)|4999">SEO Services - Rs 4,999/month</option>
         <option value="Growth Combo Marketing + SEO (per month)|7999">Growth Combo - Rs 7,999/month</option>
         <option value="Domain (.com, 1 year)|999">Domain - Rs 999</option>
         <option value="Logo Design|1499">Logo Design - Rs 1,499</option>
-        <option value="Care Plan (1 year)|2999">Care Plan - Rs 2,999/year</option>
+        <option value="Static Care Plan (1 year)|2499">Static Care Plan - Rs 2,499/year</option><option value="Dynamic/Payment Care Plan (1 year)|3999">Dynamic/Payment Care Plan - Rs 3,999/year</option><option value="E-commerce Care Plan (1 year)|7999">E-commerce Care Plan - Rs 7,999/year</option>
       </select>
     </div>
     <p><strong>Total: <span id="doc-total">Rs 0</span></strong></p>
@@ -181,7 +180,7 @@ document.getElementById('doc-quick').addEventListener('change',(e)=>{
   if(!e.target.value) return;
   const parts=e.target.value.split('|'); addItemRow(parts[0],parts[1]); e.target.value='';
 });
-addItemRow('Static Website',4999);
+addItemRow('Static Website',3999);
 function buildDocHtml(){
   const type=document.getElementById('doc-type').value;
   const client=document.getElementById('doc-client').value.trim() || 'Client';
