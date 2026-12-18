@@ -9,56 +9,95 @@ const PAGE = `<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <title>AJ Innovate Solutions Admin</title>
 <style>
-  :root{--navy:#0b2a4a;--blue:#1457a8;--muted:#5b6b7a;--line:#dbe4ec;--bg:#f4f7fa}
-  *{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17242f}
-  header{background:var(--navy);color:#fff;padding:22px} header .wrap,main{max-width:1120px;margin:auto}
-  main{padding:24px 18px 48px} h1{margin:0;font-size:28px} h2{color:var(--navy)}
-  .sub{opacity:.85;margin-top:6px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-  .card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-  .label{color:var(--muted);font-size:14px}.big{font-size:34px;font-weight:800;color:var(--navy)}
+  :root{--bg:#07120e;--bg2:#0a1f17;--panel:rgba(16,42,32,.72);--panel2:rgba(22,56,42,.85);--line:rgba(52,211,153,.28);--emerald:#10b981;--teal:#14b8a6;--mint:#6ee7b7;--amber:#f59e0b;--gold:#fbbf24;--text:#ecfdf5;--muted:#a7c4b5;--danger:#f87171}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(245,158,11,.20),transparent 60%),radial-gradient(1000px 600px at -10% 20%,rgba(16,185,129,.25),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+  #net{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
+  .layout{position:relative;z-index:1;display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;padding:26px 18px;background:rgba(6,24,17,.82);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+  .logo{font-size:24px;font-weight:900;line-height:1.15}.logo span{background:linear-gradient(90deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:var(--muted);font-size:13px;margin:8px 0 26px}
+  nav{display:grid;gap:10px} nav a,nav button{color:var(--text);text-decoration:none;padding:13px 15px;border:1px solid transparent;border-radius:14px;background:transparent;text-align:left;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
+  nav a:hover,nav button:hover,nav a.active{background:linear-gradient(90deg,rgba(16,185,129,.25),rgba(245,158,11,.18));border-color:var(--line);transform:translateX(4px)}
+  .server{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:13px;color:var(--muted)}
+  .led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald);margin-right:7px;animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.35}}
+  main{padding:30px clamp(16px,4vw,44px) 60px;max-width:1240px;width:100%;margin:auto}
+  .topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  h1{margin:0;font-size:clamp(28px,4vw,42px)} h2{margin-top:0;color:var(--mint)} h3{color:var(--gold)}
+  .sub{color:var(--muted);margin-top:7px}
+  .actions{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+  button,.btn{font:inherit;font-weight:800;padding:11px 17px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,var(--emerald),var(--teal));color:#04150d;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.22s;box-shadow:0 8px 24px rgba(16,185,129,.25)}
+  button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(245,158,11,.30)}
+  button:active,.btn:active{transform:scale(.97)} button:disabled{opacity:.55;cursor:wait;transform:none}
+  .btn-amber{background:linear-gradient(90deg,var(--amber),var(--gold))}
+  .btn-ghost{background:rgba(16,42,32,.8);color:var(--text)}
+  .btn-danger{background:transparent;color:var(--danger);border-color:rgba(248,113,113,.5);box-shadow:none}
+  #status{padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--mint);font-weight:700}
+  #status.error{color:#fecaca;border-color:rgba(248,113,113,.6)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-top:20px}
+  .card,.panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:21px;transition:.25s}
+  .card:hover,.panel:hover{transform:translateY(-3px);border-color:rgba(251,191,36,.55);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .label{color:var(--muted);font-size:14px}.big{font-size:38px;font-weight:900;background:linear-gradient(90deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
-  ul{list-style:none;padding:0;margin:0} li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
-  .panel{margin-top:20px;overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:760px}
-  th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--navy)}
-  select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #b9c8d6;background:#fff}
-  button{background:var(--blue);color:#fff;border-color:var(--blue);cursor:pointer;font-weight:700}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.muted{color:var(--muted)}
-  .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#e8f1fa;color:var(--navy);font-size:13px;font-weight:700}
-  a{color:var(--blue)}
-  input,textarea{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid #b9c8d6;width:100%}
+  ul{list-style:none;padding:0;margin:0} li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(52,211,153,.16)}
+  .panel{margin-top:22px;overflow-x:auto;scroll-margin-top:22px}
+  table{border-collapse:collapse;width:100%;min-width:760px} th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(52,211,153,.16);vertical-align:top} th{color:var(--gold)}
+  select,input,textarea{font:inherit;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#0b241a;color:var(--text);width:100%}
+  select:focus,input:focus{outline:2px solid var(--amber);outline-offset:1px}
   .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-  label{font-size:14px;color:var(--muted);display:block;margin-bottom:5px}
-  #doc-preview{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-top:18px}
-  #doc-preview h2{margin:0} #doc-preview table{min-width:0}
-  .item-row{display:grid;grid-template-columns:1fr 160px 90px;gap:10px;margin-bottom:10px}
-  .item-row button{background:#fff;color:#b3261e;border-color:#e0b4b0}
-  @media(max-width:640px){.item-row{grid-template-columns:1fr 110px 70px}}
-  @media print{body{background:#fff} header,.actions,#status,#cards,.grid,.panel{display:none!important} main{padding:0} #doc-panel{display:block!important;border:0;padding:0;margin:0} #doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions{display:none!important} #doc-preview{display:block!important;border:0;margin:0;padding:0}}
+  label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px;font-weight:700}
+  .item-row{display:grid;grid-template-columns:1fr 170px 105px;gap:10px;margin-bottom:10px}
+  #doc-preview{display:none;background:#fff;color:#17242f;border-radius:16px;padding:28px;margin-top:18px}
+  #doc-preview table{min-width:0;color:#17242f}
+  .muted{color:var(--muted)} a{color:var(--gold)}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;background:linear-gradient(90deg,var(--emerald),var(--gold));color:#04150d;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:.35s;max-width:92vw;text-align:center}
+  #toast.show{transform:translate(-50%,0)} #toast.error{background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff}
+  @media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:20;padding:16px}nav{display:flex;overflow-x:auto;padding-bottom:4px}nav a,nav button{white-space:nowrap}.server{display:none}.tag{margin-bottom:12px}.item-row{grid-template-columns:1fr 115px 78px}main{padding-top:20px}}
+  @media print{body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>AJ Innovate Solutions Admin</h1><div class="sub">Traffic and customer enquiries</div></div></header>
-<main>
-  <div class="actions">
-    <button id="refresh">Refresh</button>
-    <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Open detailed Cloudflare traffic</a>
-    <a href="/">View website</a>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="layout">
+<aside>
+  <div class="logo">AJ <span>Innovate</span><br>Admin</div>
+  <div class="tag">Smart Software. Stronger Growth.</div>
+  <nav>
+    <a href="#dashboard" class="nav-link active">Dashboard</a>
+    <a href="#enquiries-panel" class="nav-link">Enquiries</a>
+    <a href="#doc-panel" class="nav-link">Quotation / Invoice</a>
+    <a href="/" target="_blank" rel="noopener">View Website</a>
+    <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Traffic</a>
+    <a href="/cdn-cgi/access/logout">Logout</a>
+  </nav>
+  <div class="server"><span class="led"></span>Cloud Server Online<br><br>Website &#8594; Cloud &#8594; Database &#8594; Enquiries<br><br>Admin v4 &middot; 2026-12-19</div>
+</aside>
+<main id="dashboard">
+  <div class="topbar">
+    <div><h1>Admin Dashboard</h1><div class="sub">Traffic, customer enquiries and documents</div></div>
   </div>
-  <p id="status" class="muted">__STATUS__</p>
+  <div class="actions">
+    <button type="button" id="refresh">&#8635; Refresh Data</button>
+    <button type="button" id="export-csv" class="btn-amber">&#8681; Download Enquiries CSV</button>
+    <a class="btn btn-ghost" href="#doc-panel">Create Quotation</a>
+  </div>
+  <p id="status">__STATUS__</p>
   <section class="cards" id="cards">__CARDS__</section>
   <section class="grid">
     <div class="panel"><h2>Traffic sources (30 days)</h2><ul id="referrers">__REFERRERS__</ul></div>
     <div class="panel"><h2>Countries (30 days)</h2><ul id="countries">__COUNTRIES__</ul></div>
     <div class="panel"><h2>Devices (30 days)</h2><ul id="devices">__DEVICES__</ul></div>
   </section>
-  <section class="panel">
-    <h2>Customer enquiries</h2><button id="export-csv" type="button">Download enquiries backup (CSV)</button>
-    <div id="enquiries" class="muted">__ENQUIRIES__</div>
+  <section class="panel" id="enquiries-panel">
+    <h2>Customer Enquiries</h2>
+    <p class="muted">Change status in the dropdown &mdash; it saves automatically and shows a confirmation.</p>
+    <div id="enquiries">__ENQUIRIES__</div>
   </section>
 
   <section class="panel" id="doc-panel">
-    <h2>Quotation / Invoice / Agreement (Admin only)</h2>
-    <p class="muted">Only you can see this after admin login. Add rows for each item and price, generate, then Print / Save PDF.</p>
+    <h2>Quotation / Invoice / Agreement</h2>
+    <p class="muted">Admin only. Add items, generate, then Print / Save PDF or send WhatsApp summary.</p>
     <div class="form-grid">
       <div><label>Document type</label><select id="doc-type"><option value="Quotation">Quotation</option><option value="Invoice">Invoice</option><option value="Client Agreement">Client Agreement</option></select></div>
       <div><label>Client / Business name</label><input id="doc-client" placeholder="Example: Sri Lakshmi Supermarket"></div>
@@ -67,178 +106,272 @@ const PAGE = `<!doctype html>
       <div><label>Advance paid (Rs, invoice only)</label><input id="doc-advance" type="number" value="0"></div>
       <div><label>UPI ID (optional)</label><input id="doc-upi" placeholder="yourname@upi"></div>
     </div>
-    <h3 style="color:var(--navy)">Items and prices</h3>
+    <h3>Items and prices</h3>
     <div id="doc-items"></div>
     <div class="actions">
       <button type="button" id="doc-add-row">+ Add Row</button>
-      <select id="doc-quick" style="width:auto">
+      <select id="doc-quick" style="width:auto;max-width:100%">
         <option value="">Quick add package...</option>
-        <option value="Static Website|3999">Static Website - Rs 3,999</option><option value="Dynamic Website|7999">Dynamic Website - Rs 7,999</option><option value="Dynamic + Payment Gateway|14999">Dynamic + Payment Gateway - Rs 14,999</option><option value="E-commerce Website|24999">E-commerce Website - Rs 24,999</option><option value="Enterprise / Software / Mobile App|39999">Enterprise / Software / App - Rs 39,999 onwards</option>
-                <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
+        <option value="Static Website (up to 5 pages + admin)|3999">Static Website - Rs 3,999</option>
+        <option value="Dynamic Website (up to 10 pages + admin)|7999">Dynamic Website - Rs 7,999</option>
+        <option value="Dynamic + Payment Gateway|14999">Dynamic + Payment Gateway - Rs 14,999</option>
+        <option value="E-commerce Website (unlimited products)|24999">E-commerce Website - Rs 24,999</option>
+        <option value="Enterprise / Software / Mobile App|39999">Enterprise / Software / App - Rs 39,999 onwards</option>
+        <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
         <option value="SEO Services (per month)|4999">SEO Services - Rs 4,999/month</option>
         <option value="Growth Combo Marketing + SEO (per month)|7999">Growth Combo - Rs 7,999/month</option>
+        <option value="Static Care Plan (1 year)|2499">Static Care Plan - Rs 2,499/year</option>
+        <option value="Dynamic/Payment Care Plan (1 year)|3999">Dynamic/Payment Care Plan - Rs 3,999/year</option>
+        <option value="E-commerce Care Plan (1 year)|7999">E-commerce Care Plan - Rs 7,999/year</option>
+        <option value="Extra Storage 5GB (1 year)|1999">Extra Storage 5GB - Rs 1,999/year</option>
+        <option value="Extra Storage 10GB (1 year)|3499">Extra Storage 10GB - Rs 3,499/year</option>
         <option value="Domain (.com, 1 year)|999">Domain - Rs 999</option>
         <option value="Logo Design|1499">Logo Design - Rs 1,499</option>
-        <option value="Static Care Plan (1 year)|2499">Static Care Plan - Rs 2,499/year</option><option value="Dynamic/Payment Care Plan (1 year)|3999">Dynamic/Payment Care Plan - Rs 3,999/year</option><option value="E-commerce Care Plan (1 year)|7999">E-commerce Care Plan - Rs 7,999/year</option>
       </select>
     </div>
-    <p><strong>Total: <span id="doc-total">Rs 0</span></strong></p>
-    <div><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
-    <div class="actions"><button id="doc-generate">Generate Document</button><button id="doc-print">Print / Save PDF</button><a id="doc-wa" target="_blank" rel="noopener" href="#">Send summary on WhatsApp</a></div>
+    <p id="doc-total-wrap"><strong>Total: <span id="doc-total">Rs 0</span></strong></p>
+    <div id="doc-notes-wrap"><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
+    <div class="actions">
+      <button type="button" id="doc-generate">Generate Document</button>
+      <button type="button" id="doc-print" class="btn-amber">Print / Save PDF</button>
+      <a id="doc-wa" class="btn btn-ghost" target="_blank" rel="noopener" href="#">Send Summary on WhatsApp</a>
+    </div>
     <div id="doc-preview"></div>
   </section>
-<p class="muted" style="margin-top:28px;font-size:13px">Admin v3 · 2026-12-17</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v4 &middot; 2026-12-19 &middot; Emerald / Amber theme</p>
 </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-const INITIAL_DATA = __INITIAL_DATA__;
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function list(id, rows) {
-  document.getElementById(id).innerHTML = rows.length
-    ? rows.map(r => '<li><span>' + esc(r.label || 'Unknown') + '</span><strong>' + esc(r.count) + '</strong></li>').join('')
-    : '<li><span>No data yet</span></li>';
+(function(){
+'use strict';
+var INITIAL_DATA = __INITIAL_DATA__;
+var state = INITIAL_DATA || null;
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var toastTimer=null;
+function toast(msg,isError){
+  var t=$('toast'); t.textContent=msg; t.className='show'+(isError?' error':'');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.className='';},4200);
 }
-function render(summary, enquiryData) {
-  const status = document.getElementById('status');
-    status.textContent = 'Signed in as ' + summary.admin_email + ' \u00b7 Updated ' + new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
-    const t = summary.traffic, e = summary.enquiries;
-    const cards = [
-      ['Visitors today', t.today.visitors], ['Page views today', t.today.pageviews],
-      ['Visitors (7 days)', t.last_7_days.visitors], ['Visitors (30 days)', t.last_30_days.visitors],
-      ['New enquiries', e.new], ['Total enquiries', e.total]
-    ];
-    document.getElementById('cards').innerHTML = cards.map(c =>
-      '<div class="card"><div class="label">' + esc(c[0]) + '</div><div class="big">' + esc(c[1]) + '</div></div>').join('');
-    list('referrers', summary.top_referrers);
-    list('countries', summary.top_countries);
-    list('devices', summary.devices);
-    const rows = enquiryData.enquiries || [];
-    document.getElementById('export-csv').onclick = function(){
-      const esc = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
-      const csv = 'id,created_at,name,phone,service,details,status\n' + rows.map(r=>[r.id,r.created_at,r.name,r.phone,r.service,r.details,r.status].map(esc).join(',')).join('\n');
-      const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='aj-innovate-enquiries-backup.csv'; a.click(); URL.revokeObjectURL(a.href);
-    };
-    document.getElementById('enquiries').innerHTML = rows.length ? '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Reply</th></tr></thead><tbody>' +
-      rows.map(r => {
-        const phone = String(r.phone).replace(/[^\\d]/g, '');
-        const wa = phone.length === 10 ? '91' + phone : phone;
-        const date = new Date(r.created_at).toLocaleString('en-IN', {timeZone:'Asia/Kolkata'});
-        return '<tr><td>' + esc(date) + '</td><td><strong>' + esc(r.name) + '</strong><br>' + esc(r.phone) + '</td><td>' + esc(r.service) + '</td><td>' + esc(r.details) + '</td>' +
-          '<td><select data-id="' + esc(r.id) + '" class="status-select">' +
-          ['new','contacted','closed'].map(s => '<option value="' + s + '"' + (r.status === s ? ' selected' : '') + '>' + s + '</option>').join('') +
-          '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '">WhatsApp</a></td></tr>';
-      }).join('') + '</tbody></table>' : 'No enquiries yet. When a customer submits the website form, it will appear here.';
-    document.querySelectorAll('.status-select').forEach(sel => sel.addEventListener('change', async () => {
-      await fetch('/admin/api/enquiries', {method:'PATCH', credentials:'same-origin', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id:Number(sel.dataset.id), status:sel.value})});
-      load();
-    }));
-}
-async function load() {
-  const status = document.getElementById('status');
-  if (!INITIAL_DATA) status.textContent = 'Refreshing data...';
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 12000);
-    let summaryRes, enquiriesRes;
-    try {
-      [summaryRes, enquiriesRes] = await Promise.all([
-        fetch('/admin/api/summary', {credentials:'same-origin', headers:{'Accept':'application/json'}, signal:ctrl.signal}),
-        fetch('/admin/api/enquiries', {credentials:'same-origin', headers:{'Accept':'application/json'}, signal:ctrl.signal})
-      ]);
-    } finally { clearTimeout(timer); }
-    const readJson = async (res) => { const text = await res.text(); try { return JSON.parse(text); } catch { throw new Error('Login session not accepted for data (HTTP ' + res.status + '). Please refresh this page and sign in again.'); } };
-    const summary = await readJson(summaryRes);
-    const enquiryData = await readJson(enquiriesRes);
-    if (!summaryRes.ok) throw new Error(summary.error || 'Could not load traffic');
-    if (!enquiriesRes.ok) throw new Error(enquiryData.error || 'Could not load enquiries');
-    render(summary, enquiryData);
-  } catch (err) {
-    if (!INITIAL_DATA) status.textContent = err.name === 'AbortError' ? 'Data request timed out. Tap Refresh.' : err.message;
-  }
-}
-if (INITIAL_DATA) { try { render(INITIAL_DATA.summary, INITIAL_DATA.enquiries); } catch(e) { document.getElementById('status').textContent = 'Could not show data: ' + e.message; } }
+function setStatus(msg,isError){var s=$('status');s.textContent=msg;s.className=isError?'error':'';}
+window.addEventListener('error',function(e){toast('Error: '+(e.message||'unknown'),true);});
 
-const inr = (n) => 'Rs ' + Number(n || 0).toLocaleString('en-IN');
-function addItemRow(name, price){
-  const row=document.createElement('div'); row.className='item-row';
-  row.innerHTML='<input class="item-name" placeholder="Item / service name"><input class="item-price" type="number" placeholder="Price (Rs)"><button type="button" class="item-remove">Remove</button>';
+function listHtml(rows){
+  return rows&&rows.length?rows.map(function(r){return '<li><span>'+esc(r.label||'Unknown')+'</span><strong>'+esc(r.count)+'</strong></li>';}).join(''):'<li><span>No data yet</span></li>';
+}
+function enquiriesHtml(rows){
+  if(!rows||!rows.length)return '<p class="muted">No enquiries yet. When a customer submits the website form, it will appear here.</p>';
+  return '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Reply</th></tr></thead><tbody>'+
+    rows.map(function(r){
+      var phone=String(r.phone||'').replace(/[^0-9]/g,''); var wa=phone.length===10?'91'+phone:phone;
+      var date=r.created_at||''; try{date=new Date(r.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});}catch(e){}
+      return '<tr><td>'+esc(date)+'</td><td><strong>'+esc(r.name)+'</strong><br>'+esc(r.phone)+'</td><td>'+esc(r.service)+'</td><td>'+esc(r.details)+'</td>'+
+      '<td><select data-id="'+esc(r.id)+'" class="status-select" aria-label="Enquiry status">'+
+      ['new','contacted','closed'].map(function(s){return '<option value="'+s+'"'+(r.status===s?' selected':'')+'>'+s+'</option>';}).join('')+
+      '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp</a></td></tr>';
+    }).join('')+'</tbody></table>';
+}
+function render(summary,enquiryData){
+  var t=summary.traffic,e=summary.enquiries;
+  var cards=[['Visitors today',t.today.visitors],['Page views today',t.today.pageviews],['Visitors (7 days)',t.last_7_days.visitors],['Visitors (30 days)',t.last_30_days.visitors],['New enquiries',e.new],['Total enquiries',e.total]];
+  $('cards').innerHTML=cards.map(function(c){return '<div class="card"><div class="label">'+esc(c[0])+'</div><div class="big">'+esc(c[1])+'</div></div>';}).join('');
+  $('referrers').innerHTML=listHtml(summary.top_referrers);
+  $('countries').innerHTML=listHtml(summary.top_countries);
+  $('devices').innerHTML=listHtml(summary.devices);
+  $('enquiries').innerHTML=enquiriesHtml(enquiryData.enquiries||[]);
+  setStatus('Signed in as '+summary.admin_email+' \\u00b7 Updated '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),false);
+}
+function fetchJson(url,opts){
+  opts=opts||{}; opts.credentials='same-origin'; opts.cache='no-store';
+  opts.headers=Object.assign({'Accept':'application/json'},opts.headers||{});
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  if(ctrl){opts.signal=ctrl.signal; setTimeout(function(){ctrl.abort();},15000);}
+  return fetch(url,opts).then(function(res){
+    return res.text().then(function(text){
+      var data=null; try{data=JSON.parse(text);}catch(e){}
+      if(!data)throw new Error('Login session not accepted (HTTP '+res.status+'). Please reload this page and sign in again.');
+      if(!res.ok)throw new Error(data.error||('Request failed (HTTP '+res.status+')'));
+      return data;
+    });
+  });
+}
+function load(showToast){
+  var btn=$('refresh'); btn.disabled=true; var old=btn.innerHTML; btn.innerHTML='Refreshing...';
+  setStatus('Refreshing data...',false);
+  return Promise.all([fetchJson('/admin/api/summary'),fetchJson('/admin/api/enquiries')])
+    .then(function(r){state={summary:r[0],enquiries:r[1]};render(r[0],r[1]);if(showToast)toast('Data refreshed successfully');})
+    .catch(function(err){
+      var msg=err&&err.name==='AbortError'?'Data request timed out. Tap Refresh again.':(err.message||'Could not refresh data');
+      setStatus('Refresh failed: '+msg,true); toast(msg,true);
+    })
+    .then(function(){btn.disabled=false;btn.innerHTML=old;});
+}
+$('refresh').addEventListener('click',function(){load(true);});
+
+$('export-csv').addEventListener('click',function(){
+  try{
+    var rows=(state&&state.enquiries&&state.enquiries.enquiries)||[];
+    if(!rows.length){toast('No enquiries to download yet',true);return;}
+    function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+    var csv='id,created_at,name,phone,service,details,status\\n'+rows.map(function(r){return [r.id,r.created_at,r.name,r.phone,r.service,r.details,r.status].map(q).join(',');}).join('\\n');
+    var url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    var a=document.createElement('a');a.href=url;a.download='aj-innovate-enquiries-backup.csv';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    toast('CSV backup downloaded ('+rows.length+' enquiries)');
+  }catch(err){toast('CSV failed: '+err.message,true);}
+});
+
+$('enquiries').addEventListener('change',function(ev){
+  var sel=ev.target; if(!sel.classList||!sel.classList.contains('status-select'))return;
+  var prev=sel.getAttribute('data-prev')||sel.value; var next=sel.value;
+  sel.disabled=true; toast('Saving status...');
+  fetchJson('/admin/api/enquiries',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:Number(sel.getAttribute('data-id')),status:next})})
+    .then(function(){
+      sel.setAttribute('data-prev',next);
+      if(state&&state.enquiries){(state.enquiries.enquiries||[]).forEach(function(r){if(String(r.id)===String(sel.getAttribute('data-id')))r.status=next;});}
+      toast('Status saved: '+next);
+    })
+    .catch(function(err){sel.value=prev;toast('Status not saved: '+err.message,true);})
+    .then(function(){sel.disabled=false;});
+});
+document.querySelectorAll('.status-select').forEach(function(s){s.setAttribute('data-prev',s.value);});
+
+document.querySelectorAll('.nav-link').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.nav-link').forEach(function(x){x.classList.remove('active');});
+    a.classList.add('active');
+  });
+});
+
+/* Quotation / Invoice */
+function inr(n){return 'Rs '+Number(n||0).toLocaleString('en-IN');}
+function addItemRow(name,price){
+  var row=document.createElement('div');row.className='item-row';
+  row.innerHTML='<input class="item-name" placeholder="Item / service name"><input class="item-price" type="number" placeholder="Price (Rs)"><button type="button" class="item-remove btn-danger">Remove</button>';
   row.querySelector('.item-name').value=name||'';
   row.querySelector('.item-price').value=price||'';
-  row.querySelector('.item-remove').addEventListener('click',()=>{row.remove();updateTotal();});
-  row.querySelector('.item-price').addEventListener('input',updateTotal);
-  document.getElementById('doc-items').appendChild(row); updateTotal();
+  $('doc-items').appendChild(row);updateTotal();
+  return row;
 }
 function getItems(){
-  return Array.from(document.querySelectorAll('.item-row')).map(r=>({name:r.querySelector('.item-name').value.trim(),price:Number(r.querySelector('.item-price').value||0)})).filter(i=>i.name||i.price);
+  return Array.from(document.querySelectorAll('.item-row')).map(function(r){
+    return {name:r.querySelector('.item-name').value.trim(),price:Number(r.querySelector('.item-price').value||0)};
+  }).filter(function(i){return i.name||i.price;});
 }
 function updateTotal(){
-  const total=getItems().reduce((s,i)=>s+i.price,0);
-  document.getElementById('doc-total').textContent=inr(total);
-  return total;
+  var total=getItems().reduce(function(s,i){return s+i.price;},0);
+  $('doc-total').textContent=inr(total);return total;
 }
-document.getElementById('doc-add-row').addEventListener('click',()=>addItemRow('',''));
-document.getElementById('doc-quick').addEventListener('change',(e)=>{
-  if(!e.target.value) return;
-  const parts=e.target.value.split('|'); addItemRow(parts[0],parts[1]); e.target.value='';
+$('doc-add-row').addEventListener('click',function(){
+  var row=addItemRow('','');row.querySelector('.item-name').focus();toast('New item row added');
 });
-addItemRow('Static Website',3999);
-function buildDocHtml(){
-  const type=document.getElementById('doc-type').value;
-  const client=document.getElementById('doc-client').value.trim() || 'Client';
-  const phone=document.getElementById('doc-phone').value.trim();
-  const delivery=document.getElementById('doc-delivery').value.trim();
-  const items=getItems(); const amount=items.reduce((s,i)=>s+i.price,0);
-  const advance=Number(document.getElementById('doc-advance').value || 0);
-  const upi=document.getElementById('doc-upi').value.trim();
-  const notes=document.getElementById('doc-notes').value.trim();
-  const today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
-  if(!window.__ajDocNo) window.__ajDocNo='AJ-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-6);
-  const docNo=window.__ajDocNo;
-  const balance=Math.max(amount-advance,0);
-  let rows=items.map((i,idx)=>'<tr><td>'+(idx+1)+'</td><td>'+esc(i.name)+'</td><td style="text-align:right">'+inr(i.price)+'</td></tr>').join('');
-  rows+='<tr><td></td><td><strong>Total</strong></td><td style="text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
-  if(type==='Invoice'){ rows+='<tr><td></td><td>Advance paid</td><td style="text-align:right">'+inr(advance)+'</td></tr><tr><td></td><td><strong>Balance due</strong></td><td style="text-align:right"><strong>'+inr(balance)+'</strong></td></tr>'; }
-  const terms = type==='Client Agreement'
-    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation. Upgrade to own domain anytime, domain cost extra.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
-    : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.' + (type==='Quotation' ? ' This quotation is valid for 7 days.' : '') + '</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
-  const html =
-    '<div style="border-bottom:4px solid #123a6d;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#123a6d;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462</div></div><div style="text-align:right"><h2 style="color:#123a6d;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="border:1px solid #d7e0ea;padding:10px;width:35%"><strong>Client / Business Name</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(client)+'</td></tr>' +
-    (phone?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Phone / WhatsApp</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(phone)+'</td></tr>':'') +
-    (delivery?'<tr><td style="border:1px solid #d7e0ea;padding:10px"><strong>Delivery Time</strong></td><td style="border:1px solid #d7e0ea;padding:10px">'+esc(delivery)+'</td></tr>':'') + '</table>' +
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#123a6d;color:#fff;text-align:left;padding:11px;border:1px solid #d7e0ea;width:50px">No.</th><th style="background:#123a6d;color:#fff;text-align:left;padding:11px;border:1px solid #d7e0ea">Item / Service</th><th style="background:#123a6d;color:#fff;text-align:right;padding:11px;border:1px solid #d7e0ea;width:160px">Price</th></tr></thead><tbody>' +
-    rows.replace(/<td>/g,'<td style="padding:11px;border:1px solid #d7e0ea">').replace(/<td style="text-align:right">/g,'<td style="padding:11px;border:1px solid #d7e0ea;text-align:right">') +
-    '</tbody></table>' +
-    (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'') +
-    (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'') + terms +
+$('doc-quick').addEventListener('change',function(e){
+  if(!e.target.value)return;
+  var p=e.target.value.split('|');addItemRow(p[0],p[1]);e.target.value='';toast('Package added: '+p[0]);
+});
+$('doc-items').addEventListener('click',function(ev){
+  if(ev.target.classList&&ev.target.classList.contains('item-remove')){
+    ev.target.closest('.item-row').remove();updateTotal();toast('Item row removed');
+  }
+});
+$('doc-items').addEventListener('input',updateTotal);
+addItemRow('Static Website (up to 5 pages + admin)',3999);
+
+var docNo=null;
+function buildDoc(){
+  var type=$('doc-type').value;
+  var client=$('doc-client').value.trim()||'Client';
+  var phone=$('doc-phone').value.trim();
+  var delivery=$('doc-delivery').value.trim();
+  var items=getItems();var amount=items.reduce(function(s,i){return s+i.price;},0);
+  var advance=Number($('doc-advance').value||0);
+  var upi=$('doc-upi').value.trim();var notes=$('doc-notes').value.trim();
+  var today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
+  if(!docNo)docNo='AJ-'+new Date().getFullYear()+'-'+String(Date.now()).slice(-6);
+  var balance=Math.max(amount-advance,0);
+  var cell='padding:11px;border:1px solid #d7e0ea';
+  var rows=items.map(function(i,idx){return '<tr><td style="'+cell+'">'+(idx+1)+'</td><td style="'+cell+'">'+esc(i.name)+'</td><td style="'+cell+';text-align:right">'+inr(i.price)+'</td></tr>';}).join('');
+  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'"><strong>Total</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
+  if(type==='Invoice'){
+    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'">Advance paid</td><td style="'+cell+';text-align:right">'+inr(advance)+'</td></tr>';
+    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'"><strong>Balance due</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(balance)+'</strong></td></tr>';
+  }
+  var terms=type==='Client Agreement'
+    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px;flex-wrap:wrap"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
+    : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.'+(type==='Quotation'?' This quotation is valid for 7 days.':'')+'</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
+  var html='<div style="border-bottom:4px solid #065f46;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#065f46;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462<br>Hyderabad, Telangana &middot; Open 24/7</div></div><div style="text-align:right"><h2 style="color:#065f46;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>'+
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="'+cell+';width:35%"><strong>Client / Business Name</strong></td><td style="'+cell+'">'+esc(client)+'</td></tr>'+
+    (phone?'<tr><td style="'+cell+'"><strong>Phone / WhatsApp</strong></td><td style="'+cell+'">'+esc(phone)+'</td></tr>':'')+
+    (delivery?'<tr><td style="'+cell+'"><strong>Delivery Time</strong></td><td style="'+cell+'">'+esc(delivery)+'</td></tr>':'')+'</table>'+
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#065f46;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#065f46;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#065f46;color:#fff;text-align:right;'+cell+';width:160px">Price</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'')+
+    (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'')+terms+
     '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.com</p>';
-  return {html:html, type:type, client:client, phone:phone, amount:amount, balance:balance, items:items};
+  return {html:html,type:type,client:client,phone:phone,amount:amount,balance:balance,items:items};
 }
-function generateDoc(){
-  const d=buildDocHtml();
-  const preview=document.getElementById('doc-preview');
-  preview.innerHTML=d.html; preview.style.display='block';
-  const digits=d.phone.replace(/[^0-9]/g,''); const wa=digits.length===10?'91'+digits:digits;
-  const itemText=d.items.map(i=>i.name+' - '+inr(i.price)).join(', ');
-  const msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/#packages';
-  document.getElementById('doc-wa').href = wa ? 'https://wa.me/'+wa+'?text='+encodeURIComponent(msg) : '#';
+function generateDoc(scroll){
+  var d=buildDoc();var preview=$('doc-preview');
+  preview.innerHTML=d.html;preview.style.display='block';
+  var digits=d.phone.replace(/[^0-9]/g,'');var wa=digits.length===10?'91'+digits:digits;
+  var itemText=d.items.map(function(i){return i.name+' - '+inr(i.price);}).join(', ');
+  var msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/';
+  $('doc-wa').href=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(msg):'#';
+  if(scroll)preview.scrollIntoView({behavior:'smooth',block:'start'});
   return d;
 }
-function printDoc(){
-  const d=generateDoc();
-  const w=window.open('','_blank');
-  if(!w){ alert('Please allow popups for this site, then click Print / Save PDF again.'); return; }
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5} @media print{body{margin:0}}</style></head><body>'+d.html+'<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body></html>');
-  w.document.close();
-}
-['doc-type','doc-client','doc-phone'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{window.__ajDocNo=null;}));
-// remember UPI ID in this browser only
-try{ const savedUpi=localStorage.getItem('aj_upi_id'); if(savedUpi) document.getElementById('doc-upi').value=savedUpi; }catch(e){}
-document.getElementById('doc-upi').addEventListener('change',(e)=>{ try{ localStorage.setItem('aj_upi_id', e.target.value.trim()); }catch(err){} });
-document.getElementById('doc-generate').addEventListener('click', generateDoc);
-document.getElementById('doc-print').addEventListener('click', printDoc);
+$('doc-generate').addEventListener('click',function(){generateDoc(true);toast('Document generated below');});
+$('doc-wa').addEventListener('click',function(ev){
+  var d=generateDoc(false);
+  if(!$('doc-phone').value.trim()){ev.preventDefault();toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();}
+});
+$('doc-print').addEventListener('click',function(){
+  var d=generateDoc(false);toast('Opening print / Save PDF...');
+  try{
+    var frame=document.createElement('iframe');
+    frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(frame);
+    var doc=frame.contentWindow.document;
+    doc.open();
+    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'</body></html>');
+    doc.close();
+    setTimeout(function(){
+      try{frame.contentWindow.focus();frame.contentWindow.print();}
+      catch(e){window.print();}
+      setTimeout(function(){frame.remove();},1500);
+    },350);
+  }catch(err){window.print();}
+});
+['doc-type','doc-client','doc-phone'].forEach(function(id){$(id).addEventListener('change',function(){docNo=null;});});
+try{var savedUpi=localStorage.getItem('aj_upi_id');if(savedUpi)$('doc-upi').value=savedUpi;}catch(e){}
+$('doc-upi').addEventListener('change',function(e){try{localStorage.setItem('aj_upi_id',e.target.value.trim());}catch(err){}});
 
-document.getElementById('refresh').addEventListener('click', load);
-load();
+/* subtle network canvas, emerald/amber */
+try{
+  var cv=$('net'),ctx=cv.getContext('2d'),pts=[],mx=-999,my=-999;
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  for(var i=0;i<55;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45});
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;});
+  (function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>cv.width)p.vx*=-1; if(p.y<0||p.y>cv.height)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fillStyle='rgba(110,231,183,.85)';ctx.fill();
+      pts.forEach(function(q){
+        var dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<15000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(20,184,166,.20)';ctx.stroke();}
+      });
+      var mdx=p.x-mx,mdy=p.y-my;
+      if(mdx*mdx+mdy*mdy<26000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.strokeStyle='rgba(251,191,36,.45)';ctx.stroke();}
+    });
+    requestAnimationFrame(draw);
+  })();
+}catch(e){}
+
+if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
+})();
 </script>
 </body>
 </html>`;
@@ -252,7 +385,7 @@ function ssrList(rows) {
 }
 
 function ssrEnquiries(rows) {
-  if (!rows || !rows.length) return 'No enquiries yet. When a customer submits the website form, it will appear here.';
+  if (!rows || !rows.length) return '<p class="muted">No enquiries yet. When a customer submits the website form, it will appear here.</p>';
   return '<table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Details</th><th>Status</th><th>Reply</th></tr></thead><tbody>' +
     rows.map(r => {
       const phone = String(r.phone || '').replace(/[^\d]/g, '');
@@ -260,7 +393,7 @@ function ssrEnquiries(rows) {
       let date = r.created_at || '';
       try { date = new Date(r.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }); } catch (e) {}
       return '<tr><td>' + escHtml(date) + '</td><td><strong>' + escHtml(r.name) + '</strong><br>' + escHtml(r.phone) + '</td><td>' + escHtml(r.service) + '</td><td>' + escHtml(r.details) + '</td>' +
-        '<td><select data-id="' + escHtml(r.id) + '" class="status-select">' +
+        '<td><select data-id="' + escHtml(r.id) + '" data-prev="' + escHtml(r.status) + '" class="status-select" aria-label="Enquiry status">' +
         ['new','contacted','closed'].map(st => '<option value="' + st + '"' + (r.status === st ? ' selected' : '') + '>' + st + '</option>').join('') +
         '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/' + escHtml(wa) + '">WhatsApp</a></td></tr>';
     }).join('') + '</tbody></table>';
@@ -270,7 +403,7 @@ export async function onRequestGet({ request, env }) {
   const auth = await verifyAdmin(request, env);
   if (!auth.ok) {
     return new Response(
-      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px"><h1>Admin login required</h1><p>${escHtml(auth.error)}</p><p>Please open <a href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px;background:#07120e;color:#ecfdf5"><h1>Admin login required</h1><p>${escHtml(auth.error)}</p><p>Please open <a style="color:#fbbf24" href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
       { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache', 'X-Robots-Tag': 'noindex, nofollow' } }
     );
   }
@@ -297,18 +430,19 @@ export async function onRequestGet({ request, env }) {
     enquiriesHtml = ssrEnquiries(initial.enquiries.enquiries || []);
   } else {
     status = 'Signed in as ' + auth.email + ' \u00b7 Could not load data: ' + dataError + ' \u00b7 Updated ' + updated;
-    enquiriesHtml = 'Could not load enquiries: ' + escHtml(dataError);
+    enquiriesHtml = '<p class="muted">Could not load enquiries: ' + escHtml(dataError) + '</p>';
   }
 
   const safeJson = JSON.stringify(initial).replace(/</g, '\\u003c');
+  // Function replacers avoid $-pattern corruption from enquiry text.
   const html = PAGE
-    .replace('__INITIAL_DATA__', safeJson)
-    .replace('__STATUS__', escHtml(status))
-    .replace('__CARDS__', cards)
-    .replace('__REFERRERS__', referrers)
-    .replace('__COUNTRIES__', countries)
-    .replace('__DEVICES__', devices)
-    .replace('__ENQUIRIES__', enquiriesHtml);
+    .replace('__INITIAL_DATA__', () => safeJson)
+    .replace('__STATUS__', () => escHtml(status))
+    .replace('__CARDS__', () => cards)
+    .replace('__REFERRERS__', () => referrers)
+    .replace('__COUNTRIES__', () => countries)
+    .replace('__DEVICES__', () => devices)
+    .replace('__ENQUIRIES__', () => enquiriesHtml);
   return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
