@@ -7,6 +7,7 @@ const PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#07120e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AJ Admin"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>AJ Innovate Solutions Admin</title>
 <style>
   :root{--bg:#07120e;--bg2:#0a1f17;--panel:rgba(16,42,32,.72);--panel2:rgba(22,56,42,.85);--line:rgba(52,211,153,.28);--emerald:#10b981;--teal:#14b8a6;--mint:#6ee7b7;--amber:#f59e0b;--gold:#fbbf24;--text:#ecfdf5;--muted:#a7c4b5;--danger:#f87171}
@@ -54,7 +55,7 @@ const PAGE = `<!doctype html>
   #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;background:linear-gradient(90deg,var(--emerald),var(--gold));color:#04150d;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:.35s;max-width:92vw;text-align:center}
   #toast.show{transform:translate(-50%,0)} #toast.error{background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff}
   @media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:20;padding:16px}nav{display:flex;overflow-x:auto;padding-bottom:4px}nav a,nav button{white-space:nowrap}.server{display:none}.tag{margin-bottom:12px}.item-row{grid-template-columns:1fr 115px 78px}main{padding-top:20px}}
-  @media print{body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
+  .bottomnav{display:none}@media(max-width:820px){body{padding-bottom:86px}.bottomnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(6,24,17,.95);border:1px solid var(--line);border-radius:18px;overflow:hidden}.bottomnav a{text-align:center;padding:10px 2px;font-size:11px;font-weight:850;color:var(--text);text-decoration:none}.bottomnav b{display:block;font-size:18px}}@media print{.bottomnav{display:none!important}body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
 </style>
 </head>
 <body>
@@ -333,7 +334,9 @@ $('doc-print').addEventListener('click',function(){
     document.body.appendChild(frame);
     var doc=frame.contentWindow.document;
     doc.open();
-    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'</body></html>');
+    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'<nav class="bottomnav" aria-label="Admin app navigation"><a href="#dashboard"><b>⌂</b>Home</a><a href="#enquiries-panel"><b>✉</b>Enquiries</a><a href="#doc-panel"><b>▤</b>Docs</a><a href="/app"><b>▦</b>App</a><a href="/cdn-cgi/access/logout"><b>⎋</b>Logout</a></nav>
+<script src="/pwa.js" defer></script>
+</body></html>');
     doc.close();
     setTimeout(function(){
       try{frame.contentWindow.focus();frame.contentWindow.print();}
