@@ -73,7 +73,7 @@ const PAGE = `<!doctype html>
       <button type="button" id="doc-add-row">+ Add Row</button>
       <select id="doc-quick" style="width:auto">
         <option value="">Quick add package...</option>
-        <option value="Starter Website|3999">Starter Website - Rs 3,999</option>
+        <option value="Static Website|4999">Static Website - Rs 4,999</option><option value="Dynamic Website|9999">Dynamic Website - Rs 9,999</option><option value="Dynamic + Payment Gateway|19999">Dynamic + Payment Gateway - Rs 19,999</option><option value="E-commerce Website|29999">E-commerce Website - Rs 29,999</option><option value="Enterprise / Software / Mobile App|49999">Enterprise / Software / App - Rs 49,999 onwards</option>
         <option value="Professional Website|9999">Professional Website - Rs 9,999</option>
         <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
         <option value="SEO Services (per month)|4999">SEO Services - Rs 4,999/month</option>
@@ -181,7 +181,7 @@ document.getElementById('doc-quick').addEventListener('change',(e)=>{
   if(!e.target.value) return;
   const parts=e.target.value.split('|'); addItemRow(parts[0],parts[1]); e.target.value='';
 });
-addItemRow('Starter Website',3999);
+addItemRow('Static Website',4999);
 function buildDocHtml(){
   const type=document.getElementById('doc-type').value;
   const client=document.getElementById('doc-client').value.trim() || 'Client';
@@ -199,7 +199,7 @@ function buildDocHtml(){
   rows+='<tr><td></td><td><strong>Total</strong></td><td style="text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
   if(type==='Invoice'){ rows+='<tr><td></td><td>Advance paid</td><td style="text-align:right">'+inr(advance)+'</td></tr><tr><td></td><td><strong>Balance due</strong></td><td style="text-align:right"><strong>'+inr(balance)+'</strong></td></tr>'; }
   const terms = type==='Client Agreement'
-    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Starter includes 2 revisions, Professional includes 3 revisions. Extra work quoted separately.</li><li><strong>Free link / domain:</strong> Starter Website is on a free pages.dev link, not client own domain. Upgrade to own domain anytime, domain cost extra.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
+    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation. Upgrade to own domain anytime, domain cost extra.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
     : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.' + (type==='Quotation' ? ' This quotation is valid for 7 days.' : '') + '</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
   const html =
     '<div style="border-bottom:4px solid #123a6d;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#123a6d;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462</div></div><div style="text-align:right"><h2 style="color:#123a6d;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>' +
