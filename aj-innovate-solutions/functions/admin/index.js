@@ -108,7 +108,7 @@ const PAGE = `<!doctype html>
   @media print{body::before,body::after,.aurora{display:none!important}}
 
   /* === Admin v9: 100% transparent dashboard === */
-  body::before{background-image:linear-gradient(115deg,rgba(2,8,35,.28),rgba(8,25,80,.16) 48%,rgba(90,8,20,.22)),url('/admin-bg.webp?v=10')}
+  body::before{background-image:linear-gradient(115deg,rgba(2,8,35,.28),rgba(8,25,80,.16) 48%,rgba(90,8,20,.22)),url('/admin-bg.webp?v=11')}
   body::after{background:radial-gradient(900px 520px at 82% 0%,rgba(220,38,38,.10),transparent 60%),radial-gradient(1000px 620px at 8% 18%,rgba(37,99,235,.12),transparent 62%),linear-gradient(180deg,rgba(2,6,23,0),rgba(2,6,23,.22))}
   .aurora{opacity:.16}
   aside,.topbar,.card,.panel,#status,.server,.bottomnav{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 22px rgba(37,99,235,.35)}
@@ -135,6 +135,47 @@ const PAGE = `<!doctype html>
   .item-row{grid-template-columns:1fr 74px 130px 120px 92px}
   .item-amount{display:flex;align-items:center;font-weight:900;color:var(--mint)}
   @media(max-width:820px){.item-row{grid-template-columns:1fr 58px 96px}.item-amount{grid-column:1/3}.item-remove{grid-column:3}}
+
+  /* === Admin v11: stable app-like views, no page jumping === */
+  html{scroll-behavior:auto!important;overflow-anchor:none}
+  body{min-height:100dvh;overflow-x:hidden}
+  .layout{min-height:100dvh}
+  aside{height:100dvh}
+  body::before,body::after{height:100lvh;transform:translateZ(0)}
+  .logo img,.topbar{animation:none!important}
+  .aurora{animation:none!important}
+  button:active,.btn:active{transform:none!important}
+  select,input,textarea{font-size:16px}
+  #status{min-height:48px}
+  .view-hidden{display:none!important}
+  /* Quotation app */
+  #doc-panel{overflow:visible;scroll-margin-top:12px}
+  .doc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+  .doc-tab{background:rgba(37,99,235,.14)!important;border:1px solid rgba(125,211,252,.5);border-radius:16px;padding:13px 8px;font-weight:900;color:var(--text)}
+  .doc-tab.active{background:linear-gradient(90deg,rgba(37,99,235,.55),rgba(220,38,38,.5))!important;border-color:rgba(248,113,113,.9);box-shadow:0 0 24px rgba(220,38,38,.35)}
+  .doc-live{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;min-height:52px;padding:12px 16px;margin:14px 0;border:1px solid rgba(125,211,252,.45);border-radius:16px;background:transparent;font-weight:900}
+  .doc-live .doc-live-total{font-size:22px;color:var(--mint)}
+  .doc-live.pulse{animation:docPulse .45s ease}
+  @keyframes docPulse{40%{box-shadow:0 0 0 3px rgba(248,113,113,.55),0 0 34px rgba(37,99,235,.55)}}
+  #doc-items{max-height:430px;overflow-y:auto;overscroll-behavior:contain;padding:4px 4px 2px;scrollbar-width:thin}
+  .item-row{animation:rowIn .28s ease}
+  @keyframes rowIn{from{opacity:0;transform:translateY(8px)}}
+  .doc-actions{position:sticky;bottom:12px;z-index:40;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px;margin-top:16px;border:1px solid rgba(248,113,113,.55);border-radius:18px;background:rgba(2,8,35,.38);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .doc-actions .doc-sticky-total{font-weight:900;color:var(--mint);margin-right:auto;min-width:150px}
+  #doc-preview{max-height:72dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #doc-preview.show{animation:previewIn .35s ease}
+  @keyframes previewIn{from{opacity:0;transform:translateY(10px)}}
+  .field-alert{outline:2px solid #f87171!important;box-shadow:0 0 0 5px rgba(248,113,113,.25)!important}
+  @media(max-width:820px){
+    aside{height:auto;position:sticky;top:0}
+    main{padding-bottom:110px}
+    .doc-actions{bottom:10px}
+    .doc-actions button,.doc-actions .btn{flex:1 1 42%;justify-content:center}
+    .doc-actions .doc-sticky-total{flex:1 1 100%;margin-right:0}
+    #doc-items{max-height:52dvh}
+    #doc-preview{max-height:68dvh;padding:18px}
+  }
+  @media print{#doc-preview{max-height:none!important;overflow:visible!important}.doc-tabs,.doc-live,.doc-actions{display:none!important}}
 </style>
 </head>
 <body>
@@ -144,42 +185,48 @@ const PAGE = `<!doctype html>
   <div class="logo"><img src="/logo-mark.png" alt="AJ Innovate Solutions logo"><br>AJ <span>Innovate</span><br>Admin</div>
   <div class="tag">Smart Software. Stronger Growth.</div>
   <nav>
-    <a href="#dashboard" class="nav-link active">Dashboard</a>
-    <a href="#enquiries-panel" class="nav-link">Enquiries</a>
-    <a href="#doc-panel" class="nav-link">Quotation / Invoice</a>
-    <a href="#cms-panel" class="nav-link">Website Content</a>
-    <a href="#reports-panel" class="nav-link">Reports &amp; Downloads</a>
+    <a href="#dashboard" data-view="dashboard" class="nav-link active">Dashboard</a>
+    <a href="#enquiries-panel" data-view="enquiries" class="nav-link">Enquiries</a>
+    <a href="#doc-panel" data-view="doc" class="nav-link">Quotation / Invoice</a>
+    <a href="#cms-panel" data-view="cms" class="nav-link">Website Content</a>
+    <a href="#reports-panel" data-view="reports" class="nav-link">Reports &amp; Downloads</a>
     <a href="/" target="_blank" rel="noopener">View Website</a>
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Traffic</a>
     <a href="/cdn-cgi/access/logout">Logout</a>
   </nav>
-  <div class="server"><span class="led"></span>Cloud Server Online<br><br>Website &#8594; Cloud &#8594; Database &#8594; Enquiries<br><br>Admin v4 &middot; 2026-12-19</div>
+  <div class="server"><span class="led"></span>Cloud Server Online<br><br>Website &#8594; Cloud &#8594; Database &#8594; Enquiries<br><br>Admin v11 &middot; 2026-12-23</div>
 </aside>
 <main id="dashboard">
-  <div class="topbar">
+  <div class="topbar view view-dashboard">
     <div><h1>Admin Dashboard</h1><div class="sub">Traffic, enquiries, quotations, reports &amp; full website content — all in one glass command centre.</div></div>
   </div>
-  <div class="actions">
+  <div class="actions view view-dashboard">
     <a class="btn" id="refresh" data-action="refresh" href="/admin">&#8635; Refresh Data</a>
     <a class="btn btn-amber" id="export-csv" href="/admin/api/download?type=enquiries">&#8681; Download Enquiries CSV</a>
-    <a class="btn btn-ghost" href="#doc-panel">Create Quotation</a>
+    <a class="btn btn-ghost" href="#doc-panel" data-view="doc">Create Quotation</a>
   </div>
-  <p id="status">__STATUS__</p>
-  <section class="cards" id="cards">__CARDS__</section>
-  <section class="grid">
+  <p id="status" class="view view-dashboard">__STATUS__</p>
+  <section class="cards view view-dashboard" id="cards">__CARDS__</section>
+  <section class="grid view view-dashboard">
     <div class="panel"><h2>Traffic sources (30 days)</h2><ul id="referrers">__REFERRERS__</ul></div>
     <div class="panel"><h2>Countries (30 days)</h2><ul id="countries">__COUNTRIES__</ul></div>
     <div class="panel"><h2>Devices (30 days)</h2><ul id="devices">__DEVICES__</ul></div>
   </section>
-  <section class="panel" id="enquiries-panel">
+  <section class="panel view view-enquiries" id="enquiries-panel">
     <h2>Customer Enquiries</h2>
     <p class="muted">Change status in the dropdown &mdash; it saves automatically and shows a confirmation.</p>
     <div id="enquiries">__ENQUIRIES__</div>
   </section>
 
-  <section class="panel" id="doc-panel">
+  <section class="panel view view-doc" id="doc-panel">
     <h2>Quotation / Invoice / Agreement</h2>
     <p class="muted">Admin only. Add items, generate, then Print / Save PDF or send WhatsApp summary.</p>
+    <div class="doc-tabs" role="tablist" aria-label="Document type">
+      <button type="button" class="doc-tab active" data-action="doc-tab" data-doc-type="Quotation" role="tab" aria-selected="true">Quotation</button>
+      <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Invoice" role="tab" aria-selected="false">Invoice</button>
+      <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Client Agreement" role="tab" aria-selected="false">Agreement</button>
+    </div>
+    <div class="doc-live" id="doc-live" aria-live="polite"><span id="doc-live-text">Quotation ready &middot; 1 item</span><span class="doc-live-total" id="doc-live-total">Rs 0</span></div>
     <div class="form-grid">
       <div><label>Document type</label><select id="doc-type"><option value="Quotation">Quotation</option><option value="Invoice">Invoice</option><option value="Client Agreement">Client Agreement</option></select></div>
       <div><label>Client / Business name</label><input id="doc-client" placeholder="Example: Sri Lakshmi Supermarket"></div>
@@ -214,7 +261,8 @@ const PAGE = `<!doctype html>
     <div class="form-grid"><div><label>Discount %</label><input id="doc-discount" type="number" min="0" max="100" value="0"></div><div><label>GST % (0 if not applicable)</label><input id="doc-gst" type="number" min="0" max="28" value="0"></div></div>
     <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 0</span> &middot; Total: <span id="doc-total">Rs 0</span></strong></p>
     <div id="doc-notes-wrap"><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
-    <div class="actions">
+    <div class="doc-actions">
+      <span class="doc-sticky-total">Total: <span id="doc-sticky-total">Rs 0</span></span>
       <button type="button" id="doc-generate" data-action="doc-generate">Generate Document</button>
       <button type="button" id="doc-print" data-action="doc-print" class="btn-amber">Print / Save PDF</button>
       <button type="button" id="doc-download" data-action="doc-download" class="btn-ghost">Download Document</button>
@@ -223,7 +271,7 @@ const PAGE = `<!doctype html>
     <div id="doc-preview"></div>
   </section>
   
-  <section class="panel" id="reports-panel">
+  <section class="panel view view-reports" id="reports-panel">
     <h2>Reports &amp; Downloads</h2>
     <p class="muted">Every download is generated from live data and saved with a clear file name.</p>
     <div class="actions">
@@ -234,12 +282,12 @@ const PAGE = `<!doctype html>
     </div>
     <p class="muted" id="report-status">Reports ready.</p><p class="muted" id="content-counts">Website content: loading live counts...</p>
   </section>
-  <section class="panel" id="cms-panel">
+  <section class="panel view view-cms" id="cms-panel">
     <h2>Website Content (Dynamic)</h2>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v10 Dynamic Click-Safe &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v11 Stable Dynamic Quotation &middot; 2026-12-23 &middot; Blue / Red theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
@@ -277,20 +325,36 @@ function enquiriesHtml(rows){
       '</select></td><td><a target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'">WhatsApp</a></td></tr>';
     }).join('')+'</tbody></table>';
 }
+var lastListSig={},lastEnqSig='';
 function render(summary,enquiryData){
+  var y=window.scrollY||0;
   var t=summary.traffic,e=summary.enquiries;
   var cards=[['Visitors today',t.today.visitors],['Page views today',t.today.pageviews],['Visitors (7 days)',t.last_7_days.visitors],['Visitors (30 days)',t.last_30_days.visitors],['New enquiries',e.new],['Total enquiries',e.total]];
-  $('cards').innerHTML=cards.map(function(c){return '<div class="card tilt"><div class="label">'+esc(c[0])+'</div><div class="big" data-count="'+esc(c[1])+'">0</div></div>';}).join('');
-  document.querySelectorAll('[data-count]').forEach(function(el){
-    var target=Number(el.getAttribute('data-count'))||0,start=null;
-    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step);}
-    requestAnimationFrame(step);
+  var cardEls=document.querySelectorAll('#cards .card');
+  if(cardEls.length!==cards.length){
+    $('cards').innerHTML=cards.map(function(c){return '<div class="card"><div class="label">'+esc(c[0])+'</div><div class="big">'+esc(Number(c[1]||0).toLocaleString('en-IN'))+'</div></div>';}).join('');
+  }else{
+    cardEls.forEach(function(el,i){
+      var label=el.querySelector('.label'),big=el.querySelector('.big');
+      if(label&&label.textContent!==cards[i][0])label.textContent=cards[i][0];
+      var val=Number(cards[i][1]||0).toLocaleString('en-IN');
+      if(big&&big.textContent!==val)big.textContent=val;
+    });
+  }
+  [['referrers',summary.top_referrers],['countries',summary.top_countries],['devices',summary.devices]].forEach(function(pair){
+    var sig=JSON.stringify(pair[1]||[]);
+    if(lastListSig[pair[0]]!==sig){lastListSig[pair[0]]=sig;$(pair[0]).innerHTML=listHtml(pair[1]);}
   });
-  $('referrers').innerHTML=listHtml(summary.top_referrers);
-  $('countries').innerHTML=listHtml(summary.top_countries);
-  $('devices').innerHTML=listHtml(summary.devices);
-  $('enquiries').innerHTML=enquiriesHtml(enquiryData.enquiries||[]);
-  setStatus('Signed in as '+summary.admin_email+' \\u00b7 Updated '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),false);
+  var enqSig=JSON.stringify(enquiryData.enquiries||[]);
+  var active=document.activeElement;
+  var editingEnquiry=active&&active.classList&&active.classList.contains('status-select');
+  if(lastEnqSig!==enqSig&&!editingEnquiry){
+    lastEnqSig=enqSig;
+    $('enquiries').innerHTML=enquiriesHtml(enquiryData.enquiries||[]);
+    document.querySelectorAll('.status-select').forEach(function(sel){sel.setAttribute('data-prev',sel.value);});
+  }
+  setStatus('Signed in as '+summary.admin_email+' \u00b7 Updated '+new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),false);
+  if((window.scrollY||0)!==y)window.scrollTo(0,y);
 }
 function fetchJson(url,opts){
   opts=opts||{}; opts.credentials='same-origin'; opts.cache='no-store';
@@ -306,9 +370,17 @@ function fetchJson(url,opts){
     });
   });
 }
+var currentView='dashboard';
+function userBusyInApp(){
+  var a=document.activeElement;
+  if(a&&a.closest&&(a.closest('#doc-panel')||a.closest('#cms-panel')))return true;
+  return currentView==='doc'||currentView==='cms';
+}
 function load(showToast){
+  if(!showToast&&userBusyInApp())return Promise.resolve();
+  var y=window.scrollY||0;
   var btn=$('refresh'); btn.setAttribute('aria-disabled','true'); var old=btn.innerHTML; btn.innerHTML='Refreshing...';
-  setStatus('Refreshing data...',false);
+  if(currentView==='dashboard')setStatus('Refreshing data...',false);
   fetchJson('/admin/api/content').then(function(c){var el=$('content-counts');if(el)el.textContent='Website content live: '+(c.services||[]).length+' services, '+(c.packages||[]).length+' packages, '+(c.portfolio||[]).length+' work items, '+(c.testimonials||[]).length+' testimonials, '+(c.faqs||[]).length+' FAQs, '+(c.blog_posts||[]).length+' blog posts.';}).catch(function(){});
   return Promise.all([fetchJson('/admin/api/summary'),fetchJson('/admin/api/enquiries')])
     .then(function(r){state={summary:r[0],enquiries:r[1]};render(r[0],r[1]);if(showToast)toast('Data refreshed successfully');})
@@ -316,7 +388,7 @@ function load(showToast){
       var msg=err&&err.name==='AbortError'?'Data request timed out. Tap Refresh again.':(err.message||'Could not refresh data');
       setStatus('Refresh failed: '+msg,true); toast(msg,true);
     })
-    .then(function(){btn.removeAttribute('aria-disabled');btn.innerHTML=old;});
+    .then(function(){btn.removeAttribute('aria-disabled');btn.innerHTML=old;if((window.scrollY||0)!==y)window.scrollTo(0,y);});
 }
 setInterval(function(){if(!document.hidden)load(false);},60000);
 
@@ -403,18 +475,30 @@ $('enquiries').addEventListener('change',function(ev){
     .then(function(){
       sel.setAttribute('data-prev',next);
       if(state&&state.enquiries){(state.enquiries.enquiries||[]).forEach(function(r){if(String(r.id)===String(sel.getAttribute('data-id')))r.status=next;});}
-      toast('Status saved: '+next);load(false);
+      toast('Status saved: '+next);lastEnqSig='';
     })
     .catch(function(err){sel.value=prev;toast('Status not saved: '+err.message,true);})
     .then(function(){sel.disabled=false;});
 });
 document.querySelectorAll('.status-select').forEach(function(s){s.setAttribute('data-prev',s.value);});
 
-document.querySelectorAll('.nav-link').forEach(function(a){
-  a.addEventListener('click',function(){
-    document.querySelectorAll('.nav-link').forEach(function(x){x.classList.remove('active');});
-    a.classList.add('active');
+function showView(view,pushHash){
+  currentView=view;
+  document.querySelectorAll('.view').forEach(function(el){
+    el.classList.toggle('view-hidden',!el.classList.contains('view-'+view));
   });
+  document.querySelectorAll('.nav-link').forEach(function(a){
+    a.classList.toggle('active',a.getAttribute('data-view')===view);
+  });
+  var hash={dashboard:'#dashboard',enquiries:'#enquiries-panel',doc:'#doc-panel',cms:'#cms-panel',reports:'#reports-panel'}[view]||'#dashboard';
+  if(pushHash!==false){try{history.replaceState(null,'',hash);}catch(e){}}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest?ev.target.closest('[data-view]'):null;
+  if(!a)return;
+  ev.preventDefault();
+  showView(a.getAttribute('data-view'));
 });
 
 /* Quotation / Invoice */
@@ -426,6 +510,7 @@ function addItemRow(name,price,qty){
   row.querySelector('.item-price').value=price||'';
   row.querySelector('.item-qty').value=qty||1;
   $('doc-items').appendChild(row);updateTotal();
+  var box=$('doc-items');box.scrollTop=box.scrollHeight;
   return row;
 }
 function getItems(){
@@ -450,7 +535,15 @@ function updateTotal(){
   });
   var t=docTotals();
   if($('doc-subtotal'))$('doc-subtotal').textContent=inr(t.subtotal);
-  $('doc-total').textContent=inr(t.total);return t.total;
+  var totalEl=$('doc-total');var changed=totalEl.textContent!==inr(t.total);
+  totalEl.textContent=inr(t.total);
+  if($('doc-sticky-total'))$('doc-sticky-total').textContent=inr(t.total);
+  if($('doc-live-total'))$('doc-live-total').textContent=inr(t.total);
+  var count=getItems().length;
+  var typeEl=$('doc-type');
+  if($('doc-live-text'))$('doc-live-text').textContent=(typeEl?typeEl.value:'Quotation')+' ready \u00b7 '+count+(count===1?' item':' items');
+  if(changed){var live=$('doc-live');if(live){live.classList.remove('pulse');void live.offsetWidth;live.classList.add('pulse');}}
+  return t.total;
 }
 
 $('doc-quick').addEventListener('change',function(e){
@@ -498,12 +591,12 @@ function buildDoc(){
 }
 function generateDoc(scroll){
   var d=buildDoc();var preview=$('doc-preview');
-  preview.innerHTML=d.html;preview.style.display='block';
+  preview.innerHTML=d.html;preview.style.display='block';preview.classList.remove('show');void preview.offsetWidth;preview.classList.add('show');preview.scrollTop=0;
   var digits=d.phone.replace(/[^0-9]/g,'');var wa=digits.length===10?'91'+digits:digits;
   var itemText=d.items.map(function(i){return i.name+' - '+inr(i.price);}).join(', ');
   var msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/';
   $('doc-wa').href=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(msg):'#';
-  if(scroll&&preview.scrollIntoView)preview.scrollIntoView({behavior:'smooth',block:'start'});
+  /* v11: no page scroll on generate; preview scrolls inside its own box. */
   return d;
 }
 function printDoc(){
@@ -525,20 +618,38 @@ document.addEventListener('click',function(ev){
   var action=el.getAttribute('data-action');
   try{
     if(action==='refresh'){ev.preventDefault();load(true);}
-    else if(action==='doc-add-row'){var row=addItemRow('','',1);toast('New item row added');var inp=row.querySelector('.item-name');if(inp)inp.focus();}
+    else if(action==='doc-add-row'){addItemRow('','',1);toast('New item row added');}
     else if(action==='doc-remove-row'){var r=el.closest('.item-row');if(r)r.remove();updateTotal();toast('Item row removed');}
-    else if(action==='doc-generate'){generateDoc(true);toast('Document generated below');}
+    else if(action==='doc-generate'){generateDoc(false);toast('Document generated in preview box');}
     else if(action==='doc-print'){printDoc();}
     else if(action==='doc-download'){downloadDoc();}
     else if(action==='report-print'){printReport();}
+    else if(action==='doc-tab'){
+      var type=el.getAttribute('data-doc-type');
+      $('doc-type').value=type;docNo=null;
+      document.querySelectorAll('.doc-tab').forEach(function(tab){
+        var on=tab===el;tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');
+      });
+      updateTotal();
+      if($('doc-preview').style.display==='block')generateDoc(false);
+      toast(type+' selected');
+    }
     else if(action==='doc-wa'){
       ev.preventDefault();generateDoc(false);
-      if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();return;}
+      if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').classList.add('field-alert');setTimeout(function(){$('doc-phone').classList.remove('field-alert');},2600);return;}
       window.open($('doc-wa').href,'_blank','noopener');toast('Opening WhatsApp summary...');
     }
   }catch(err){toast('Action failed ('+action+'): '+err.message,true);}
 });
 ['doc-type','doc-client','doc-phone'].forEach(function(id){$(id).addEventListener('change',function(){docNo=null;});});
+$('doc-type').addEventListener('change',function(){
+  document.querySelectorAll('.doc-tab').forEach(function(tab){
+    var on=tab.getAttribute('data-doc-type')===$('doc-type').value;
+    tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');
+  });
+  updateTotal();
+  if($('doc-preview').style.display==='block')generateDoc(false);
+});
 try{var savedUpi=localStorage.getItem('aj_upi_id');if(savedUpi)$('doc-upi').value=savedUpi;}catch(e){}
 $('doc-upi').addEventListener('change',function(e){try{localStorage.setItem('aj_upi_id',e.target.value.trim());}catch(err){}});
 
@@ -552,7 +663,7 @@ try{
       var r=card.getBoundingClientRect();
       var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
       card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
-      card.style.transform='perspective(900px) rotateY('+((x-.5)*5)+'deg) rotateX('+((.5-y)*5)+'deg) translateY(-3px)';
+      /* v11: spotlight only, no card movement */
     });
   }
 }catch(e){}
@@ -582,10 +693,16 @@ try{
 }catch(e){}
 
 setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove();},1600);
+(function(){
+  var h=location.hash||'';
+  var map={'#enquiries-panel':'enquiries','#doc-panel':'doc','#cms-panel':'cms','#reports-panel':'reports'};
+  showView(map[h]||'dashboard',false);
+  updateTotal();
+})();
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js?v=10" defer></script>
+<script src="/cms.js?v=11" defer></script>
 </body>
 </html>`;
 
