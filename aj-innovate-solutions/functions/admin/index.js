@@ -9,6 +9,7 @@ const PAGE = `<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#050b1e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AJ Admin"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>AJ Innovate Solutions Admin</title>
+<script>try{var __m={'#enquiries-panel':'enquiries','#doc-panel':'doc','#cms-panel':'cms','#reports-panel':'reports'};document.documentElement.setAttribute('data-view',__m[location.hash]||'dashboard');}catch(e){document.documentElement.setAttribute('data-view','dashboard');}</script>
 <style>
   :root{--bg:#050b1e;--bg2:#0a1430;--panel:rgba(13,27,61,.72);--panel2:rgba(17,36,79,.85);--line:rgba(96,165,250,.28);--emerald:#2563eb;--teal:#0ea5e9;--mint:#7dd3fc;--amber:#dc2626;--gold:#f87171;--text:#eff6ff;--muted:#a9bde0;--danger:#f87171}
   *{box-sizing:border-box} html{scroll-behavior:smooth}
@@ -176,6 +177,16 @@ const PAGE = `<!doctype html>
     #doc-preview{max-height:68dvh;padding:18px}
   }
   @media print{#doc-preview{max-height:none!important;overflow:visible!important}.doc-tabs,.doc-live,.doc-actions{display:none!important}}
+  /* === Admin v12: independent quotation module, view from hash, no sticky overlap === */
+  html[data-view="dashboard"] .view:not(.view-dashboard),
+  html[data-view="enquiries"] .view:not(.view-enquiries),
+  html[data-view="doc"] .view:not(.view-doc),
+  html[data-view="cms"] .view:not(.view-cms),
+  html[data-view="reports"] .view:not(.view-reports){display:none!important}
+  #doc-panel{padding-bottom:34px}
+  .doc-actions{position:static!important;margin-top:20px}
+  #doc-js-status{padding:11px 15px;margin:12px 0;border:1px solid rgba(125,211,252,.5);border-radius:14px;font-weight:800;color:#7dd3fc;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+  @media print{html[data-view] .view{display:none!important}html[data-view] #doc-panel{display:block!important}}
 </style>
 </head>
 <body>
@@ -194,7 +205,7 @@ const PAGE = `<!doctype html>
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Traffic</a>
     <a href="/cdn-cgi/access/logout">Logout</a>
   </nav>
-  <div class="server"><span class="led"></span>Cloud Server Online<br><br>Website &#8594; Cloud &#8594; Database &#8594; Enquiries<br><br>Admin v11 &middot; 2026-12-23</div>
+  <div class="server"><span class="led"></span>Cloud Server Online<br><br>Website &#8594; Cloud &#8594; Database &#8594; Enquiries<br><br>Admin v12 &middot; 2026-12-23</div>
 </aside>
 <main id="dashboard">
   <div class="topbar view view-dashboard">
@@ -226,7 +237,8 @@ const PAGE = `<!doctype html>
       <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Invoice" role="tab" aria-selected="false">Invoice</button>
       <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Client Agreement" role="tab" aria-selected="false">Agreement</button>
     </div>
-    <div class="doc-live" id="doc-live" aria-live="polite"><span id="doc-live-text">Quotation ready &middot; 1 item</span><span class="doc-live-total" id="doc-live-total">Rs 0</span></div>
+    <div class="doc-live" id="doc-live" aria-live="polite"><span id="doc-live-text">Quotation ready &middot; 1 item</span><span class="doc-live-total" id="doc-live-total">Rs 3,999</span></div>
+    <p id="doc-js-status" role="status">Quotation loading&hellip; if this message stays, refresh the page.</p>
     <div class="form-grid">
       <div><label>Document type</label><select id="doc-type"><option value="Quotation">Quotation</option><option value="Invoice">Invoice</option><option value="Client Agreement">Client Agreement</option></select></div>
       <div><label>Client / Business name</label><input id="doc-client" placeholder="Example: Sri Lakshmi Supermarket"></div>
@@ -236,7 +248,7 @@ const PAGE = `<!doctype html>
       <div><label>UPI ID (optional)</label><input id="doc-upi" placeholder="yourname@upi"></div>
     </div>
     <h3>Items and prices</h3>
-    <div id="doc-items"></div>
+    <div id="doc-items"><div class="item-row"><input class="item-name" value="Static Website (up to 5 pages + admin)" aria-label="Item name"><input class="item-qty" type="number" min="1" value="1" aria-label="Quantity"><input class="item-price" type="number" value="3999" aria-label="Rate"><span class="item-amount">Rs 3,999</span><button type="button" class="item-remove btn-danger" data-action="doc-remove-row">Remove</button></div></div>
     <div class="actions">
       <button type="button" id="doc-add-row" data-action="doc-add-row">+ Add Row</button>
       <select id="doc-quick" style="width:auto;max-width:100%">
@@ -259,10 +271,10 @@ const PAGE = `<!doctype html>
       </select>
     </div>
     <div class="form-grid"><div><label>Discount %</label><input id="doc-discount" type="number" min="0" max="100" value="0"></div><div><label>GST % (0 if not applicable)</label><input id="doc-gst" type="number" min="0" max="28" value="0"></div></div>
-    <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 0</span> &middot; Total: <span id="doc-total">Rs 0</span></strong></p>
+    <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 3,999</span> &middot; Total: <span id="doc-total">Rs 3,999</span></strong></p>
     <div id="doc-notes-wrap"><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
     <div class="doc-actions">
-      <span class="doc-sticky-total">Total: <span id="doc-sticky-total">Rs 0</span></span>
+      <span class="doc-sticky-total">Total: <span id="doc-sticky-total">Rs 3,999</span></span>
       <button type="button" id="doc-generate" data-action="doc-generate">Generate Document</button>
       <button type="button" id="doc-print" data-action="doc-print" class="btn-amber">Print / Save PDF</button>
       <button type="button" id="doc-download" data-action="doc-download" class="btn-ghost">Download Document</button>
@@ -287,7 +299,7 @@ const PAGE = `<!doctype html>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v11 Stable Dynamic Quotation &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v12 Independent Quotation &middot; 2026-12-23 &middot; Blue / Red theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
@@ -484,6 +496,7 @@ document.querySelectorAll('.status-select').forEach(function(s){s.setAttribute('
 
 function showView(view,pushHash){
   currentView=view;
+  try{document.documentElement.setAttribute('data-view',view);}catch(e){}
   document.querySelectorAll('.view').forEach(function(el){
     el.classList.toggle('view-hidden',!el.classList.contains('view-'+view));
   });
@@ -495,163 +508,22 @@ function showView(view,pushHash){
   window.scrollTo(0,0);
 }
 document.addEventListener('click',function(ev){
-  var a=ev.target.closest?ev.target.closest('[data-view]'):null;
+  var a=ev.target.closest?ev.target.closest('a[data-view],button[data-view]'):null;
   if(!a)return;
   ev.preventDefault();
   showView(a.getAttribute('data-view'));
 });
 
-/* Quotation / Invoice */
-function inr(n){return 'Rs '+Number(n||0).toLocaleString('en-IN');}
-function addItemRow(name,price,qty){
-  var row=document.createElement('div');row.className='item-row';
-  row.innerHTML='<input class="item-name" placeholder="Item / service name" aria-label="Item name"><input class="item-qty" type="number" min="1" value="1" aria-label="Quantity"><input class="item-price" type="number" placeholder="Rate (Rs)" aria-label="Rate"><span class="item-amount">Rs 0</span><button type="button" class="item-remove btn-danger" data-action="doc-remove-row">Remove</button>';
-  row.querySelector('.item-name').value=name||'';
-  row.querySelector('.item-price').value=price||'';
-  row.querySelector('.item-qty').value=qty||1;
-  $('doc-items').appendChild(row);updateTotal();
-  var box=$('doc-items');box.scrollTop=box.scrollHeight;
-  return row;
-}
-function getItems(){
-  return Array.from(document.querySelectorAll('.item-row')).map(function(r){
-    var qty=Math.max(Number(r.querySelector('.item-qty').value||1),0);
-    var rate=Number(r.querySelector('.item-price').value||0);
-    return {name:r.querySelector('.item-name').value.trim(),qty:qty,rate:rate,price:qty*rate};
-  }).filter(function(i){return i.name||i.price;});
-}
-function docTotals(){
-  var subtotal=getItems().reduce(function(s,i){return s+i.price;},0);
-  var discountPct=Math.min(Math.max(Number(($('doc-discount')||{}).value||0),0),100);
-  var gstPct=Math.min(Math.max(Number(($('doc-gst')||{}).value||0),0),28);
-  var discount=subtotal*discountPct/100;
-  var gst=(subtotal-discount)*gstPct/100;
-  return {subtotal:subtotal,discount:discount,discountPct:discountPct,gst:gst,gstPct:gstPct,total:subtotal-discount+gst};
-}
-function updateTotal(){
-  document.querySelectorAll('.item-row').forEach(function(r){
-    var amt=Number(r.querySelector('.item-qty').value||0)*Number(r.querySelector('.item-price').value||0);
-    r.querySelector('.item-amount').textContent=inr(amt);
-  });
-  var t=docTotals();
-  if($('doc-subtotal'))$('doc-subtotal').textContent=inr(t.subtotal);
-  var totalEl=$('doc-total');var changed=totalEl.textContent!==inr(t.total);
-  totalEl.textContent=inr(t.total);
-  if($('doc-sticky-total'))$('doc-sticky-total').textContent=inr(t.total);
-  if($('doc-live-total'))$('doc-live-total').textContent=inr(t.total);
-  var count=getItems().length;
-  var typeEl=$('doc-type');
-  if($('doc-live-text'))$('doc-live-text').textContent=(typeEl?typeEl.value:'Quotation')+' ready \u00b7 '+count+(count===1?' item':' items');
-  if(changed){var live=$('doc-live');if(live){live.classList.remove('pulse');void live.offsetWidth;live.classList.add('pulse');}}
-  return t.total;
-}
-
-$('doc-quick').addEventListener('change',function(e){
-  if(!e.target.value)return;
-  var p=e.target.value.split('|');addItemRow(p[0],p[1]);e.target.value='';toast('Package added: '+p[0]);
-});
-
-document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('#doc-panel'))updateTotal();});
-addItemRow('Static Website (up to 5 pages + admin)',3999);
-
-var docNo=null;
-function buildDoc(){
-  var type=$('doc-type').value;
-  var client=$('doc-client').value.trim()||'Client';
-  var phone=$('doc-phone').value.trim();
-  var delivery=$('doc-delivery').value.trim();
-  var items=getItems();var totals=docTotals();var amount=totals.total;
-  var advance=Number($('doc-advance').value||0);
-  var upi=$('doc-upi').value.trim();var notes=$('doc-notes').value.trim();
-  var today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
-  if(!docNo)docNo='AJ-'+new Date().getFullYear()+'-'+String(Date.now()).slice(-6);
-  var balance=Math.max(amount-advance,0);
-  var cell='padding:11px;border:1px solid #d7e0ea';
-  var rows=items.map(function(i,idx){return '<tr><td style="'+cell+'">'+(idx+1)+'</td><td style="'+cell+'">'+esc(i.name)+'</td><td style="'+cell+';text-align:center">'+i.qty+'</td><td style="'+cell+';text-align:right">'+inr(i.rate)+'</td><td style="'+cell+';text-align:right">'+inr(i.price)+'</td></tr>';}).join('');
-  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Subtotal</td><td style="'+cell+';text-align:right">'+inr(totals.subtotal)+'</td></tr>';
-  if(totals.discount)rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Discount ('+totals.discountPct+'%)</td><td style="'+cell+';text-align:right">- '+inr(totals.discount)+'</td></tr>';
-  if(totals.gst)rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">GST ('+totals.gstPct+'%)</td><td style="'+cell+';text-align:right">'+inr(totals.gst)+'</td></tr>';
-  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3"><strong>Total</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
-  if(type==='Invoice'){
-    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Advance paid</td><td style="'+cell+';text-align:right">'+inr(advance)+'</td></tr>';
-    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3"><strong>Balance due</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(balance)+'</strong></td></tr>';
-  }
-  var terms=type==='Client Agreement'
-    ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px;flex-wrap:wrap"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
-    : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.'+(type==='Quotation'?' This quotation is valid for 7 days.':'')+'</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
-  var html='<div style="border-bottom:4px solid #1d4ed8;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#1d4ed8;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462<br>Hyderabad, Telangana &middot; Open 24/7</div></div><div style="text-align:right"><h2 style="color:#1d4ed8;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>'+
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="'+cell+';width:35%"><strong>Client / Business Name</strong></td><td style="'+cell+'">'+esc(client)+'</td></tr>'+
-    (phone?'<tr><td style="'+cell+'"><strong>Phone / WhatsApp</strong></td><td style="'+cell+'">'+esc(phone)+'</td></tr>':'')+
-    (delivery?'<tr><td style="'+cell+'"><strong>Delivery Time</strong></td><td style="'+cell+'">'+esc(delivery)+'</td></tr>':'')+'</table>'+
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#1d4ed8;color:#fff;text-align:center;'+cell+';width:60px">Qty</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:130px">Rate</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:150px">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'')+
-    (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'')+terms+
-    '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.com</p>';
-  return {html:html,type:type,client:client,phone:phone,amount:amount,balance:balance,items:items};
-}
-function generateDoc(scroll){
-  var d=buildDoc();var preview=$('doc-preview');
-  preview.innerHTML=d.html;preview.style.display='block';preview.classList.remove('show');void preview.offsetWidth;preview.classList.add('show');preview.scrollTop=0;
-  var digits=d.phone.replace(/[^0-9]/g,'');var wa=digits.length===10?'91'+digits:digits;
-  var itemText=d.items.map(function(i){return i.name+' - '+inr(i.price);}).join(', ');
-  var msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/';
-  $('doc-wa').href=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(msg):'#';
-  /* v11: no page scroll on generate; preview scrolls inside its own box. */
-  return d;
-}
-function printDoc(){
-  var d=generateDoc(false);
-  toast('Opening print / Save PDF...');
-  setTimeout(function(){try{window.print();}catch(err){toast('Print failed: '+err.message,true);}},250);
-  return d;
-}
-function downloadDoc(){
-  var d=generateDoc(false);
-  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}</style></head><body>'+d.html+'</body></html>';
-  downloadFile('aj-'+d.type.toLowerCase().replace(/[^a-z]+/g,'-')+'-'+todayStamp()+'.html',html,'text/html;charset=utf-8');
-  toast('Document downloaded. Open it and Print / Save PDF if needed.');
-}
-/* Single delegated click handler: survives re-renders, no inline handlers. */
+/* Quotation logic moved to independent /quotation.js?v=12 (v12) so a main-script failure cannot kill it. */
 document.addEventListener('click',function(ev){
   var el=ev.target.closest?ev.target.closest('[data-action]'):null;
   if(!el)return;
   var action=el.getAttribute('data-action');
   try{
     if(action==='refresh'){ev.preventDefault();load(true);}
-    else if(action==='doc-add-row'){addItemRow('','',1);toast('New item row added');}
-    else if(action==='doc-remove-row'){var r=el.closest('.item-row');if(r)r.remove();updateTotal();toast('Item row removed');}
-    else if(action==='doc-generate'){generateDoc(false);toast('Document generated in preview box');}
-    else if(action==='doc-print'){printDoc();}
-    else if(action==='doc-download'){downloadDoc();}
     else if(action==='report-print'){printReport();}
-    else if(action==='doc-tab'){
-      var type=el.getAttribute('data-doc-type');
-      $('doc-type').value=type;docNo=null;
-      document.querySelectorAll('.doc-tab').forEach(function(tab){
-        var on=tab===el;tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');
-      });
-      updateTotal();
-      if($('doc-preview').style.display==='block')generateDoc(false);
-      toast(type+' selected');
-    }
-    else if(action==='doc-wa'){
-      ev.preventDefault();generateDoc(false);
-      if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').classList.add('field-alert');setTimeout(function(){$('doc-phone').classList.remove('field-alert');},2600);return;}
-      window.open($('doc-wa').href,'_blank','noopener');toast('Opening WhatsApp summary...');
-    }
   }catch(err){toast('Action failed ('+action+'): '+err.message,true);}
 });
-['doc-type','doc-client','doc-phone'].forEach(function(id){$(id).addEventListener('change',function(){docNo=null;});});
-$('doc-type').addEventListener('change',function(){
-  document.querySelectorAll('.doc-tab').forEach(function(tab){
-    var on=tab.getAttribute('data-doc-type')===$('doc-type').value;
-    tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');
-  });
-  updateTotal();
-  if($('doc-preview').style.display==='block')generateDoc(false);
-});
-try{var savedUpi=localStorage.getItem('aj_upi_id');if(savedUpi)$('doc-upi').value=savedUpi;}catch(e){}
-$('doc-upi').addEventListener('change',function(e){try{localStorage.setItem('aj_upi_id',e.target.value.trim());}catch(err){}});
 
 /* 3D tilt + spotlight hover (glass cards) */
 try{
@@ -697,12 +569,12 @@ setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove(
   var h=location.hash||'';
   var map={'#enquiries-panel':'enquiries','#doc-panel':'doc','#cms-panel':'cms','#reports-panel':'reports'};
   showView(map[h]||'dashboard',false);
-  updateTotal();
 })();
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js?v=11" defer></script>
+<script src="/quotation.js?v=12" defer></script>
+<script src="/cms.js?v=12" defer></script>
 </body>
 </html>`;
 
