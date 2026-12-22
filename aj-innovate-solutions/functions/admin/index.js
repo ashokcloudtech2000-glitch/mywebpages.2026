@@ -56,19 +56,56 @@ const PAGE = `<!doctype html>
   #toast.show{transform:translate(-50%,0)} #toast.error{background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff}
   @media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:20;padding:16px}nav{display:flex;overflow-x:auto;padding-bottom:4px}nav a,nav button{white-space:nowrap}.server{display:none}.tag{margin-bottom:12px}.item-row{grid-template-columns:1fr 115px 78px}main{padding-top:20px}}
   .bottomnav{display:none}@media(max-width:820px){body{padding-bottom:86px}.bottomnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(6,24,17,.95);border:1px solid var(--line);border-radius:18px;overflow:hidden}.bottomnav a{text-align:center;padding:10px 2px;font-size:11px;font-weight:850;color:var(--text);text-decoration:none}.bottomnav b{display:block;font-size:18px}}@media print{.bottomnav{display:none!important}body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
+
+  /* === Admin v6: full glass dashboard === */
+  body{background:#03100b}
+  .aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(40px);opacity:.9;
+    background:radial-gradient(650px 420px at 15% 10%,rgba(16,185,129,.5),transparent 60%),
+    radial-gradient(700px 480px at 88% 8%,rgba(245,158,11,.38),transparent 60%),
+    radial-gradient(850px 600px at 55% 100%,rgba(20,184,166,.42),transparent 60%);
+    animation:auroraDrift 14s ease-in-out infinite alternate}
+  @keyframes auroraDrift{to{transform:translate(3%,2.5%) scale(1.07) rotate(1.5deg)}}
+  aside{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(24px);box-shadow:inset -1px 0 0 rgba(255,255,255,.08)}
+  .logo img{width:58px;height:58px;border-radius:16px;box-shadow:0 12px 32px rgba(16,185,129,.45);animation:logoFloat 4.5s ease-in-out infinite}
+  @keyframes logoFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
+  nav a{position:relative;overflow:hidden}
+  nav a::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);transition:.6s}
+  nav a:hover::after{transform:translateX(120%)}
+  .topbar{padding:26px;border-radius:26px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(110,231,183,.4);backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);animation:riseIn .7s cubic-bezier(.2,.9,.25,1.15)}
+  @keyframes riseIn{from{opacity:0;transform:translateY(24px) scale(.985)}}
+  .card,.panel,#status{background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(20px);border:1px solid rgba(110,231,183,.35);box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d;will-change:transform}
+  .card{position:relative;overflow:hidden}
+  .card::before{content:'';position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(251,191,36,.28),transparent 45%);opacity:0;transition:.3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+  .card:hover,.panel:hover{border-color:rgba(251,191,36,.65);box-shadow:0 28px 64px rgba(0,0,0,.45),0 0 0 1px rgba(251,191,36,.15),inset 0 1px 0 rgba(255,255,255,.25)}
+  button,.btn{position:relative;overflow:hidden}
+  button::after,.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-130%);transition:.55s}
+  button:hover::after,.btn:hover::after{transform:translateX(130%)}
+  select,input,textarea{background:rgba(4,26,18,.72);backdrop-filter:blur(8px)}
+  select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);box-shadow:0 0 0 5px rgba(251,191,36,.18)}
+  tbody tr{transition:.2s} tbody tr:hover{background:rgba(110,231,183,.09)}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid rgba(52,211,153,.16)}
+  .bar-track{grid-column:1/-1;height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width 1s cubic-bezier(.2,.9,.25,1)}
+  .entry-veil{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 500px at 50% 40%,rgba(16,185,129,.35),rgba(3,16,11,.96) 70%);animation:veilOut .9s ease .55s forwards;pointer-events:none}
+  .entry-veil img{width:96px;height:96px;border-radius:26px;animation:veilPop .8s cubic-bezier(.2,.9,.25,1.3)}
+  @keyframes veilPop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+  @keyframes veilOut{to{opacity:0;visibility:hidden}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="net" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div><canvas id="net" aria-hidden="true"></canvas><div class="entry-veil" aria-hidden="true"><img src="/logo-mark.png" alt=""></div>
 <div class="layout">
 <aside>
-  <div class="logo">AJ <span>Innovate</span><br>Admin</div>
+  <div class="logo"><img src="/logo-mark.png" alt="AJ Innovate Solutions logo"><br>AJ <span>Innovate</span><br>Admin</div>
   <div class="tag">Smart Software. Stronger Growth.</div>
   <nav>
     <a href="#dashboard" class="nav-link active">Dashboard</a>
     <a href="#enquiries-panel" class="nav-link">Enquiries</a>
     <a href="#doc-panel" class="nav-link">Quotation / Invoice</a>
     <a href="#cms-panel" class="nav-link">Website Content</a>
+    <a href="#reports-panel" class="nav-link">Reports &amp; Downloads</a>
     <a href="/" target="_blank" rel="noopener">View Website</a>
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Traffic</a>
     <a href="/cdn-cgi/access/logout">Logout</a>
@@ -77,7 +114,7 @@ const PAGE = `<!doctype html>
 </aside>
 <main id="dashboard">
   <div class="topbar">
-    <div><h1>Admin Dashboard</h1><div class="sub">Traffic, customer enquiries and documents</div></div>
+    <div><h1>Admin Dashboard</h1><div class="sub">Traffic, enquiries, quotations, reports &amp; full website content — all in one glass command centre.</div></div>
   </div>
   <div class="actions">
     <button type="button" id="refresh">&#8635; Refresh Data</button>
@@ -140,12 +177,24 @@ const PAGE = `<!doctype html>
     </div>
     <div id="doc-preview"></div>
   </section>
+  
+  <section class="panel" id="reports-panel">
+    <h2>Reports &amp; Downloads</h2>
+    <p class="muted">Every download is generated from live data and saved with a clear file name.</p>
+    <div class="actions">
+      <button type="button" id="report-enquiries-csv">&#8681; Enquiries CSV</button>
+      <button type="button" id="report-full-csv" class="btn-amber">&#8681; Full Report CSV (traffic + enquiries)</button>
+      <button type="button" id="report-content-json">&#8681; Website Content Backup (JSON)</button>
+      <button type="button" id="report-print" class="btn-ghost">Print / Save Report PDF</button>
+    </div>
+    <p class="muted" id="report-status">Reports ready.</p>
+  </section>
   <section class="panel" id="cms-panel">
     <h2>Website Content (Dynamic)</h2>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v5 Dynamic &middot; 2026-12-22 &middot; Emerald / Amber theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v6 Glass Dynamic &middot; 2026-12-22 &middot; Emerald / Amber theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Emerald / Amber theme</p>
 </main>
 </div>
@@ -166,7 +215,10 @@ function setStatus(msg,isError){var s=$('status');s.textContent=msg;s.className=
 window.addEventListener('error',function(e){toast('Error: '+(e.message||'unknown'),true);});
 
 function listHtml(rows){
-  return rows&&rows.length?rows.map(function(r){return '<li><span>'+esc(r.label||'Unknown')+'</span><strong>'+esc(r.count)+'</strong></li>';}).join(''):'<li><span>No data yet</span></li>';
+  if(!rows||!rows.length)return '<li><span>No data yet</span></li>';
+  var max=Math.max.apply(null,rows.map(function(r){return Number(r.count)||0;}))||1;
+  return rows.map(function(r){var pct=Math.round((Number(r.count)||0)/max*100);
+    return '<li class="bar-row"><span>'+esc(r.label||'Unknown')+'</span><strong>'+esc(r.count)+'</strong><span class="bar-track"><span class="bar-fill" style="display:block;width:'+pct+'%"></span></span></li>';}).join('');
 }
 function enquiriesHtml(rows){
   if(!rows||!rows.length)return '<p class="muted">No enquiries yet. When a customer submits the website form, it will appear here.</p>';
@@ -183,7 +235,12 @@ function enquiriesHtml(rows){
 function render(summary,enquiryData){
   var t=summary.traffic,e=summary.enquiries;
   var cards=[['Visitors today',t.today.visitors],['Page views today',t.today.pageviews],['Visitors (7 days)',t.last_7_days.visitors],['Visitors (30 days)',t.last_30_days.visitors],['New enquiries',e.new],['Total enquiries',e.total]];
-  $('cards').innerHTML=cards.map(function(c){return '<div class="card"><div class="label">'+esc(c[0])+'</div><div class="big">'+esc(c[1])+'</div></div>';}).join('');
+  $('cards').innerHTML=cards.map(function(c){return '<div class="card tilt"><div class="label">'+esc(c[0])+'</div><div class="big" data-count="'+esc(c[1])+'">0</div></div>';}).join('');
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=Number(el.getAttribute('data-count'))||0,start=null;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/900,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
   $('referrers').innerHTML=listHtml(summary.top_referrers);
   $('countries').innerHTML=listHtml(summary.top_countries);
   $('devices').innerHTML=listHtml(summary.devices);
@@ -217,17 +274,78 @@ function load(showToast){
 }
 $('refresh').addEventListener('click',function(){load(true);});
 
-$('export-csv').addEventListener('click',function(){
+function downloadFile(name,content,type){
+  var blob=new Blob(['\ufeff'+content],{type:type||'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+function enquiriesCsv(){
+  var rows=(state&&state.enquiries&&state.enquiries.enquiries)||[];
+  return 'id,created_at,name,phone,service,details,status\n'+rows.map(function(r){
+    return [r.id,r.created_at,r.name,r.phone,r.service,r.details,r.status].map(csvCell).join(',');
+  }).join('\n');
+}
+function todayStamp(){return new Date().toISOString().slice(0,10);}
+function downloadEnquiries(){
   try{
     var rows=(state&&state.enquiries&&state.enquiries.enquiries)||[];
     if(!rows.length){toast('No enquiries to download yet',true);return;}
-    function q(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
-    var csv='id,created_at,name,phone,service,details,status\\n'+rows.map(function(r){return [r.id,r.created_at,r.name,r.phone,r.service,r.details,r.status].map(q).join(',');}).join('\\n');
-    var url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    var a=document.createElement('a');a.href=url;a.download='aj-innovate-enquiries-backup.csv';document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},2000);
-    toast('CSV backup downloaded ('+rows.length+' enquiries)');
+    downloadFile('aj-innovate-enquiries-'+todayStamp()+'.csv',enquiriesCsv());
+    toast('Enquiries CSV downloaded ('+rows.length+' enquiries)');
+    var rs=$('report-status');if(rs)rs.textContent='Enquiries CSV downloaded: '+rows.length+' enquiries.';
   }catch(err){toast('CSV failed: '+err.message,true);}
+}
+$('export-csv').addEventListener('click',downloadEnquiries);
+var repEnq=$('report-enquiries-csv');if(repEnq)repEnq.addEventListener('click',downloadEnquiries);
+var repFull=$('report-full-csv');
+if(repFull)repFull.addEventListener('click',function(){
+  try{
+    if(!state||!state.summary){toast('Data not loaded yet. Tap Refresh first.',true);return;}
+    var s=state.summary,t=s.traffic,e=s.enquiries,lines=[];
+    lines.push('AJ Innovate Solutions - Full Report,'+todayStamp());
+    lines.push('Visitors today,'+t.today.visitors);lines.push('Page views today,'+t.today.pageviews);
+    lines.push('Visitors 7 days,'+t.last_7_days.visitors);lines.push('Visitors 30 days,'+t.last_30_days.visitors);
+    lines.push('New enquiries,'+e.new);lines.push('Total enquiries,'+e.total);lines.push('');
+    lines.push('Top sources');(s.top_referrers||[]).forEach(function(r){lines.push(csvCell(r.label)+','+r.count);});
+    lines.push('');lines.push('Countries');(s.top_countries||[]).forEach(function(r){lines.push(csvCell(r.label)+','+r.count);});
+    lines.push('');lines.push('Devices');(s.devices||[]).forEach(function(r){lines.push(csvCell(r.label)+','+r.count);});
+    lines.push('');lines.push('Enquiries');lines.push(enquiriesCsv());
+    downloadFile('aj-innovate-full-report-'+todayStamp()+'.csv',lines.join('\n'));
+    toast('Full report CSV downloaded');
+    $('report-status').textContent='Full report CSV downloaded.';
+  }catch(err){toast('Report failed: '+err.message,true);}
+});
+var repJson=$('report-content-json');
+if(repJson)repJson.addEventListener('click',function(){
+  repJson.disabled=true;var old=repJson.innerHTML;repJson.innerHTML='Preparing backup...';
+  fetchJson('/admin/api/content').then(function(data){
+    downloadFile('aj-website-content-backup-'+todayStamp()+'.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');
+    toast('Website content backup downloaded');
+    $('report-status').textContent='Website content backup JSON downloaded.';
+  }).catch(function(err){toast('Backup failed: '+err.message,true);})
+  .then(function(){repJson.disabled=false;repJson.innerHTML=old;});
+});
+var repPrint=$('report-print');
+if(repPrint)repPrint.addEventListener('click',function(){
+  if(!state||!state.summary){toast('Data not loaded yet. Tap Refresh first.',true);return;}
+  var s=state.summary,t=s.traffic,e=s.enquiries;
+  var rows=((state.enquiries&&state.enquiries.enquiries)||[]).map(function(r){
+    return '<tr><td>'+esc(r.created_at)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.phone)+'</td><td>'+esc(r.service)+'</td><td>'+esc(r.status)+'</td></tr>';
+  }).join('');
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>AJ Innovate Report</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:860px;margin:28px auto;padding:0 22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d7e0ea;padding:9px;text-align:left}h1{color:#065f46}</style></head><body>'+
+    '<h1>AJ Innovate Solutions — Report</h1><p>Date: '+todayStamp()+'</p>'+
+    '<p>Visitors today: <b>'+t.today.visitors+'</b> · Page views today: <b>'+t.today.pageviews+'</b> · Visitors 30 days: <b>'+t.last_30_days.visitors+'</b><br>'+
+    'New enquiries: <b>'+e.new+'</b> · Total enquiries: <b>'+e.total+'</b></p>'+
+    '<h2>Enquiries</h2><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>';
+  var frame=document.createElement('iframe');
+  frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(frame);
+  var doc=frame.contentWindow.document;doc.open();doc.write(html);doc.close();
+  setTimeout(function(){try{frame.contentWindow.focus();frame.contentWindow.print();}catch(err){window.print();}
+    setTimeout(function(){frame.remove();},1500);},350);
+  toast('Opening report print / Save PDF...');
 });
 
 $('enquiries').addEventListener('change',function(ev){
@@ -325,13 +443,16 @@ function generateDoc(scroll){
   var itemText=d.items.map(function(i){return i.name+' - '+inr(i.price);}).join(', ');
   var msg='Hello '+d.client+', this is AJ Innovate Solutions. Your '+d.type+': '+itemText+'. Total: '+inr(d.amount)+'. '+(d.type==='Invoice'?'Balance due: '+inr(d.balance)+'. ':'50% advance to start. ')+'Details: https://ajinnovatesolutions.com/';
   $('doc-wa').href=wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(msg):'#';
-  if(scroll)preview.scrollIntoView({behavior:'smooth',block:'start'});
+  if(scroll&&preview.scrollIntoView)preview.scrollIntoView({behavior:'smooth',block:'start'});
   return d;
 }
 $('doc-generate').addEventListener('click',function(){generateDoc(true);toast('Document generated below');});
 $('doc-wa').addEventListener('click',function(ev){
+  ev.preventDefault();
   var d=generateDoc(false);
-  if(!$('doc-phone').value.trim()){ev.preventDefault();toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();}
+  if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();return;}
+  window.open($('doc-wa').href,'_blank','noopener');
+  toast('Opening WhatsApp summary...');
 });
 $('doc-print').addEventListener('click',function(){
   var d=generateDoc(false);toast('Opening print / Save PDF...');
@@ -341,9 +462,7 @@ $('doc-print').addEventListener('click',function(){
     document.body.appendChild(frame);
     var doc=frame.contentWindow.document;
     doc.open();
-    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'<nav class="bottomnav" aria-label="Admin app navigation"><a href="#dashboard"><b>⌂</b>Home</a><a href="#enquiries-panel"><b>✉</b>Enquiries</a><a href="#doc-panel"><b>▤</b>Docs</a><a href="/app"><b>▦</b>App</a><a href="/cdn-cgi/access/logout"><b>⎋</b>Logout</a></nav>
-<script src="/pwa.js" defer></script>
-</body></html>');
+    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'</body></html>');
     doc.close();
     setTimeout(function(){
       try{frame.contentWindow.focus();frame.contentWindow.print();}
@@ -355,6 +474,21 @@ $('doc-print').addEventListener('click',function(){
 ['doc-type','doc-client','doc-phone'].forEach(function(id){$(id).addEventListener('change',function(){docNo=null;});});
 try{var savedUpi=localStorage.getItem('aj_upi_id');if(savedUpi)$('doc-upi').value=savedUpi;}catch(e){}
 $('doc-upi').addEventListener('change',function(e){try{localStorage.setItem('aj_upi_id',e.target.value.trim());}catch(err){}});
+
+/* 3D tilt + spotlight hover (glass cards) */
+try{
+  if(matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.addEventListener('pointermove',function(e){
+      var card=e.target.closest?e.target.closest('.card,.panel'):null;
+      document.querySelectorAll('.card,.panel').forEach(function(c){if(c!==card)c.style.transform='';});
+      if(!card)return;
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');
+      card.style.transform='perspective(900px) rotateY('+((x-.5)*5)+'deg) rotateX('+((.5-y)*5)+'deg) translateY(-3px)';
+    });
+  }
+}catch(e){}
 
 /* subtle network canvas, emerald/amber */
 try{
