@@ -23,6 +23,13 @@ p{color:#b9c9e8;line-height:1.6}.steps{display:flex;justify-content:center;gap:8
 .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7dd3fc;margin:0 3px;animation:blink 1.2s infinite}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+
+body{background:#020617}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(115deg,rgba(2,8,35,.68),rgba(8,25,80,.48) 48%,rgba(90,8,20,.52)),url('/admin-bg.webp?v=8');background-size:cover;background-position:center;background-repeat:no-repeat}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(800px 500px at 82% 0%,rgba(220,38,38,.20),transparent 60%),linear-gradient(180deg,transparent,rgba(2,6,23,.55));pointer-events:none}
+.aurora{opacity:.35}.card{background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(37,99,235,.08) 55%,rgba(220,38,38,.07));backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.step{background:rgba(255,255,255,.09);backdrop-filter:blur(10px)}
+@media(max-width:640px){body::before{background-position:62% center}.card{backdrop-filter:blur(14px) saturate(145%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div class="aurora"></div><div class="ring"></div><div class="ring r2"></div>

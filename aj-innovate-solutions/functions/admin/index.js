@@ -92,6 +92,20 @@ const PAGE = `<!doctype html>
   @keyframes veilPop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
   @keyframes veilOut{to{opacity:0;visibility:hidden}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* === Admin v8: generated background + true transparent glass === */
+  body{background:#020617}
+  body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(115deg,rgba(2,8,35,.72),rgba(8,25,80,.52) 48%,rgba(90,8,20,.55)),url('/admin-bg.webp?v=8');background-size:cover;background-position:center;background-repeat:no-repeat}
+  body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 82% 0%,rgba(220,38,38,.20),transparent 60%),radial-gradient(1000px 620px at 8% 18%,rgba(37,99,235,.24),transparent 62%),linear-gradient(180deg,rgba(2,6,23,.12),rgba(2,6,23,.58))}
+  .aurora{opacity:.34}.layout{z-index:2}
+  aside{background:linear-gradient(180deg,rgba(8,25,70,.34),rgba(80,10,25,.20));backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-shadow:inset -1px 0 0 rgba(255,255,255,.14),18px 0 50px rgba(0,0,0,.22)}
+  .topbar,.card,.panel,#status,.server{background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(37,99,235,.07) 55%,rgba(220,38,38,.06));backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  .card:hover,.panel:hover{background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(37,99,235,.10) 55%,rgba(220,38,38,.09))}
+  select,input,textarea{background:rgba(3,12,38,.46);backdrop-filter:blur(10px)}
+  .btn-ghost{background:rgba(8,25,70,.34);backdrop-filter:blur(12px)}
+  .bottomnav{background:rgba(5,15,45,.42)!important;backdrop-filter:blur(18px) saturate(150%)}
+  @media(max-width:820px){body::before{background-position:62% center}aside{background:linear-gradient(180deg,rgba(8,25,70,.46),rgba(80,10,25,.30))}.topbar,.card,.panel,#status{backdrop-filter:blur(13px) saturate(145%)}}
+  @media print{body::before,body::after,.aurora{display:none!important}}
 </style>
 </head>
 <body>
@@ -194,7 +208,7 @@ const PAGE = `<!doctype html>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v7 Buttons Fixed &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v8 Transparent Glass &middot; 2026-12-23 &middot; Blue / Red theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
@@ -525,7 +539,7 @@ setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove(
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js?v=7" defer></script>
+<script src="/cms.js?v=8" defer></script>
 </body>
 </html>`;
 
