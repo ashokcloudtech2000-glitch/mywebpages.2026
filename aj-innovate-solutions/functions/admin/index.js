@@ -7,19 +7,19 @@ const PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#07120e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AJ Admin"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#050b1e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AJ Admin"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>AJ Innovate Solutions Admin</title>
 <style>
-  :root{--bg:#07120e;--bg2:#0a1f17;--panel:rgba(16,42,32,.72);--panel2:rgba(22,56,42,.85);--line:rgba(52,211,153,.28);--emerald:#10b981;--teal:#14b8a6;--mint:#6ee7b7;--amber:#f59e0b;--gold:#fbbf24;--text:#ecfdf5;--muted:#a7c4b5;--danger:#f87171}
+  :root{--bg:#050b1e;--bg2:#0a1430;--panel:rgba(13,27,61,.72);--panel2:rgba(17,36,79,.85);--line:rgba(96,165,250,.28);--emerald:#2563eb;--teal:#0ea5e9;--mint:#7dd3fc;--amber:#dc2626;--gold:#f87171;--text:#eff6ff;--muted:#a9bde0;--danger:#f87171}
   *{box-sizing:border-box} html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(245,158,11,.20),transparent 60%),radial-gradient(1000px 600px at -10% 20%,rgba(16,185,129,.25),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+  body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(220,38,38,.20),transparent 60%),radial-gradient(1000px 600px at -10% 20%,rgba(37,99,235,.25),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
   #net{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
   .layout{position:relative;z-index:1;display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-  aside{position:sticky;top:0;height:100vh;padding:26px 18px;background:rgba(6,24,17,.82);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+  aside{position:sticky;top:0;height:100vh;padding:26px 18px;background:rgba(5,12,34,.82);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
   .logo{font-size:24px;font-weight:900;line-height:1.15}.logo span{background:linear-gradient(90deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .tag{color:var(--muted);font-size:13px;margin:8px 0 26px}
   nav{display:grid;gap:10px} nav a,nav button{color:var(--text);text-decoration:none;padding:13px 15px;border:1px solid transparent;border-radius:14px;background:transparent;text-align:left;font:inherit;font-weight:700;cursor:pointer;transition:.25s}
-  nav a:hover,nav button:hover,nav a.active{background:linear-gradient(90deg,rgba(16,185,129,.25),rgba(245,158,11,.18));border-color:var(--line);transform:translateX(4px)}
+  nav a:hover,nav button:hover,nav a.active{background:linear-gradient(90deg,rgba(37,99,235,.25),rgba(220,38,38,.18));border-color:var(--line);transform:translateX(4px)}
   .server{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:13px;color:var(--muted)}
   .led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald);margin-right:7px;animation:blink 1.6s infinite}
   @keyframes blink{50%{opacity:.35}}
@@ -28,23 +28,23 @@ const PAGE = `<!doctype html>
   h1{margin:0;font-size:clamp(28px,4vw,42px)} h2{margin-top:0;color:var(--mint)} h3{color:var(--gold)}
   .sub{color:var(--muted);margin-top:7px}
   .actions{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
-  button,.btn{font:inherit;font-weight:800;padding:11px 17px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,var(--emerald),var(--teal));color:#04150d;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.22s;box-shadow:0 8px 24px rgba(16,185,129,.25)}
-  button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(245,158,11,.30)}
+  button,.btn{font:inherit;font-weight:800;padding:11px 17px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,var(--emerald),var(--teal));color:#ffffff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.22s;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+  button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(220,38,38,.30)}
   button:active,.btn:active{transform:scale(.97)} button:disabled{opacity:.55;cursor:wait;transform:none}
   .btn-amber{background:linear-gradient(90deg,var(--amber),var(--gold))}
-  .btn-ghost{background:rgba(16,42,32,.8);color:var(--text)}
+  .btn-ghost{background:rgba(13,27,61,.8);color:var(--text)}
   .btn-danger{background:transparent;color:var(--danger);border-color:rgba(248,113,113,.5);box-shadow:none}
   #status{padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--mint);font-weight:700}
   #status.error{color:#fecaca;border-color:rgba(248,113,113,.6)}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px;margin-top:20px}
   .card,.panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:21px;transition:.25s}
-  .card:hover,.panel:hover{transform:translateY(-3px);border-color:rgba(251,191,36,.55);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card:hover,.panel:hover{transform:translateY(-3px);border-color:rgba(248,113,113,.55);box-shadow:0 18px 40px rgba(0,0,0,.35)}
   .label{color:var(--muted);font-size:14px}.big{font-size:38px;font-weight:900;background:linear-gradient(90deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
-  ul{list-style:none;padding:0;margin:0} li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(52,211,153,.16)}
+  ul{list-style:none;padding:0;margin:0} li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(96,165,250,.16)}
   .panel{margin-top:22px;overflow-x:auto;scroll-margin-top:22px}
-  table{border-collapse:collapse;width:100%;min-width:760px} th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(52,211,153,.16);vertical-align:top} th{color:var(--gold)}
-  select,input,textarea{font:inherit;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#0b241a;color:var(--text);width:100%}
+  table{border-collapse:collapse;width:100%;min-width:760px} th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(96,165,250,.16);vertical-align:top} th{color:var(--gold)}
+  select,input,textarea{font:inherit;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#0b1b3d;color:var(--text);width:100%}
   select:focus,input:focus{outline:2px solid var(--amber);outline-offset:1px}
   .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
   label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px;font-weight:700}
@@ -52,42 +52,42 @@ const PAGE = `<!doctype html>
   #doc-preview{display:none;background:#fff;color:#17242f;border-radius:16px;padding:28px;margin-top:18px}
   #doc-preview table{min-width:0;color:#17242f}
   .muted{color:var(--muted)} a{color:var(--gold)}
-  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;background:linear-gradient(90deg,var(--emerald),var(--gold));color:#04150d;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:.35s;max-width:92vw;text-align:center}
-  #toast.show{transform:translate(-50%,0)} #toast.error{background:linear-gradient(90deg,#ef4444,#f59e0b);color:#fff}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:50;background:linear-gradient(90deg,var(--emerald),var(--gold));color:#ffffff;font-weight:900;padding:14px 22px;border-radius:999px;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:.35s;max-width:92vw;text-align:center}
+  #toast.show{transform:translate(-50%,0)} #toast.error{background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff}
   @media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:sticky;height:auto;z-index:20;padding:16px}nav{display:flex;overflow-x:auto;padding-bottom:4px}nav a,nav button{white-space:nowrap}.server{display:none}.tag{margin-bottom:12px}.item-row{grid-template-columns:1fr 115px 78px}main{padding-top:20px}}
-  .bottomnav{display:none}@media(max-width:820px){body{padding-bottom:86px}.bottomnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(6,24,17,.95);border:1px solid var(--line);border-radius:18px;overflow:hidden}.bottomnav a{text-align:center;padding:10px 2px;font-size:11px;font-weight:850;color:var(--text);text-decoration:none}.bottomnav b{display:block;font-size:18px}}@media print{.bottomnav{display:none!important}body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
+  .bottomnav{display:none}@media(max-width:820px){body{padding-bottom:86px}.bottomnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(5,12,34,.95);border:1px solid var(--line);border-radius:18px;overflow:hidden}.bottomnav a{text-align:center;padding:10px 2px;font-size:11px;font-weight:850;color:var(--text);text-decoration:none}.bottomnav b{display:block;font-size:18px}}@media print{.bottomnav{display:none!important}body{background:#fff}#net,aside,.topbar,.actions,#status,#cards,.grid,.panel{display:none!important}.layout{display:block}main{padding:0}#doc-panel{display:block!important;border:0;background:#fff;padding:0}#doc-panel>h2,#doc-panel>p,#doc-panel .form-grid,#doc-panel .actions,#doc-panel h3,#doc-items,#doc-total-wrap,#doc-notes-wrap{display:none!important}#doc-preview{display:block!important;margin:0;padding:0}}
 
   /* === Admin v6: full glass dashboard === */
-  body{background:#03100b}
+  body{background:#03081a}
   .aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(40px);opacity:.9;
-    background:radial-gradient(650px 420px at 15% 10%,rgba(16,185,129,.5),transparent 60%),
-    radial-gradient(700px 480px at 88% 8%,rgba(245,158,11,.38),transparent 60%),
-    radial-gradient(850px 600px at 55% 100%,rgba(20,184,166,.42),transparent 60%);
+    background:radial-gradient(650px 420px at 15% 10%,rgba(37,99,235,.5),transparent 60%),
+    radial-gradient(700px 480px at 88% 8%,rgba(220,38,38,.38),transparent 60%),
+    radial-gradient(850px 600px at 55% 100%,rgba(14,165,233,.42),transparent 60%);
     animation:auroraDrift 14s ease-in-out infinite alternate}
   @keyframes auroraDrift{to{transform:translate(3%,2.5%) scale(1.07) rotate(1.5deg)}}
   aside{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(24px);box-shadow:inset -1px 0 0 rgba(255,255,255,.08)}
-  .logo img{width:58px;height:58px;border-radius:16px;box-shadow:0 12px 32px rgba(16,185,129,.45);animation:logoFloat 4.5s ease-in-out infinite}
+  .logo img{width:58px;height:58px;border-radius:16px;box-shadow:0 12px 32px rgba(37,99,235,.45);animation:logoFloat 4.5s ease-in-out infinite}
   @keyframes logoFloat{50%{transform:translateY(-5px) rotate(-2deg)}}
   nav a{position:relative;overflow:hidden}
-  nav a::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);transition:.6s}
+  nav a::after{pointer-events:none;content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);transition:.6s}
   nav a:hover::after{transform:translateX(120%)}
-  .topbar{padding:26px;border-radius:26px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(110,231,183,.4);backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);animation:riseIn .7s cubic-bezier(.2,.9,.25,1.15)}
+  .topbar{padding:26px;border-radius:26px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(125,211,252,.4);backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.22);animation:riseIn .7s cubic-bezier(.2,.9,.25,1.15)}
   @keyframes riseIn{from{opacity:0;transform:translateY(24px) scale(.985)}}
-  .card,.panel,#status{background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(20px);border:1px solid rgba(110,231,183,.35);box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d;will-change:transform}
+  .card,.panel,#status{background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(20px);border:1px solid rgba(125,211,252,.35);box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d;will-change:transform}
   .card{position:relative;overflow:hidden}
-  .card::before{content:'';position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(251,191,36,.28),transparent 45%);opacity:0;transition:.3s;pointer-events:none}
+  .card::before{content:'';position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(248,113,113,.28),transparent 45%);opacity:0;transition:.3s;pointer-events:none}
   .card:hover::before{opacity:1}
-  .card:hover,.panel:hover{border-color:rgba(251,191,36,.65);box-shadow:0 28px 64px rgba(0,0,0,.45),0 0 0 1px rgba(251,191,36,.15),inset 0 1px 0 rgba(255,255,255,.25)}
+  .card:hover,.panel:hover{border-color:rgba(248,113,113,.65);box-shadow:0 28px 64px rgba(0,0,0,.45),0 0 0 1px rgba(248,113,113,.15),inset 0 1px 0 rgba(255,255,255,.25)}
   button,.btn{position:relative;overflow:hidden}
-  button::after,.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-130%);transition:.55s}
+  button::after,.btn::after{pointer-events:none;content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-130%);transition:.55s}
   button:hover::after,.btn:hover::after{transform:translateX(130%)}
-  select,input,textarea{background:rgba(4,26,18,.72);backdrop-filter:blur(8px)}
-  select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);box-shadow:0 0 0 5px rgba(251,191,36,.18)}
-  tbody tr{transition:.2s} tbody tr:hover{background:rgba(110,231,183,.09)}
-  .bar-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid rgba(52,211,153,.16)}
+  select,input,textarea{background:rgba(6,17,44,.72);backdrop-filter:blur(8px)}
+  select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);box-shadow:0 0 0 5px rgba(248,113,113,.18)}
+  tbody tr{transition:.2s} tbody tr:hover{background:rgba(125,211,252,.09)}
+  .bar-row{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid rgba(96,165,250,.16)}
   .bar-track{grid-column:1/-1;height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
   .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width 1s cubic-bezier(.2,.9,.25,1)}
-  .entry-veil{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 500px at 50% 40%,rgba(16,185,129,.35),rgba(3,16,11,.96) 70%);animation:veilOut .9s ease .55s forwards;pointer-events:none}
+  .entry-veil{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(700px 500px at 50% 40%,rgba(37,99,235,.35),rgba(3,16,11,.96) 70%);animation:veilOut .9s ease .55s forwards;pointer-events:none}
   .entry-veil img{width:96px;height:96px;border-radius:26px;animation:veilPop .8s cubic-bezier(.2,.9,.25,1.3)}
   @keyframes veilPop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
   @keyframes veilOut{to{opacity:0;visibility:hidden}}
@@ -117,8 +117,8 @@ const PAGE = `<!doctype html>
     <div><h1>Admin Dashboard</h1><div class="sub">Traffic, enquiries, quotations, reports &amp; full website content — all in one glass command centre.</div></div>
   </div>
   <div class="actions">
-    <button type="button" id="refresh">&#8635; Refresh Data</button>
-    <button type="button" id="export-csv" class="btn-amber">&#8681; Download Enquiries CSV</button>
+    <a class="btn" id="refresh" href="/admin">&#8635; Refresh Data</a>
+    <a class="btn btn-amber" id="export-csv" href="/admin/api/download?type=enquiries">&#8681; Download Enquiries CSV</a>
     <a class="btn btn-ghost" href="#doc-panel">Create Quotation</a>
   </div>
   <p id="status">__STATUS__</p>
@@ -182,9 +182,9 @@ const PAGE = `<!doctype html>
     <h2>Reports &amp; Downloads</h2>
     <p class="muted">Every download is generated from live data and saved with a clear file name.</p>
     <div class="actions">
-      <button type="button" id="report-enquiries-csv">&#8681; Enquiries CSV</button>
-      <button type="button" id="report-full-csv" class="btn-amber">&#8681; Full Report CSV (traffic + enquiries)</button>
-      <button type="button" id="report-content-json">&#8681; Website Content Backup (JSON)</button>
+      <a class="btn" id="report-enquiries-csv" href="/admin/api/download?type=enquiries">&#8681; Enquiries CSV</a>
+      <a class="btn btn-amber" id="report-full-csv" href="/admin/api/download?type=full">&#8681; Full Report CSV (traffic + enquiries)</a>
+      <a class="btn" id="report-content-json" href="/admin/api/download?type=content">&#8681; Website Content Backup (JSON)</a>
       <button type="button" id="report-print" class="btn-ghost">Print / Save Report PDF</button>
     </div>
     <p class="muted" id="report-status">Reports ready.</p>
@@ -194,8 +194,8 @@ const PAGE = `<!doctype html>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v6 Glass Dynamic &middot; 2026-12-22 &middot; Emerald / Amber theme</p>
-  <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Emerald / Amber theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v7 Buttons Fixed &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -262,7 +262,7 @@ function fetchJson(url,opts){
   });
 }
 function load(showToast){
-  var btn=$('refresh'); btn.disabled=true; var old=btn.innerHTML; btn.innerHTML='Refreshing...';
+  var btn=$('refresh'); btn.setAttribute('aria-disabled','true'); var old=btn.innerHTML; btn.innerHTML='Refreshing...';
   setStatus('Refreshing data...',false);
   return Promise.all([fetchJson('/admin/api/summary'),fetchJson('/admin/api/enquiries')])
     .then(function(r){state={summary:r[0],enquiries:r[1]};render(r[0],r[1]);if(showToast)toast('Data refreshed successfully');})
@@ -270,9 +270,9 @@ function load(showToast){
       var msg=err&&err.name==='AbortError'?'Data request timed out. Tap Refresh again.':(err.message||'Could not refresh data');
       setStatus('Refresh failed: '+msg,true); toast(msg,true);
     })
-    .then(function(){btn.disabled=false;btn.innerHTML=old;});
+    .then(function(){btn.removeAttribute('aria-disabled');btn.innerHTML=old;});
 }
-$('refresh').addEventListener('click',function(){load(true);});
+$('refresh').addEventListener('click',function(ev){ev.preventDefault();load(true);});
 
 function downloadFile(name,content,type){
   var blob=new Blob(['\ufeff'+content],{type:type||'text/csv;charset=utf-8'});
@@ -297,10 +297,10 @@ function downloadEnquiries(){
     var rs=$('report-status');if(rs)rs.textContent='Enquiries CSV downloaded: '+rows.length+' enquiries.';
   }catch(err){toast('CSV failed: '+err.message,true);}
 }
-$('export-csv').addEventListener('click',downloadEnquiries);
-var repEnq=$('report-enquiries-csv');if(repEnq)repEnq.addEventListener('click',downloadEnquiries);
+['export-csv','report-enquiries-csv'].forEach(function(id){var el=$(id);if(el)el.addEventListener('click',function(){toast('Downloading Enquiries CSV...');var rs=$('report-status');if(rs)rs.textContent='Downloading Enquiries CSV from server...';});});
 var repFull=$('report-full-csv');
-if(repFull)repFull.addEventListener('click',function(){
+if(repFull)repFull.addEventListener('click',function(){toast('Downloading Full Report CSV...');});
+if(false)repFull.addEventListener('click',function(){
   try{
     if(!state||!state.summary){toast('Data not loaded yet. Tap Refresh first.',true);return;}
     var s=state.summary,t=s.traffic,e=s.enquiries,lines=[];
@@ -318,7 +318,8 @@ if(repFull)repFull.addEventListener('click',function(){
   }catch(err){toast('Report failed: '+err.message,true);}
 });
 var repJson=$('report-content-json');
-if(repJson)repJson.addEventListener('click',function(){
+if(repJson)repJson.addEventListener('click',function(){toast('Downloading Website Content Backup...');});
+if(false)repJson.addEventListener('click',function(){
   repJson.disabled=true;var old=repJson.innerHTML;repJson.innerHTML='Preparing backup...';
   fetchJson('/admin/api/content').then(function(data){
     downloadFile('aj-website-content-backup-'+todayStamp()+'.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');
@@ -334,11 +335,12 @@ if(repPrint)repPrint.addEventListener('click',function(){
   var rows=((state.enquiries&&state.enquiries.enquiries)||[]).map(function(r){
     return '<tr><td>'+esc(r.created_at)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.phone)+'</td><td>'+esc(r.service)+'</td><td>'+esc(r.status)+'</td></tr>';
   }).join('');
-  var html='<!doctype html><html><head><meta charset="utf-8"><title>AJ Innovate Report</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:860px;margin:28px auto;padding:0 22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d7e0ea;padding:9px;text-align:left}h1{color:#065f46}</style></head><body>'+
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>AJ Innovate Report</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:860px;margin:28px auto;padding:0 22px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #d7e0ea;padding:9px;text-align:left}h1{color:#1d4ed8}</style></head><body>'+
     '<h1>AJ Innovate Solutions — Report</h1><p>Date: '+todayStamp()+'</p>'+
     '<p>Visitors today: <b>'+t.today.visitors+'</b> · Page views today: <b>'+t.today.pageviews+'</b> · Visitors 30 days: <b>'+t.last_30_days.visitors+'</b><br>'+
     'New enquiries: <b>'+e.new+'</b> · Total enquiries: <b>'+e.total+'</b></p>'+
     '<h2>Enquiries</h2><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Service</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></body></html>';
+  try{var w=window.open('','_blank');if(w){w.document.open();w.document.write(html.replace('</body>','<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body>'));w.document.close();toast('Opening report print / Save PDF...');return;}}catch(err){}
   var frame=document.createElement('iframe');
   frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(frame);
@@ -390,7 +392,7 @@ function updateTotal(){
   $('doc-total').textContent=inr(total);return total;
 }
 $('doc-add-row').addEventListener('click',function(){
-  var row=addItemRow('','');row.querySelector('.item-name').focus();toast('New item row added');
+  try{var row=addItemRow('','');toast('New item row added');var inp=row.querySelector('.item-name');if(inp)inp.focus();}catch(err){toast('Add Row failed: '+err.message,true);}
 });
 $('doc-quick').addEventListener('change',function(e){
   if(!e.target.value)return;
@@ -426,11 +428,11 @@ function buildDoc(){
   var terms=type==='Client Agreement'
     ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px;flex-wrap:wrap"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
     : '<p><strong>Terms:</strong> 50% advance to start the work, remaining 50% after website is live. Monthly marketing/SEO paid monthly in advance. Domain cost and ad spend extra at actual cost.'+(type==='Quotation'?' This quotation is valid for 7 days.':'')+'</p><p style="margin-top:36px">Authorised Signature<br><br>______________________<br><strong>For AJ Innovate Solutions</strong></p>';
-  var html='<div style="border-bottom:4px solid #065f46;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#065f46;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462<br>Hyderabad, Telangana &middot; Open 24/7</div></div><div style="text-align:right"><h2 style="color:#065f46;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>'+
+  var html='<div style="border-bottom:4px solid #1d4ed8;padding-bottom:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><div><h2 style="color:#1d4ed8;margin:0;font-size:28px">AJ Innovate Solutions</h2><div style="color:#5b6b7f">Smart Software. Stronger Growth.<br>ajinnovatesolutions.com<br>ajinnovatesolutions@gmail.com<br>+91 70758 81589, +91 91607 43462<br>Hyderabad, Telangana &middot; Open 24/7</div></div><div style="text-align:right"><h2 style="color:#1d4ed8;margin:0">'+esc(type)+'</h2><div>'+esc(docNo)+'<br>Date: '+esc(today)+'</div></div></div>'+
     '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="'+cell+';width:35%"><strong>Client / Business Name</strong></td><td style="'+cell+'">'+esc(client)+'</td></tr>'+
     (phone?'<tr><td style="'+cell+'"><strong>Phone / WhatsApp</strong></td><td style="'+cell+'">'+esc(phone)+'</td></tr>':'')+
     (delivery?'<tr><td style="'+cell+'"><strong>Delivery Time</strong></td><td style="'+cell+'">'+esc(delivery)+'</td></tr>':'')+'</table>'+
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#065f46;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#065f46;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#065f46;color:#fff;text-align:right;'+cell+';width:160px">Price</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:160px">Price</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'')+
     (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'')+terms+
     '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.com</p>';
@@ -446,7 +448,7 @@ function generateDoc(scroll){
   if(scroll&&preview.scrollIntoView)preview.scrollIntoView({behavior:'smooth',block:'start'});
   return d;
 }
-$('doc-generate').addEventListener('click',function(){generateDoc(true);toast('Document generated below');});
+$('doc-generate').addEventListener('click',function(){try{generateDoc(true);toast('Document generated below');}catch(err){toast('Generate failed: '+err.message,true);}});
 $('doc-wa').addEventListener('click',function(ev){
   ev.preventDefault();
   var d=generateDoc(false);
@@ -455,7 +457,12 @@ $('doc-wa').addEventListener('click',function(ev){
   toast('Opening WhatsApp summary...');
 });
 $('doc-print').addEventListener('click',function(){
-  var d=generateDoc(false);toast('Opening print / Save PDF...');
+  var d;try{d=generateDoc(false);}catch(err){toast('Generate failed: '+err.message,true);return;}
+  toast('Opening print / Save PDF...');
+  try{
+    var w=window.open('','_blank');
+    if(w){w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body></html>');w.document.close();return;}
+  }catch(err){}
   try{
     var frame=document.createElement('iframe');
     frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
@@ -479,8 +486,8 @@ $('doc-upi').addEventListener('change',function(e){try{localStorage.setItem('aj_
 try{
   if(matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.addEventListener('pointermove',function(e){
-      var card=e.target.closest?e.target.closest('.card,.panel'):null;
-      document.querySelectorAll('.card,.panel').forEach(function(c){if(c!==card)c.style.transform='';});
+      var card=e.target.closest?e.target.closest('.card'):null;
+      document.querySelectorAll('.card').forEach(function(c){if(c!==card)c.style.transform='';});
       if(!card)return;
       var r=card.getBoundingClientRect();
       var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -490,7 +497,7 @@ try{
   }
 }catch(e){}
 
-/* subtle network canvas, emerald/amber */
+/* subtle network canvas, blue/red */
 try{
   var cv=$('net'),ctx=cv.getContext('2d'),pts=[],mx=-999,my=-999;
   function resize(){cv.width=innerWidth;cv.height=innerHeight;}
@@ -502,22 +509,23 @@ try{
     pts.forEach(function(p){
       p.x+=p.vx;p.y+=p.vy;
       if(p.x<0||p.x>cv.width)p.vx*=-1; if(p.y<0||p.y>cv.height)p.vy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fillStyle='rgba(110,231,183,.85)';ctx.fill();
+      ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fillStyle='rgba(125,211,252,.85)';ctx.fill();
       pts.forEach(function(q){
         var dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
-        if(d<15000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(20,184,166,.20)';ctx.stroke();}
+        if(d<15000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(14,165,233,.20)';ctx.stroke();}
       });
       var mdx=p.x-mx,mdy=p.y-my;
-      if(mdx*mdx+mdy*mdy<26000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.strokeStyle='rgba(251,191,36,.45)';ctx.stroke();}
+      if(mdx*mdx+mdy*mdy<26000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.strokeStyle='rgba(248,113,113,.45)';ctx.stroke();}
     });
     requestAnimationFrame(draw);
   })();
 }catch(e){}
 
+setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove();},1600);
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js" defer></script>
+<script src="/cms.js?v=7" defer></script>
 </body>
 </html>`;
 
@@ -548,7 +556,7 @@ export async function onRequestGet({ request, env }) {
   const auth = await verifyAdmin(request, env);
   if (!auth.ok) {
     return new Response(
-      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px;background:#07120e;color:#ecfdf5"><h1>Admin login required</h1><p>${escHtml(auth.error)}</p><p>Please open <a style="color:#fbbf24" href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
+      `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login required</title></head><body style="font-family:Arial,sans-serif;padding:32px;background:#050b1e;color:#eff6ff"><h1>Admin login required</h1><p>${escHtml(auth.error)}</p><p>Please open <a style="color:#f87171" href="https://ajinnovatesolutions.com/admin">ajinnovatesolutions.com/admin</a> and sign in with your approved email.</p></body></html>`,
       { status: auth.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache', 'X-Robots-Tag': 'noindex, nofollow' } }
     );
   }

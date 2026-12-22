@@ -1,4 +1,4 @@
-const CACHE = 'aj-innovate-pwa-v11';
+const CACHE = 'aj-innovate-pwa-v12';
 const SHELL = ['/app', '/offline', '/manifest.webmanifest', '/pwa.js', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon.png','/logo.png','/logo-mark.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
