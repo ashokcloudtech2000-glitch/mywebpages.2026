@@ -68,6 +68,7 @@ const PAGE = `<!doctype html>
     <a href="#dashboard" class="nav-link active">Dashboard</a>
     <a href="#enquiries-panel" class="nav-link">Enquiries</a>
     <a href="#doc-panel" class="nav-link">Quotation / Invoice</a>
+    <a href="#cms-panel" class="nav-link">Website Content</a>
     <a href="/" target="_blank" rel="noopener">View Website</a>
     <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Cloudflare Traffic</a>
     <a href="/cdn-cgi/access/logout">Logout</a>
@@ -139,7 +140,13 @@ const PAGE = `<!doctype html>
     </div>
     <div id="doc-preview"></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v4 &middot; 2026-12-19 &middot; Emerald / Amber theme</p>
+  <section class="panel" id="cms-panel">
+    <h2>Website Content (Dynamic)</h2>
+    <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
+    <div id="cms-root"><p class="muted">Loading website content…</p></div>
+  </section>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v5 Dynamic &middot; 2026-12-22 &middot; Emerald / Amber theme</p>
+  <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Emerald / Amber theme</p>
 </main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -376,6 +383,7 @@ try{
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
+<script src="/cms.js" defer></script>
 </body>
 </html>`;
 

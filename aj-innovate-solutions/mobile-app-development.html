@@ -71,7 +71,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <p class="crumb"><a href="/">Home</a> › Mobile App Development</p>
 <h1>Mobile App Development for Your Business</h1>
 <p class="lead">A mobile app puts your business in your customer's pocket. We build user-friendly mobile applications for customers and teams — for ordering, booking, enquiries, billing and daily business work — designed around the way your business actually works.</p>
-<span class="price">₹39,999 onwards</span>
+<span class="price" data-dyn-price="enterprise">₹39,999 onwards</span>
 <div class="ctas">
 <a class="btn btn-call" href="tel:+917075881589">📞 Call Now</a>
 <a class="btn btn-wa" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20Mobile%20App%20Development%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">WhatsApp Us</a>
@@ -115,5 +115,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 cards.forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';});
 c.addEventListener('mouseleave',function(){c.style.transform='';});});})();
 </script>
+<script src="/dynamic.js" defer></script>
 </body>
 </html>

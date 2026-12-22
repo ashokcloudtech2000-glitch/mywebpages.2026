@@ -193,9 +193,9 @@ body{padding-bottom:74px}.fgrid{grid-template-columns:1fr}.chip{display:none}.pa
 </nav></header>
 
 <section class="hero" style="padding-top:76px">
-<span class="pill"><span class="dot"></span> Hyderabad · Serving India &amp; Worldwide · Open 24/7</span>
+<span class="pill"><span class="dot"></span> <span data-dyn="hero_pill">Hyderabad · Serving India &amp; Worldwide · Open 24/7</span></span>
 <h1>Your business,<br><span class="g">live on the internet</span><br>Static websites in 2–3 days.</h1>
-<p class="lead">Websites from <b>₹3,999</b>, custom software, mobile apps, digital marketing &amp; SEO — built by <b>AJ Innovate Solutions</b> with admin panel, WhatsApp enquiries and Google setup included.</p>
+<p class="lead" data-dyn="hero_lead">Websites from <b>₹3,999</b>, custom software, mobile apps, digital marketing &amp; SEO — built by <b>AJ Innovate Solutions</b> with admin panel, WhatsApp enquiries and Google setup included.</p>
 <div class="cta">
 <a class="btn primary magnetic" href="#" data-open-demo>🚀 Get Free Demo</a>
 <a class="btn magnetic" href="#packages">See Packages ↓</a>
@@ -507,10 +507,10 @@ draw();
 
 /* AJ live: tracking, quote, enquiry, popup */
 (function(){try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,referrer:document.referrer}),keepalive:true}).catch(function(){});}catch(e){}
-var pkgs={static:{label:'Static Website',price:3999,care:2499},dynamic:{label:'Dynamic Website',price:7999,care:3999},payment:{label:'Dynamic + Payment Gateway',price:14999,care:3999},ecommerce:{label:'E-commerce Website',price:24999,care:7999},enterprise:{label:'Enterprise / Software / Mobile App',price:39999,care:7999}};
+window.AJ_MONTHLY_EACH=4999;window.AJ_MONTHLY_COMBO=7999;var pkgs=window.AJ_PKGS={static:{label:'Static Website',price:3999,care:2499},dynamic:{label:'Dynamic Website',price:7999,care:3999},payment:{label:'Dynamic + Payment Gateway',price:14999,care:3999},ecommerce:{label:'E-commerce Website',price:24999,care:7999},enterprise:{label:'Enterprise / Software / Mobile App',price:39999,care:7999}};
 function inr(n){return '₹'+n.toLocaleString('en-IN');}
 function updateQuote(){var k=document.getElementById('quote-package').value,p=pkgs[k],m=document.getElementById('quote-marketing').checked,se=document.getElementById('quote-seo').checked,care=document.getElementById('quote-care').checked;
-var monthly=(m&&se)?7999:(m||se)?4999:0,careTotal=care?p.care:0,adv=Math.round(p.price/2);
+var monthly=(m&&se)?(window.AJ_MONTHLY_COMBO||7999):(m||se)?(window.AJ_MONTHLY_EACH||4999):0,careTotal=care?p.care:0,adv=Math.round(p.price/2);
 document.getElementById('quote-onetime').textContent=inr(p.price)+(k==='enterprise'?' onwards':'');
 document.getElementById('quote-advance').textContent=inr(adv);document.getElementById('quote-balance').textContent=inr(p.price-adv);
 document.getElementById('quote-monthly').textContent=inr(monthly)+(monthly?'/month':'');document.getElementById('quote-care-total').textContent=inr(careTotal)+(careTotal?'/year':'');
@@ -519,7 +519,7 @@ document.getElementById('quote-care-note').textContent='Care plan for '+p.label+
 var biz=document.getElementById('quote-business').value||'my business';
 var lines=['Hello AJ Innovate Solutions, I used your Instant Quote.','Business: '+biz,'Package: '+p.label+' — '+inr(p.price),'Advance 50%: '+inr(adv),'Balance after live: '+inr(p.price-adv),'Monthly services: '+inr(monthly),'Care plan: '+inr(careTotal)+'/year','To start today: '+inr(adv+monthly+careTotal)];
 document.getElementById('quote-whatsapp').href='https://wa.me/917075881589?text='+encodeURIComponent(lines.join('\n'));}
-['quote-package','quote-marketing','quote-seo','quote-care','quote-business'].forEach(function(id){document.getElementById(id).addEventListener('change',updateQuote);document.getElementById(id).addEventListener('input',updateQuote);});updateQuote();
+window.AJ_UPDATE_QUOTE=updateQuote;['quote-package','quote-marketing','quote-seo','quote-care','quote-business'].forEach(function(id){document.getElementById(id).addEventListener('change',updateQuote);document.getElementById(id).addEventListener('input',updateQuote);});updateQuote();
 async function postEnquiry(payload,statusEl,btn){btn.disabled=true;statusEl.textContent='Submitting...';try{var r=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('bad');statusEl.textContent='Thank you! We will contact you on WhatsApp shortly.';}catch(e){statusEl.textContent='Could not submit. Please WhatsApp us on 70758 81589.';}btn.disabled=false;}
 document.getElementById('project-form').addEventListener('submit',function(e){e.preventDefault();postEnquiry({name:document.getElementById('name').value,phone:document.getElementById('phone').value,service:document.getElementById('service').value,details:'Website type: '+document.getElementById('website-type').value+'. '+document.getElementById('details').value},document.getElementById('form-status'),document.getElementById('submit-enquiry'));});
 var popup=document.getElementById('lead-popup'),shown=false;
@@ -534,5 +534,6 @@ try{if(!localStorage.getItem('aj_lead_popup_seen'))setTimeout(showPop,12000);}ca
 <style>#pwa-install{position:fixed;left:14px;right:14px;bottom:86px;z-index:9998;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;background:rgba(8,12,36,.94);border:1px solid rgba(0,229,255,.5);color:#eef2ff;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:system-ui,Arial}#pwa-install.show{display:flex}#pwa-install button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:12px 18px;cursor:pointer;background:linear-gradient(90deg,#8b5cf6,#ff2fb3);color:#fff}#pwa-install .x{background:transparent;padding:8px}</style>
 <div id="pwa-install"><div><strong>Install AJ Innovate App</strong><div id="pwa-install-note" style="color:#a7b0d6;margin-top:3px">Prices, free demo and owner admin in one tap.</div></div><div><button id="pwa-install-btn">Install App</button><button id="pwa-install-close" class="x" aria-label="Close">✕</button></div></div>
 <script src="/pwa.js" defer></script>
+<script src="/dynamic.js" defer></script>
 </body>
 </html>
