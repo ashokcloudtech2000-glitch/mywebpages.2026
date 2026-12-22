@@ -108,7 +108,7 @@ const PAGE = `<!doctype html>
   @media print{body::before,body::after,.aurora{display:none!important}}
 
   /* === Admin v9: 100% transparent dashboard === */
-  body::before{background-image:linear-gradient(115deg,rgba(2,8,35,.28),rgba(8,25,80,.16) 48%,rgba(90,8,20,.22)),url('/admin-bg.webp?v=9')}
+  body::before{background-image:linear-gradient(115deg,rgba(2,8,35,.28),rgba(8,25,80,.16) 48%,rgba(90,8,20,.22)),url('/admin-bg.webp?v=10')}
   body::after{background:radial-gradient(900px 520px at 82% 0%,rgba(220,38,38,.10),transparent 60%),radial-gradient(1000px 620px at 8% 18%,rgba(37,99,235,.12),transparent 62%),linear-gradient(180deg,rgba(2,6,23,0),rgba(2,6,23,.22))}
   .aurora{opacity:.16}
   aside,.topbar,.card,.panel,#status,.server,.bottomnav{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 22px rgba(37,99,235,.35)}
@@ -125,6 +125,16 @@ const PAGE = `<!doctype html>
   .bar-track{background:rgba(255,255,255,.08)}
   h1,h2,h3,.label,.muted,.sub,.tag,td,th,li,label{ text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 18px rgba(2,8,35,.8)}
   @media(max-width:820px){aside,.topbar,.card,.panel,#status,.bottomnav{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+  /* === Admin v10: click-safe, fully dynamic === */
+  .entry-veil{display:none!important}
+  .card:hover,.panel:hover,button:hover,.btn:hover,nav a:hover,nav button:hover{transform:none!important}
+  button,.btn,a,select,input,textarea{pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button,.btn{position:relative;z-index:5;min-height:44px}
+  #toast{pointer-events:none!important}
+  .aurora,#net,body::before,body::after{pointer-events:none!important}
+  .item-row{grid-template-columns:1fr 74px 130px 120px 92px}
+  .item-amount{display:flex;align-items:center;font-weight:900;color:var(--mint)}
+  @media(max-width:820px){.item-row{grid-template-columns:1fr 58px 96px}.item-amount{grid-column:1/3}.item-remove{grid-column:3}}
 </style>
 </head>
 <body>
@@ -150,7 +160,7 @@ const PAGE = `<!doctype html>
     <div><h1>Admin Dashboard</h1><div class="sub">Traffic, enquiries, quotations, reports &amp; full website content — all in one glass command centre.</div></div>
   </div>
   <div class="actions">
-    <a class="btn" id="refresh" href="/admin">&#8635; Refresh Data</a>
+    <a class="btn" id="refresh" data-action="refresh" href="/admin">&#8635; Refresh Data</a>
     <a class="btn btn-amber" id="export-csv" href="/admin/api/download?type=enquiries">&#8681; Download Enquiries CSV</a>
     <a class="btn btn-ghost" href="#doc-panel">Create Quotation</a>
   </div>
@@ -181,7 +191,7 @@ const PAGE = `<!doctype html>
     <h3>Items and prices</h3>
     <div id="doc-items"></div>
     <div class="actions">
-      <button type="button" id="doc-add-row">+ Add Row</button>
+      <button type="button" id="doc-add-row" data-action="doc-add-row">+ Add Row</button>
       <select id="doc-quick" style="width:auto;max-width:100%">
         <option value="">Quick add package...</option>
         <option value="Static Website (up to 5 pages + admin)|3999">Static Website - Rs 3,999</option>
@@ -201,12 +211,14 @@ const PAGE = `<!doctype html>
         <option value="Logo Design|1499">Logo Design - Rs 1,499</option>
       </select>
     </div>
-    <p id="doc-total-wrap"><strong>Total: <span id="doc-total">Rs 0</span></strong></p>
+    <div class="form-grid"><div><label>Discount %</label><input id="doc-discount" type="number" min="0" max="100" value="0"></div><div><label>GST % (0 if not applicable)</label><input id="doc-gst" type="number" min="0" max="28" value="0"></div></div>
+    <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 0</span> &middot; Total: <span id="doc-total">Rs 0</span></strong></p>
     <div id="doc-notes-wrap"><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
     <div class="actions">
-      <button type="button" id="doc-generate">Generate Document</button>
-      <button type="button" id="doc-print" class="btn-amber">Print / Save PDF</button>
-      <a id="doc-wa" class="btn btn-ghost" target="_blank" rel="noopener" href="#">Send Summary on WhatsApp</a>
+      <button type="button" id="doc-generate" data-action="doc-generate">Generate Document</button>
+      <button type="button" id="doc-print" data-action="doc-print" class="btn-amber">Print / Save PDF</button>
+      <button type="button" id="doc-download" data-action="doc-download" class="btn-ghost">Download Document</button>
+      <a id="doc-wa" data-action="doc-wa" class="btn btn-ghost" target="_blank" rel="noopener" href="#">Send Summary on WhatsApp</a>
     </div>
     <div id="doc-preview"></div>
   </section>
@@ -218,16 +230,16 @@ const PAGE = `<!doctype html>
       <a class="btn" id="report-enquiries-csv" href="/admin/api/download?type=enquiries">&#8681; Enquiries CSV</a>
       <a class="btn btn-amber" id="report-full-csv" href="/admin/api/download?type=full">&#8681; Full Report CSV (traffic + enquiries)</a>
       <a class="btn" id="report-content-json" href="/admin/api/download?type=content">&#8681; Website Content Backup (JSON)</a>
-      <button type="button" id="report-print" class="btn-ghost">Print / Save Report PDF</button>
+      <button type="button" id="report-print" data-action="report-print" class="btn-ghost">Print / Save Report PDF</button>
     </div>
-    <p class="muted" id="report-status">Reports ready.</p>
+    <p class="muted" id="report-status">Reports ready.</p><p class="muted" id="content-counts">Website content: loading live counts...</p>
   </section>
   <section class="panel" id="cms-panel">
     <h2>Website Content (Dynamic)</h2>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v9 100% Transparent &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v10 Dynamic Click-Safe &middot; 2026-12-23 &middot; Blue / Red theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
@@ -297,6 +309,7 @@ function fetchJson(url,opts){
 function load(showToast){
   var btn=$('refresh'); btn.setAttribute('aria-disabled','true'); var old=btn.innerHTML; btn.innerHTML='Refreshing...';
   setStatus('Refreshing data...',false);
+  fetchJson('/admin/api/content').then(function(c){var el=$('content-counts');if(el)el.textContent='Website content live: '+(c.services||[]).length+' services, '+(c.packages||[]).length+' packages, '+(c.portfolio||[]).length+' work items, '+(c.testimonials||[]).length+' testimonials, '+(c.faqs||[]).length+' FAQs, '+(c.blog_posts||[]).length+' blog posts.';}).catch(function(){});
   return Promise.all([fetchJson('/admin/api/summary'),fetchJson('/admin/api/enquiries')])
     .then(function(r){state={summary:r[0],enquiries:r[1]};render(r[0],r[1]);if(showToast)toast('Data refreshed successfully');})
     .catch(function(err){
@@ -305,7 +318,7 @@ function load(showToast){
     })
     .then(function(){btn.removeAttribute('aria-disabled');btn.innerHTML=old;});
 }
-$('refresh').addEventListener('click',function(ev){ev.preventDefault();load(true);});
+setInterval(function(){if(!document.hidden)load(false);},60000);
 
 function downloadFile(name,content,type){
   var blob=new Blob(['\ufeff'+content],{type:type||'text/csv;charset=utf-8'});
@@ -361,8 +374,7 @@ if(false)repJson.addEventListener('click',function(){
   }).catch(function(err){toast('Backup failed: '+err.message,true);})
   .then(function(){repJson.disabled=false;repJson.innerHTML=old;});
 });
-var repPrint=$('report-print');
-if(repPrint)repPrint.addEventListener('click',function(){
+function printReport(){
   if(!state||!state.summary){toast('Data not loaded yet. Tap Refresh first.',true);return;}
   var s=state.summary,t=s.traffic,e=s.enquiries;
   var rows=((state.enquiries&&state.enquiries.enquiries)||[]).map(function(r){
@@ -381,7 +393,7 @@ if(repPrint)repPrint.addEventListener('click',function(){
   setTimeout(function(){try{frame.contentWindow.focus();frame.contentWindow.print();}catch(err){window.print();}
     setTimeout(function(){frame.remove();},1500);},350);
   toast('Opening report print / Save PDF...');
-});
+}
 
 $('enquiries').addEventListener('change',function(ev){
   var sel=ev.target; if(!sel.classList||!sel.classList.contains('status-select'))return;
@@ -391,7 +403,7 @@ $('enquiries').addEventListener('change',function(ev){
     .then(function(){
       sel.setAttribute('data-prev',next);
       if(state&&state.enquiries){(state.enquiries.enquiries||[]).forEach(function(r){if(String(r.id)===String(sel.getAttribute('data-id')))r.status=next;});}
-      toast('Status saved: '+next);
+      toast('Status saved: '+next);load(false);
     })
     .catch(function(err){sel.value=prev;toast('Status not saved: '+err.message,true);})
     .then(function(){sel.disabled=false;});
@@ -407,36 +419,46 @@ document.querySelectorAll('.nav-link').forEach(function(a){
 
 /* Quotation / Invoice */
 function inr(n){return 'Rs '+Number(n||0).toLocaleString('en-IN');}
-function addItemRow(name,price){
+function addItemRow(name,price,qty){
   var row=document.createElement('div');row.className='item-row';
-  row.innerHTML='<input class="item-name" placeholder="Item / service name"><input class="item-price" type="number" placeholder="Price (Rs)"><button type="button" class="item-remove btn-danger">Remove</button>';
+  row.innerHTML='<input class="item-name" placeholder="Item / service name" aria-label="Item name"><input class="item-qty" type="number" min="1" value="1" aria-label="Quantity"><input class="item-price" type="number" placeholder="Rate (Rs)" aria-label="Rate"><span class="item-amount">Rs 0</span><button type="button" class="item-remove btn-danger" data-action="doc-remove-row">Remove</button>';
   row.querySelector('.item-name').value=name||'';
   row.querySelector('.item-price').value=price||'';
+  row.querySelector('.item-qty').value=qty||1;
   $('doc-items').appendChild(row);updateTotal();
   return row;
 }
 function getItems(){
   return Array.from(document.querySelectorAll('.item-row')).map(function(r){
-    return {name:r.querySelector('.item-name').value.trim(),price:Number(r.querySelector('.item-price').value||0)};
+    var qty=Math.max(Number(r.querySelector('.item-qty').value||1),0);
+    var rate=Number(r.querySelector('.item-price').value||0);
+    return {name:r.querySelector('.item-name').value.trim(),qty:qty,rate:rate,price:qty*rate};
   }).filter(function(i){return i.name||i.price;});
 }
-function updateTotal(){
-  var total=getItems().reduce(function(s,i){return s+i.price;},0);
-  $('doc-total').textContent=inr(total);return total;
+function docTotals(){
+  var subtotal=getItems().reduce(function(s,i){return s+i.price;},0);
+  var discountPct=Math.min(Math.max(Number(($('doc-discount')||{}).value||0),0),100);
+  var gstPct=Math.min(Math.max(Number(($('doc-gst')||{}).value||0),0),28);
+  var discount=subtotal*discountPct/100;
+  var gst=(subtotal-discount)*gstPct/100;
+  return {subtotal:subtotal,discount:discount,discountPct:discountPct,gst:gst,gstPct:gstPct,total:subtotal-discount+gst};
 }
-$('doc-add-row').addEventListener('click',function(){
-  try{var row=addItemRow('','');toast('New item row added');var inp=row.querySelector('.item-name');if(inp)inp.focus();}catch(err){toast('Add Row failed: '+err.message,true);}
-});
+function updateTotal(){
+  document.querySelectorAll('.item-row').forEach(function(r){
+    var amt=Number(r.querySelector('.item-qty').value||0)*Number(r.querySelector('.item-price').value||0);
+    r.querySelector('.item-amount').textContent=inr(amt);
+  });
+  var t=docTotals();
+  if($('doc-subtotal'))$('doc-subtotal').textContent=inr(t.subtotal);
+  $('doc-total').textContent=inr(t.total);return t.total;
+}
+
 $('doc-quick').addEventListener('change',function(e){
   if(!e.target.value)return;
   var p=e.target.value.split('|');addItemRow(p[0],p[1]);e.target.value='';toast('Package added: '+p[0]);
 });
-$('doc-items').addEventListener('click',function(ev){
-  if(ev.target.classList&&ev.target.classList.contains('item-remove')){
-    ev.target.closest('.item-row').remove();updateTotal();toast('Item row removed');
-  }
-});
-$('doc-items').addEventListener('input',updateTotal);
+
+document.addEventListener('input',function(ev){if(ev.target.closest&&ev.target.closest('#doc-panel'))updateTotal();});
 addItemRow('Static Website (up to 5 pages + admin)',3999);
 
 var docNo=null;
@@ -445,18 +467,21 @@ function buildDoc(){
   var client=$('doc-client').value.trim()||'Client';
   var phone=$('doc-phone').value.trim();
   var delivery=$('doc-delivery').value.trim();
-  var items=getItems();var amount=items.reduce(function(s,i){return s+i.price;},0);
+  var items=getItems();var totals=docTotals();var amount=totals.total;
   var advance=Number($('doc-advance').value||0);
   var upi=$('doc-upi').value.trim();var notes=$('doc-notes').value.trim();
   var today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'});
   if(!docNo)docNo='AJ-'+new Date().getFullYear()+'-'+String(Date.now()).slice(-6);
   var balance=Math.max(amount-advance,0);
   var cell='padding:11px;border:1px solid #d7e0ea';
-  var rows=items.map(function(i,idx){return '<tr><td style="'+cell+'">'+(idx+1)+'</td><td style="'+cell+'">'+esc(i.name)+'</td><td style="'+cell+';text-align:right">'+inr(i.price)+'</td></tr>';}).join('');
-  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'"><strong>Total</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
+  var rows=items.map(function(i,idx){return '<tr><td style="'+cell+'">'+(idx+1)+'</td><td style="'+cell+'">'+esc(i.name)+'</td><td style="'+cell+';text-align:center">'+i.qty+'</td><td style="'+cell+';text-align:right">'+inr(i.rate)+'</td><td style="'+cell+';text-align:right">'+inr(i.price)+'</td></tr>';}).join('');
+  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Subtotal</td><td style="'+cell+';text-align:right">'+inr(totals.subtotal)+'</td></tr>';
+  if(totals.discount)rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Discount ('+totals.discountPct+'%)</td><td style="'+cell+';text-align:right">- '+inr(totals.discount)+'</td></tr>';
+  if(totals.gst)rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">GST ('+totals.gstPct+'%)</td><td style="'+cell+';text-align:right">'+inr(totals.gst)+'</td></tr>';
+  rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3"><strong>Total</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(amount)+'</strong></td></tr>';
   if(type==='Invoice'){
-    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'">Advance paid</td><td style="'+cell+';text-align:right">'+inr(advance)+'</td></tr>';
-    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'"><strong>Balance due</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(balance)+'</strong></td></tr>';
+    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3">Advance paid</td><td style="'+cell+';text-align:right">'+inr(advance)+'</td></tr>';
+    rows+='<tr><td style="'+cell+'"></td><td style="'+cell+'" colspan="3"><strong>Balance due</strong></td><td style="'+cell+';text-align:right"><strong>'+inr(balance)+'</strong></td></tr>';
   }
   var terms=type==='Client Agreement'
     ? '<h3>Terms</h3><ol><li><strong>Payment:</strong> 50% advance to start, 50% after website is live. Monthly plans paid monthly in advance.</li><li><strong>Content:</strong> Client provides business details, photos, logo if available. Delivery time starts after complete content received.</li><li><strong>Revisions:</strong> Static includes 2 revisions, Dynamic/E-commerce include 3 revisions. Extra work quoted separately.</li><li><strong>Domain:</strong> Domain cost extra at actuals unless included in quotation.</li><li><strong>Ownership:</strong> Client content, photos and enquiry data belong to client.</li><li><strong>Marketing / SEO:</strong> No fixed ranking, sales or lead quantity is guaranteed. Minimum 3 months recommended for SEO.</li><li><strong>Cancellation:</strong> If client cancels after work starts, advance covers completed work and is not refundable.</li></ol><div style="display:flex;gap:60px;margin-top:44px;flex-wrap:wrap"><div>Client Signature<br><br>______________________<br>Name: '+esc(client)+'</div><div>For AJ Innovate Solutions<br><br>______________________<br>Name: Ashok / Jhansi</div></div>'
@@ -465,7 +490,7 @@ function buildDoc(){
     '<table style="width:100%;border-collapse:collapse;margin:20px 0"><tr><td style="'+cell+';width:35%"><strong>Client / Business Name</strong></td><td style="'+cell+'">'+esc(client)+'</td></tr>'+
     (phone?'<tr><td style="'+cell+'"><strong>Phone / WhatsApp</strong></td><td style="'+cell+'">'+esc(phone)+'</td></tr>':'')+
     (delivery?'<tr><td style="'+cell+'"><strong>Delivery Time</strong></td><td style="'+cell+'">'+esc(delivery)+'</td></tr>':'')+'</table>'+
-    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:160px">Price</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<table style="width:100%;border-collapse:collapse;margin:20px 0"><thead><tr><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+';width:50px">No.</th><th style="background:#1d4ed8;color:#fff;text-align:left;'+cell+'">Item / Service</th><th style="background:#1d4ed8;color:#fff;text-align:center;'+cell+';width:60px">Qty</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:130px">Rate</th><th style="background:#1d4ed8;color:#fff;text-align:right;'+cell+';width:150px">Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (notes?'<p><strong>Note:</strong> '+esc(notes)+'</p>':'')+
     (upi?'<p><strong>Pay via UPI:</strong> '+esc(upi)+'</p>':'')+terms+
     '<p style="color:#5b6b7f;border-top:1px solid #d7e0ea;padding-top:14px;margin-top:32px;font-size:14px">Copyright AJ Innovate Solutions. All rights reserved. Developed by ajinnovatesolutions.com</p>';
@@ -481,35 +506,37 @@ function generateDoc(scroll){
   if(scroll&&preview.scrollIntoView)preview.scrollIntoView({behavior:'smooth',block:'start'});
   return d;
 }
-$('doc-generate').addEventListener('click',function(){try{generateDoc(true);toast('Document generated below');}catch(err){toast('Generate failed: '+err.message,true);}});
-$('doc-wa').addEventListener('click',function(ev){
-  ev.preventDefault();
+function printDoc(){
   var d=generateDoc(false);
-  if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();return;}
-  window.open($('doc-wa').href,'_blank','noopener');
-  toast('Opening WhatsApp summary...');
-});
-$('doc-print').addEventListener('click',function(){
-  var d;try{d=generateDoc(false);}catch(err){toast('Generate failed: '+err.message,true);return;}
   toast('Opening print / Save PDF...');
+  setTimeout(function(){try{window.print();}catch(err){toast('Print failed: '+err.message,true);}},250);
+  return d;
+}
+function downloadDoc(){
+  var d=generateDoc(false);
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}</style></head><body>'+d.html+'</body></html>';
+  downloadFile('aj-'+d.type.toLowerCase().replace(/[^a-z]+/g,'-')+'-'+todayStamp()+'.html',html,'text/html;charset=utf-8');
+  toast('Document downloaded. Open it and Print / Save PDF if needed.');
+}
+/* Single delegated click handler: survives re-renders, no inline handlers. */
+document.addEventListener('click',function(ev){
+  var el=ev.target.closest?ev.target.closest('[data-action]'):null;
+  if(!el)return;
+  var action=el.getAttribute('data-action');
   try{
-    var w=window.open('','_blank');
-    if(w){w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},300);};</scr'+'ipt></body></html>');w.document.close();return;}
-  }catch(err){}
-  try{
-    var frame=document.createElement('iframe');
-    frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-    document.body.appendChild(frame);
-    var doc=frame.contentWindow.document;
-    doc.open();
-    doc.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(d.type)+' - AJ Innovate Solutions</title><style>body{font-family:Arial,sans-serif;color:#16283f;max-width:800px;margin:28px auto;padding:0 22px;line-height:1.5}@media print{body{margin:0}}</style></head><body>'+d.html+'</body></html>');
-    doc.close();
-    setTimeout(function(){
-      try{frame.contentWindow.focus();frame.contentWindow.print();}
-      catch(e){window.print();}
-      setTimeout(function(){frame.remove();},1500);
-    },350);
-  }catch(err){window.print();}
+    if(action==='refresh'){ev.preventDefault();load(true);}
+    else if(action==='doc-add-row'){var row=addItemRow('','',1);toast('New item row added');var inp=row.querySelector('.item-name');if(inp)inp.focus();}
+    else if(action==='doc-remove-row'){var r=el.closest('.item-row');if(r)r.remove();updateTotal();toast('Item row removed');}
+    else if(action==='doc-generate'){generateDoc(true);toast('Document generated below');}
+    else if(action==='doc-print'){printDoc();}
+    else if(action==='doc-download'){downloadDoc();}
+    else if(action==='report-print'){printReport();}
+    else if(action==='doc-wa'){
+      ev.preventDefault();generateDoc(false);
+      if(!$('doc-phone').value.trim()){toast('Enter client phone number first, then tap WhatsApp',true);$('doc-phone').focus();return;}
+      window.open($('doc-wa').href,'_blank','noopener');toast('Opening WhatsApp summary...');
+    }
+  }catch(err){toast('Action failed ('+action+'): '+err.message,true);}
 });
 ['doc-type','doc-client','doc-phone'].forEach(function(id){$(id).addEventListener('change',function(){docNo=null;});});
 try{var savedUpi=localStorage.getItem('aj_upi_id');if(savedUpi)$('doc-upi').value=savedUpi;}catch(e){}
@@ -558,7 +585,7 @@ setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove(
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js?v=9" defer></script>
+<script src="/cms.js?v=10" defer></script>
 </body>
 </html>`;
 

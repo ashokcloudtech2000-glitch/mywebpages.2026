@@ -49,7 +49,7 @@
       .catch(function (e) {
         root.innerHTML = '<p class="muted" style="color:#fca5a5">Could not load content: ' + esc(e.message) +
           '</p><button type="button" id="cms-retry">Retry</button>';
-        document.getElementById('cms-retry').onclick = load;
+        document.getElementById('cms-retry').setAttribute('data-cms-retry','1');
       });
   }
   function fieldHtml(sec, item, f) {
@@ -105,44 +105,45 @@
     fn().catch(function (e) { toast('Not saved: ' + e.message, true); })
       .then(function () { btn.disabled = false; btn.textContent = old; });
   }
+  var bound=false;
   function bind() {
-    root.querySelectorAll('.cms-tab').forEach(function (b) {
-      b.onclick = function () { current = b.getAttribute('data-tab'); render(); };
-    });
-    var saveSettings = document.getElementById('cms-save-settings');
-    if (saveSettings) saveSettings.onclick = function () {
-      busy(saveSettings, function () {
-        var settings = {};
-        root.querySelectorAll('[data-setting]').forEach(function (el) {
-          settings[el.getAttribute('data-setting')] = el.value;
-        });
-        return api('POST', { action: 'settings', settings: settings })
-          .then(function () { toast('Saved. Website updated.'); return load(); });
-      });
-    };
-    root.querySelectorAll('.cms-item').forEach(function (box) {
-      box.querySelectorAll('[data-act]').forEach(function (btn) {
-        btn.onclick = function () {
-          var act = btn.getAttribute('data-act'), id = box.getAttribute('data-id');
-          if (act === 'delete' && !confirm('Delete this item from the website?')) return;
-          busy(btn, function () {
-            if (act === 'save' || act === 'add') {
-              return api('POST', { action: 'save', table: current, id: id || null, data: collect(box) })
-                .then(function () { toast('Saved. Website updated.'); return load(); });
-            }
-            if (act === 'delete') {
-              return api('POST', { action: 'delete', table: current, id: Number(id) })
-                .then(function () { toast('Deleted.'); return load(); });
-            }
-            var ids = (data[current] || []).map(function (x) { return x.id; });
-            var i = ids.indexOf(Number(id));
-            var j = act === 'up' ? i - 1 : i + 1;
-            var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
-            return api('POST', { action: 'reorder', table: current, ids: ids })
-              .then(function () { toast('Order saved.'); return load(); });
+    if (bound) return; bound=true;
+    root.addEventListener('click', function (ev) {
+      var el = ev.target.closest ? ev.target.closest('button') : null;
+      if (!el || el.disabled) return;
+      try {
+        if (el.hasAttribute('data-cms-retry')) { load(); return; }
+        if (el.classList.contains('cms-tab')) { current = el.getAttribute('data-tab'); render(); return; }
+        if (el.id === 'cms-save-settings') {
+          busy(el, function () {
+            var settings = {};
+            root.querySelectorAll('[data-setting]').forEach(function (x) { settings[x.getAttribute('data-setting')] = x.value; });
+            return api('POST', { action: 'settings', settings: settings })
+              .then(function () { toast('Saved. Website updated.'); return load(); });
           });
-        };
-      });
+          return;
+        }
+        var box = el.closest('.cms-item'); if (!box) return;
+        var act = el.getAttribute('data-act'), id = box.getAttribute('data-id');
+        if (!act) return;
+        if (act === 'delete' && !confirm('Delete this item from the website?')) return;
+        busy(el, function () {
+          if (act === 'save' || act === 'add') {
+            return api('POST', { action: 'save', table: current, id: id || null, data: collect(box) })
+              .then(function () { toast('Saved. Website updated.'); return load(); });
+          }
+          if (act === 'delete') {
+            return api('POST', { action: 'delete', table: current, id: Number(id) })
+              .then(function () { toast('Deleted.'); return load(); });
+          }
+          var ids = (data[current] || []).map(function (x) { return x.id; });
+          var i = ids.indexOf(Number(id));
+          var j = act === 'up' ? i - 1 : i + 1;
+          var tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+          return api('POST', { action: 'reorder', table: current, ids: ids })
+            .then(function () { toast('Order saved.'); return load(); });
+        });
+      } catch (e) { toast('Action failed: ' + e.message, true); }
     });
   }
   load();
