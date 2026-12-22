@@ -106,6 +106,25 @@ const PAGE = `<!doctype html>
   .bottomnav{background:rgba(5,15,45,.42)!important;backdrop-filter:blur(18px) saturate(150%)}
   @media(max-width:820px){body::before{background-position:62% center}aside{background:linear-gradient(180deg,rgba(8,25,70,.46),rgba(80,10,25,.30))}.topbar,.card,.panel,#status{backdrop-filter:blur(13px) saturate(145%)}}
   @media print{body::before,body::after,.aurora{display:none!important}}
+
+  /* === Admin v9: 100% transparent dashboard === */
+  body::before{background-image:linear-gradient(115deg,rgba(2,8,35,.28),rgba(8,25,80,.16) 48%,rgba(90,8,20,.22)),url('/admin-bg.webp?v=9')}
+  body::after{background:radial-gradient(900px 520px at 82% 0%,rgba(220,38,38,.10),transparent 60%),radial-gradient(1000px 620px at 8% 18%,rgba(37,99,235,.12),transparent 62%),linear-gradient(180deg,rgba(2,6,23,0),rgba(2,6,23,.22))}
+  .aurora{opacity:.16}
+  aside,.topbar,.card,.panel,#status,.server,.bottomnav{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 22px rgba(37,99,235,.35)}
+  aside{border-right:1px solid rgba(125,211,252,.45)}
+  .topbar,.card,.panel,#status,.server{border:1px solid rgba(125,211,252,.42)}
+  .card:hover,.panel:hover{background:transparent!important;background-image:none!important;border-color:rgba(248,113,113,.85);box-shadow:0 0 34px rgba(220,38,38,.28),inset 0 0 0 1px rgba(255,255,255,.08)!important}
+  nav a,nav button{background:transparent!important;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+  nav a:hover,nav button:hover,nav a.active{background:transparent!important;border-color:rgba(248,113,113,.7);box-shadow:0 0 22px rgba(37,99,235,.35)}
+  select,input,textarea{background:rgba(2,8,35,.18)!important;backdrop-filter:none!important;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  button,.btn{background:rgba(37,99,235,.18)!important;backdrop-filter:none!important;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+  .btn-amber{background:rgba(220,38,38,.22)!important}
+  .btn-ghost{background:transparent!important}
+  tbody tr:hover{background:rgba(125,211,252,.06)}
+  .bar-track{background:rgba(255,255,255,.08)}
+  h1,h2,h3,.label,.muted,.sub,.tag,td,th,li,label{ text-shadow:0 2px 14px rgba(0,0,0,.95),0 0 18px rgba(2,8,35,.8)}
+  @media(max-width:820px){aside,.topbar,.card,.panel,#status,.bottomnav{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
 </head>
 <body>
@@ -208,7 +227,7 @@ const PAGE = `<!doctype html>
     <p class="muted">Edit services, packages &amp; prices, Our Work, testimonials, founders, FAQ, blog posts, contact/social and hero text. Save shows confirmation and the website updates from the database.</p>
     <div id="cms-root"><p class="muted">Loading website content…</p></div>
   </section>
-  <p class="muted" style="margin-top:28px;font-size:13px">Admin v8 Transparent Glass &middot; 2026-12-23 &middot; Blue / Red theme</p>
+  <p class="muted" style="margin-top:28px;font-size:13px">Admin v9 100% Transparent &middot; 2026-12-23 &middot; Blue / Red theme</p>
   <p class="muted" style="display:none">Admin v4 &middot; 2026-12-19 &middot; Blue / Red theme</p>
 </main>
 </div>
@@ -539,7 +558,7 @@ setTimeout(function(){var v=document.querySelector('.entry-veil');if(v)v.remove(
 if(state){try{render(state.summary,state.enquiries);}catch(e){setStatus('Could not show data: '+e.message,true);}}
 })();
 </script>
-<script src="/cms.js?v=8" defer></script>
+<script src="/cms.js?v=9" defer></script>
 </body>
 </html>`;
 
