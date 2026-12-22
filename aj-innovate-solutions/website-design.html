@@ -71,7 +71,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <p class="crumb"><a href="/">Home</a> › Website Design</p>
 <h1>Website Design in India for Small Businesses</h1>
 <p class="lead">A professional website helps new customers find you on Google, trust your business, see your services and prices, and contact you on call or WhatsApp. We design fast, mobile-friendly websites for shops, salons, clinics, restaurants, institutes and local services.</p>
-<span class="price">From ₹3,999</span>
+<span class="price" data-dyn-price="static" data-dyn-prefix="From ">From ₹3,999</span>
 <div class="ctas">
 <a class="btn btn-call" href="tel:+917075881589">📞 Call Now</a>
 <a class="btn btn-wa" href="https://wa.me/917075881589?text=Hello%20AJ%20Innovate%20Solutions%2C%20I%20want%20Website%20Design%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">WhatsApp Us</a>
@@ -85,7 +85,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 <li>Static, Fully Dynamic, E-commerce or Enterprise website types explained in simple words</li>
 <li>Basic Google setup so your website can be found in search</li>
 <li>Care plans available: ₹2,499/year Static, ₹3,999/year Dynamic/Payment, ₹7,999/year E-commerce</li></ul></div></section>
-<section><div class="wrap"><h2>Prices</h2><div class="grid"><article class="card"><div class="icon">◎</div><h3>Static Website — ₹3,999</h3><p>Up to 5-page business website, mobile-friendly, call/WhatsApp buttons, enquiry form and traffic/enquiries admin. Delivery 2–3 working days.</p></article><article class="card"><div class="icon">◎</div><h3>Dynamic Website — ₹7,999</h3><p>Up to 10-page business website with admin panel, Google Business Profile help and basic local SEO. Domain extra at actuals. Delivery 5–7 working days.</p></article></div><p style="color:#c7d8f5">See all <a href="/#packages">packages and prices</a> or try the <a href="/#instant-quote">Instant Quote calculator</a>.</p></div></section>
+<section><div class="wrap"><h2>Prices</h2><div class="grid"><article class="card"><div class="icon">◎</div><h3 data-dyn-price-title="static">Static Website — ₹3,999</h3><p>Up to 5-page business website, mobile-friendly, call/WhatsApp buttons, enquiry form and traffic/enquiries admin. Delivery 2–3 working days.</p></article><article class="card"><div class="icon">◎</div><h3 data-dyn-price-title="dynamic">Dynamic Website — ₹7,999</h3><p>Up to 10-page business website with admin panel, Google Business Profile help and basic local SEO. Domain extra at actuals. Delivery 5–7 working days.</p></article></div><p style="color:#c7d8f5">See all <a href="/#packages">packages and prices</a> or try the <a href="/#instant-quote">Instant Quote calculator</a>.</p></div></section>
 <section><div class="wrap"><h2>How we work</h2><ol class="steps"><li>Share your business name, services, prices and phone number on WhatsApp</li>
 <li>We prepare a free demo first — you pay only if you like it</li>
 <li>50% advance to start, design and content prepared with your feedback</li>
@@ -115,5 +115,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 cards.forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';});
 c.addEventListener('mouseleave',function(){c.style.transform='';});});})();
 </script>
+<script src="/dynamic.js" defer></script>
 </body>
 </html>
