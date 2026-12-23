@@ -45,7 +45,7 @@ img{max-width:100%}table{border-collapse:collapse;width:100%}td,th{border:1px so
 <p class="meta">By AJ Innovate Solutions, Hyderabad · Open 24/7 · Serving India &amp; worldwide</p>
 <div class="card">${post.body_html}</div>
 <p><a class="btn" href="https://wa.me/917075881589">WhatsApp Us</a><a class="btn" href="/#packages">See Packages</a></p>
-</div><script src="/dynamic.js" defer></script></body></html>`;
+</div><script src="/dynamic.js?v=2" defer></script></body></html>`;
   return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',

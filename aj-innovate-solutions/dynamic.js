@@ -102,6 +102,7 @@
       var photos = $$('#founders .founder-photo').map(function (img) { return img.getAttribute('src'); });
       founders.innerHTML = d.founders.map(function (f, i) {
         var src = f.photo_url || photos[i] || '';
+        if (src === '/founder-ashok.jpg' || src === '/founder-jhansi.jpg') src += '?v=2';
         return '<article class="card founder tilt reveal in">' +
           (src ? '<img class="founder-photo" src="' + esc(src) + '" alt="' + esc(f.name) + ', ' + esc(f.role) +
             ' of AJ Innovate Solutions" loading="lazy" width="680" height="850">' : '') +

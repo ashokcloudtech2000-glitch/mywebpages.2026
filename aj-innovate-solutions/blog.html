@@ -93,6 +93,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 cards.forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-5px)';});
 c.addEventListener('mouseleave',function(){c.style.transform='';});});})();
 </script>
-<script src="/dynamic.js" defer></script>
+<script src="/dynamic.js?v=2" defer></script>
 </body>
 </html>
