@@ -19,16 +19,13 @@
       var key = el.getAttribute('data-dyn');
       if (s[key]) el.textContent = s[key];
     });
-    // Contact / social links anywhere on the page
+    // Contact links anywhere on the page
     if (s.phone_primary) {
       var digits = String(s.phone_primary).replace(/\D/g, '');
       $$('a[href^="https://wa.me/"]').forEach(function (a) {
         a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + digits);
       });
     }
-    if (s.instagram_url) $$('a[href*="instagram.com/"]').forEach(function (a) { a.href = s.instagram_url; });
-    if (s.facebook_url) $$('a[href*="facebook.com/"]').forEach(function (a) { a.href = s.facebook_url; });
-    if (s.youtube_url) $$('a[href*="youtube.com/"]').forEach(function (a) { a.href = s.youtube_url; });
     if (s.email) $$('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; });
   }
 

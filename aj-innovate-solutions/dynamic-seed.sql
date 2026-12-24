@@ -11,9 +11,6 @@ INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('hero_lead','
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('phone_primary','917075881589','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('phone_secondary','9160743462','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('email','ajinnovatesolutions@gmail.com','2026-12-22T00:00:00Z');
-INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('instagram_url','https://www.instagram.com/ajinnovatesolutions.official/','2026-12-22T00:00:00Z');
-INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('facebook_url','https://www.facebook.com/share/1Jc7nu31dq/','2026-12-22T00:00:00Z');
-INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('youtube_url','https://youtube.com/@ajinnovatesolutions','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('location','Hyderabad, Telangana, India','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('hours','Open 24/7, all days','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO services (slug,title,icon,description,link_url,cta_label,cta_url,sort_order,active) VALUES ('website-design','Website Design','🌐','Fast, beautiful, mobile-friendly websites with admin panel, enquiry form and WhatsApp buttons.','/website-design','Start Website →','https://wa.me/917075881589?text=I%20want%20a%20website',1,1);

@@ -27,8 +27,7 @@
   var SETTINGS = [
     ['hero_pill', 'Hero top line'], ['hero_lead', 'Hero main text'],
     ['phone_primary', 'WhatsApp / primary phone (with 91)'], ['phone_secondary', 'Second phone'],
-    ['email', 'Email'], ['instagram_url', 'Instagram link'], ['facebook_url', 'Facebook link'],
-    ['youtube_url', 'YouTube link'], ['location', 'Location'], ['hours', 'Hours'],
+    ['email', 'Email'], ['location', 'Location'], ['hours', 'Hours'],
   ];
   var data = null, current = 'services';
 
@@ -65,13 +64,13 @@
       return '<button type="button" class="cms-tab' + (current === s.table ? ' btn-amber' : '') +
         '" data-tab="' + s.table + '">' + esc(s.label) + '</button>';
     }).join('') + '<button type="button" class="cms-tab' + (current === 'settings' ? ' btn-amber' : '') +
-      '" data-tab="settings">Contact / Hero / Social</button>';
+      '" data-tab="settings">Contact / Hero</button>';
     var html = '<div class="actions" style="flex-wrap:wrap">' + tabs + '</div><div id="cms-body">';
     if (current === 'settings') {
       html += '<div class="form-grid">' + SETTINGS.map(function (s) {
         return '<div><label>' + esc(s[1]) + '</label><input data-setting="' + s[0] + '" value="' +
           esc((data.settings || {})[s[0]] || '') + '"></div>';
-      }).join('') + '</div><div class="actions"><button type="button" id="cms-save-settings">Save Contact / Hero / Social</button></div>';
+      }).join('') + '</div><div class="actions"><button type="button" id="cms-save-settings">Save Contact / Hero</button></div>';
     } else {
       var sec = SECTIONS.find(function (s) { return s.table === current; });
       var items = data[current] || [];
