@@ -28,6 +28,7 @@
     ['hero_pill', 'Hero top line'], ['hero_lead', 'Hero main text'],
     ['phone_primary', 'WhatsApp / primary phone (with 91)'], ['phone_secondary', 'Second phone'],
     ['email', 'Email'], ['location', 'Location'], ['hours', 'Hours'],
+    ['instagram_url', 'Instagram URL'], ['facebook_url', 'Facebook URL'], ['youtube_url', 'YouTube URL'],
   ];
   var data = null, current = 'services';
 
@@ -64,13 +65,13 @@
       return '<button type="button" class="cms-tab' + (current === s.table ? ' btn-amber' : '') +
         '" data-tab="' + s.table + '">' + esc(s.label) + '</button>';
     }).join('') + '<button type="button" class="cms-tab' + (current === 'settings' ? ' btn-amber' : '') +
-      '" data-tab="settings">Contact / Hero</button>';
+      '" data-tab="settings">Contact / Social / Hero</button>';
     var html = '<div class="actions" style="flex-wrap:wrap">' + tabs + '</div><div id="cms-body">';
     if (current === 'settings') {
       html += '<div class="form-grid">' + SETTINGS.map(function (s) {
         return '<div><label>' + esc(s[1]) + '</label><input data-setting="' + s[0] + '" value="' +
           esc((data.settings || {})[s[0]] || '') + '"></div>';
-      }).join('') + '</div><div class="actions"><button type="button" id="cms-save-settings">Save Contact / Hero</button></div>';
+      }).join('') + '</div><div class="actions"><button type="button" id="cms-save-settings">Save Contact / Social / Hero</button></div>';
     } else {
       var sec = SECTIONS.find(function (s) { return s.table === current; });
       var items = data[current] || [];

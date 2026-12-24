@@ -12,6 +12,9 @@ INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('phone_primar
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('phone_secondary','9160743462','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('email','ajinnovatesolutions@gmail.com','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('location','Hyderabad, Telangana, India','2026-12-22T00:00:00Z');
+INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('instagram_url','https://www.instagram.com/ajinnovatesolutions/','2026-12-24T00:00:00Z');
+INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('facebook_url','https://www.facebook.com/profile.php?id=61598185583022','2026-12-24T00:00:00Z');
+INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('youtube_url','https://www.youtube.com/@ajinnovatesolutions.official','2026-12-24T00:00:00Z');
 INSERT OR IGNORE INTO site_settings (key,value,updated_at) VALUES ('hours','Open 24/7, all days','2026-12-22T00:00:00Z');
 INSERT OR IGNORE INTO services (slug,title,icon,description,link_url,cta_label,cta_url,sort_order,active) VALUES ('website-design','Website Design','🌐','Fast, beautiful, mobile-friendly websites with admin panel, enquiry form and WhatsApp buttons.','/website-design','Start Website →','https://wa.me/917075881589?text=I%20want%20a%20website',1,1);
 INSERT OR IGNORE INTO services (slug,title,icon,description,link_url,cta_label,cta_url,sort_order,active) VALUES ('software-development','Custom Software','💻','Billing, inventory, CRM and management software made exactly for how your business works.','/software-development','Discuss Software →','https://wa.me/917075881589?text=I%20want%20custom%20software',2,1);

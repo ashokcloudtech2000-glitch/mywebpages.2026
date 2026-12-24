@@ -27,6 +27,9 @@
       });
     }
     if (s.email) $$('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; });
+    if (s.instagram_url) $$('a.aj-ig').forEach(function (a) { a.href = s.instagram_url; });
+    if (s.facebook_url) $$('a.aj-fb').forEach(function (a) { a.href = s.facebook_url; });
+    if (s.youtube_url) $$('a.aj-yt').forEach(function (a) { a.href = s.youtube_url; });
   }
 
   function serviceCard(x) {
