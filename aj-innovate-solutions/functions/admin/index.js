@@ -237,7 +237,7 @@ const PAGE = `<!doctype html>
       <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Invoice" role="tab" aria-selected="false">Invoice</button>
       <button type="button" class="doc-tab" data-action="doc-tab" data-doc-type="Client Agreement" role="tab" aria-selected="false">Agreement</button>
     </div>
-    <div class="doc-live" id="doc-live" aria-live="polite"><span id="doc-live-text">Quotation ready &middot; 1 item</span><span class="doc-live-total" id="doc-live-total">Rs 3,999</span></div>
+    <div class="doc-live" id="doc-live" aria-live="polite"><span id="doc-live-text">Quotation ready &middot; 1 item</span><span class="doc-live-total" id="doc-live-total">Rs 2,999</span></div>
     <p id="doc-js-status" role="status">Quotation loading&hellip; if this message stays, refresh the page.</p>
     <div class="form-grid">
       <div><label>Document type</label><select id="doc-type"><option value="Quotation">Quotation</option><option value="Invoice">Invoice</option><option value="Client Agreement">Client Agreement</option></select></div>
@@ -248,22 +248,22 @@ const PAGE = `<!doctype html>
       <div><label>UPI ID (optional)</label><input id="doc-upi" placeholder="yourname@upi"></div>
     </div>
     <h3>Items and prices</h3>
-    <div id="doc-items"><div class="item-row"><input class="item-name" value="Static Website (up to 5 pages + admin)" aria-label="Item name"><input class="item-qty" type="number" min="1" value="1" aria-label="Quantity"><input class="item-price" type="number" value="3999" aria-label="Rate"><span class="item-amount">Rs 3,999</span><button type="button" class="item-remove btn-danger" data-action="doc-remove-row">Remove</button></div></div>
+    <div id="doc-items"><div class="item-row"><input class="item-name" value="Static Website (up to 5 pages + admin)" aria-label="Item name"><input class="item-qty" type="number" min="1" value="1" aria-label="Quantity"><input class="item-price" type="number" value="2999" aria-label="Rate"><span class="item-amount">Rs 2,999</span><button type="button" class="item-remove btn-danger" data-action="doc-remove-row">Remove</button></div></div>
     <div class="actions">
       <button type="button" id="doc-add-row" data-action="doc-add-row">+ Add Row</button>
       <select id="doc-quick" style="width:auto;max-width:100%">
         <option value="">Quick add package...</option>
-        <option value="Static Website (up to 5 pages + admin)|3999">Static Website - Rs 3,999</option>
-        <option value="Dynamic Website (up to 10 pages + admin)|7999">Dynamic Website - Rs 7,999</option>
-        <option value="Dynamic + Payment Gateway|14999">Dynamic + Payment Gateway - Rs 14,999</option>
-        <option value="E-commerce Website (unlimited products)|24999">E-commerce Website - Rs 24,999</option>
-        <option value="Enterprise / Software / Mobile App|39999">Enterprise / Software / App - Rs 39,999 onwards</option>
-        <option value="Digital Marketing (per month)|4999">Digital Marketing - Rs 4,999/month</option>
-        <option value="SEO Services (per month)|4999">SEO Services - Rs 4,999/month</option>
-        <option value="Growth Combo Marketing + SEO (per month)|7999">Growth Combo - Rs 7,999/month</option>
-        <option value="Static Care Plan (1 year)|2499">Static Care Plan - Rs 2,499/year</option>
-        <option value="Dynamic/Payment Care Plan (1 year)|3999">Dynamic/Payment Care Plan - Rs 3,999/year</option>
-        <option value="E-commerce Care Plan (1 year)|7999">E-commerce Care Plan - Rs 7,999/year</option>
+        <option value="Static Website (up to 5 pages + admin)|2999">Static Website - Rs 2,999</option>
+        <option value="Dynamic Website (up to 10 pages + admin)|5999">Dynamic Website - Rs 5,999</option>
+        <option value="Dynamic + Payment Gateway|11999">Dynamic + Payment Gateway - Rs 11,999</option>
+        <option value="E-commerce Website (unlimited products)|19999">E-commerce Website - Rs 19,999</option>
+        <option value="Enterprise / Software / Mobile App|29999">Enterprise / Software / App - Rs 29,999 onwards</option>
+        <option value="Digital Marketing (per month)|3999">Digital Marketing - ₹3,999/month</option>
+        <option value="SEO Services (per month)|3999">SEO Services - ₹3,999/month</option>
+        <option value="Growth Combo Marketing + SEO (per month)|5999">Growth Combo - ₹5,999/month</option>
+        <option value="Static Care Plan (1 year)|1999">Static Care Plan - ₹1,999/year</option>
+        <option value="Dynamic/Payment Care Plan (1 year)|2999">Dynamic/Payment Care Plan - ₹2,999/year</option>
+        <option value="E-commerce Care Plan (1 year)|5999">E-commerce Care Plan - ₹5,999/year</option>
         <option value="Extra Storage 5GB (1 year)|1999">Extra Storage 5GB - Rs 1,999/year</option>
         <option value="Extra Storage 10GB (1 year)|3499">Extra Storage 10GB - Rs 3,499/year</option>
         <option value="Domain (.com, 1 year)|999">Domain - Rs 999</option>
@@ -271,10 +271,10 @@ const PAGE = `<!doctype html>
       </select>
     </div>
     <div class="form-grid"><div><label>Discount %</label><input id="doc-discount" type="number" min="0" max="100" value="0"></div><div><label>GST % (0 if not applicable)</label><input id="doc-gst" type="number" min="0" max="28" value="0"></div></div>
-    <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 3,999</span> &middot; Total: <span id="doc-total">Rs 3,999</span></strong></p>
+    <p id="doc-total-wrap"><strong>Subtotal: <span id="doc-subtotal">Rs 2,999</span> &middot; Total: <span id="doc-total">Rs 2,999</span></strong></p>
     <div id="doc-notes-wrap"><label>Notes</label><input id="doc-notes" placeholder="Optional note for client"></div>
     <div class="doc-actions">
-      <span class="doc-sticky-total">Total: <span id="doc-sticky-total">Rs 3,999</span></span>
+      <span class="doc-sticky-total">Total: <span id="doc-sticky-total">Rs 2,999</span></span>
       <button type="button" id="doc-generate" data-action="doc-generate">Generate Document</button>
       <button type="button" id="doc-print" data-action="doc-print" class="btn-amber">Print / Save PDF</button>
       <button type="button" id="doc-download" data-action="doc-download" class="btn-ghost">Download Document</button>

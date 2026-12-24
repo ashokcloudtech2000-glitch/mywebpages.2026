@@ -228,7 +228,7 @@
   } catch (err) { status('Quotation fields setup failed: ' + err.message, true); }
 
   try {
-    if (!document.querySelector('.item-row')) addItemRow('Static Website (up to 5 pages + admin)', 3999, 1);
+    if (!document.querySelector('.item-row')) addItemRow('Static Website (up to 5 pages + admin)', 2999, 1);
     updateTotal();
     status('Quotation ready \u2713 Buttons working. Add items, then Generate Document.');
   } catch (err) { status('Quotation start failed: ' + err.message + ' - please refresh.', true); }
